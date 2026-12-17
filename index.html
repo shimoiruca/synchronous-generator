@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同期発電機の学習室</title>
+<meta name="description" content="フランシス水車の3Dモデル、等価回路と特性曲線、励磁・AVR・調速機のシミュレータ、事故と保護、電験の問題演習で同期発電機を学ぶ日本語サイト">
+<meta property="og:title" content="同期発電機の学習室">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d464e'/%3E%3Cpath d='M6 16c3-9 7-9 10 0s7 9 10 0' fill='none' stroke='%23ff7a5f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="in"><b>同期発電機の学習室</b><button id="ix-b" class="ixb">索引</button><span class="snd"><button id="snd" aria-pressed="false" aria-label="効果音">音 切</button><input type="range" id="snd-vol" min="5" max="100" aria-label="音量" hidden></span><nav aria-label="ページ">
+<a href="#model">3Dモデル</a><a href="#theory">理論<span>と特性</span></a><a href="#simulator">励磁<span>・GOV</span></a><a href="#sequence">運転</a><a href="#fault">事故<span>・保護</span></a><a href="#runner">ランナ</a><a href="#gate">案内羽根</a><a href="#valve">入口弁</a><a href="#kaplan">可変翼</a><a href="#exam">電験<span>問題</span></a></nav></div></header>
+
+<dialog id="ix" aria-label="用語の索引"><div class="ixh"><input type="text" id="ix-i" placeholder="用語を入力(ひらがなも可)" aria-label="用語を探す" autocomplete="off"><button id="ix-x">閉じる</button></div><div id="ix-l"></div></dialog>
+<main>
+<!-- ======== 1 ======== -->
+<section class="page" id="p-model">
+<style>
+.hall{background:#0d464e;color:#f2f8f7;padding:20px max(4vw,16px) 28px}:root[data-theme=dark] .hall{background:#072a30}
+.hall .in{display:grid;grid-template-columns:200px minmax(0,1fr) 290px;gap:14px 26px}
+.hall header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline}.hall header p{margin:0;font-size:15px;color:#c9dfdf;max-width:none}
+.stage{position:relative;height:min(74vh,720px);min-height:430px;border-radius:8px;overflow:hidden;background:linear-gradient(#1d6a73,#0a3339)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tag{position:absolute;font-size:13px;line-height:1.3;padding:3px 8px;background:#f2f8f7;color:#10282c;border-radius:4px;white-space:nowrap;pointer-events:none}
+.lift{display:flex;flex-direction:column;gap:7px;background:#c9d2cf;border-radius:10px;padding:12px;align-self:start;box-shadow:inset 0 2px #f4f7f6,inset 0 -3px #8d9b97}
+.lift button{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:9px;text-align:start;border:0;background:none;color:#10282c;padding:3px;font-size:14px;min-height:46px}
+.lift i{width:34px;height:34px;border-radius:50%;background:#f7faf9;border:2px solid #74837f;display:grid;place-items:center;font:700 13px/1 "Zen Kaku Gothic New",sans-serif}
+.lift button[aria-pressed=true]{background:none;color:#10282c;font-weight:700}.lift button[aria-pressed=true] i{background:#e23a20;border-color:#8f1c0b;color:#fff}
+.hall a{color:#bfe6ea}.info h2{font-size:23px}.info p{font-size:15px;margin:.5em 0}.info ul{margin:10px 0;padding:0;list-style:none;font-size:14.5px;line-height:1.6}.info li{border-top:1px solid #ffffff38;padding:7px 0}.info li b{display:block}
+.sw{position:relative}.tag b{display:block;font-size:13px;font-variant-numeric:tabular-nums}.tag.core{background:#e3d3ff}
+#ov{position:absolute;inset:auto 8px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;pointer-events:none;color:var(--ink);font-size:13px;line-height:1.5}#ov>div{background:var(--bg);border-radius:8px;padding:8px 12px}#ov-tri{width:min(330px,58%)}#ov-key{margin-inline-start:auto;width:150px}#ov svg{display:block;width:100%}#ov small{font-size:13px;display:block}#ov small i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:4px}.gr{height:11px;border-radius:5px;background:linear-gradient(90deg,#3a6fd0,#35c4d8,#e6f7c0,#ffc23a);margin-top:3px}#ov .sc3{display:flex;justify-content:space-between}#tri3 text{font-size:19px}
+@media(max-width:700px){.stage{height:48vh;min-height:370px}#ov{position:static;margin-top:8px;flex-wrap:wrap}#ov-tri,#ov-key{width:100%}#ov>div{flex:1 1 100%}}
+.knobs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.knobs button{background:#ffffff14;border-color:#ffffff55;color:#f2f8f7}.knobs button[aria-pressed=true]{background:#f2f8f7;color:#10282c}
+.knobs label{flex:1 1 190px;font-size:14px;max-width:300px}.knobs output{float:inline-end;font-weight:700}
+@media(max-width:1050px){.hall .in{grid-template-columns:minmax(0,1fr)}.lift{flex-direction:row;overflow-x:auto;align-self:auto;padding:8px}.lift button{flex:none;grid-template-columns:34px auto;padding-inline-end:8px}.stage{height:62vh}}
+</style>
+<div class="hall"><div class="in">
+<header><h1>立軸フランシス水車発電機</h1><p>朱色は切断面です。ドラッグで回転、階層スイッチでその階へ移動します。</p></header>
+<div class="lift" id="lift" role="group" aria-label="階層スイッチ"></div>
+<div class="sw"><div class="stage" id="stage"><svg id="leads" aria-hidden="true"></svg><p id="nogl" hidden style="padding:20px">このブラウザでは3D表示(WebGL)を使えません。階層スイッチの説明は読めます。</p></div>
+<div id="ov"><div id="ov-tri" hidden><b>ランナ出口の速度三角形 <span id="tri3t"></span></b><svg id="tri3" viewBox="0 0 500 232" role="img" aria-label="ランナ出口の速度三角形"></svg><small><i style="background:var(--c3)"></i>周速 u₂ <i style="background:var(--c2)"></i>相対 w₂ <i style="background:var(--c1)"></i>絶対 c₂ <i style="background:var(--red)"></i>旋回成分</small></div>
+<div id="ov-key" hidden><b>流速 [m/s]</b><div class="gr"></div><small class="sc3"><span>0</span><span>15</span><span>30</span></small><small id="ov-sw"><i style="background:#ff7a52"></i>渦心 <i style="background:#c9a6ff"></i>死水コア</small></div></div></div>
+<div class="info" id="info" aria-live="polite"></div>
+<div class="knobs">
+<button id="m-run" aria-pressed="true">回転</button><button id="m-cut" aria-pressed="true">断面表示</button><button id="m-water" aria-pressed="true">水の流れ</button><button id="m-par" aria-pressed="true">圧力・流速</button><button id="m-tri" aria-pressed="true">速度三角形</button><button id="m-hz">50 Hz</button>
+<label for="m-slow">見かけの速さ <output id="m-slowo"></output><input type="range" id="m-slow" min="1" max="30" value="5"></label>
+<label for="m-gate">ガイドベーン開度 <output id="m-gateo"></output><input type="range" id="m-gate" min="5" max="100" value="80"></label>
+<span id="m-speed" style="font-weight:700"></span>
+</div></div></div>
+<div class="band" id="rel" style="padding-bottom:8px"><div class="in">
+<style>
+.wbar{position:sticky;top:50px;z-index:8;background:var(--bg);border-block:1px solid var(--line);padding:10px 0 4px;margin-top:16px}
+#w-states{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#w-states button{display:flex;align-items:center;gap:14px;text-align:start;font-size:14.5px;line-height:1.6;padding:12px 16px}#w-states svg{width:110px;flex:none}#w-states b{display:block;font-size:19px}
+#w-states button[aria-pressed=true]{background:var(--pane);color:var(--ink);border:2px solid var(--red)}
+.say{font-weight:700;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:760px){#w-states button{flex-direction:column;align-items:flex-start;padding:8px;gap:4px;font-size:13px;justify-content:flex-start}#w-states svg{width:76px}#w-states b{font-size:15px}.wbar{top:74px;grid-template-columns:1fr 1fr;gap:2px 14px}#w-tri text{font-size:20px}}
+</style>
+<h2>ガイドベーン開度で変わる三つの関係</h2>
+<p>開度は、上の3Dモデルと連動しています。動かすと、旋回流、電力、圧力の図が同時に変わります。</p>
+<div class="wbar ctl"><label for="w-gate">ガイドベーン開度 <output id="w-gate-v"></output><input type="range" id="w-gate" min="5" max="100" value="80"></label><label for="w-head">有効落差 <output id="w-head-v"></output><input type="range" id="w-head" min="80" max="120" value="100"></label></div>
+
+<section class="th" id="w-swirl"><h2>開度が変わると、旋回の向きが入れ替わる</h2><div id="w-states"></div>
+<div><p>回転速度と羽根の出口角 $\beta_2$ は一定なので、ランナを出る水の向きは流量で決まります。</p>
+<div class="key">$$c_{u2}=u_2-\frac{c_{m2}}{\tan\beta_2}$$</div>
+<p>$u_2$ は出口の周速、$c_{m2}$ は軸方向の流速です。流量が少ないと $c_{u2}>0$ で<b>正旋回</b>、多いと $c_{u2}<0$ で<b>逆旋回</b>になります。落差が高いほど同じ開度で流量が増えるので、境目の開度は小さくなります。</p>
+<p>部分負荷のらせん状の渦心は、回転周波数の0.2〜0.4倍で振れ回り、水圧脈動や出力の動揺、振動の原因になります。空気の注入、フィンの設置、その開度域を避けた運転などで抑えます。</p>
+<p class="say" id="w-t1"></p><button id="w-see">3Dで吸出し管の流れを見る</button></div>
+<figure><figcaption>ランナ出口の速度三角形と旋回速度</figcaption><svg id="w-tri" role="img" aria-label="ランナ出口の速度三角形"></svg><div class="leg"><span><i style="border-color:var(--c3)"></i>周速 u₂</span><span><i style="border-color:var(--c2)"></i>相対速度 w₂</span><span><i style="border-color:var(--c1)"></i>絶対速度 c₂</span><span><i style="border-color:var(--red)"></i>旋回成分 cᵤ₂</span></div>
+<div style="margin-top:14px"><svg id="w-sw" role="img" aria-label="開度と旋回速度の関係"></svg></div><div class="leg"><span><i style="border-color:var(--red)"></i>らせん渦が出やすい範囲</span><span><i style="border-color:var(--c3)"></i>旋回がほぼない範囲</span></div><div class="read" id="w-r1"></div></figure>
+<div class="wide"><h3 style="margin-top:10px">死水コアと渦心のでき方</h3>
+<p style="max-width:58em">正旋回が強いと、水は遠心力で管壁側へ寄ります。中心にはほとんど流れない<b>死水コア(死水域)</b>が残り、一部は逆流します。流れる水と死水コアの境目では速度が急に変わるため、その層が巻き上がって<b>らせん状の渦心</b>になります。3Dモデルでは、主流を流速の色、死水コアを紫、渦心を朱色の点で表しています。</p>
+<h3 style="margin-top:22px">旋回流が運転に与える影響</h3>
+<div class="scroll"><table style="min-width:620px;margin-top:6px"><thead><tr><th>影響</th><th>起こること</th><th>主な対策</th></tr></thead><tbody>
+<tr><th>水圧脈動</th><td>渦心の振れ回りで、管壁の圧力が低い周波数で変動する。水圧管まで伝わる同期成分もある</td><td>空気の注入、吸出し管のフィン</td></tr>
+<tr><th>出力と電圧の動揺</th><td>脈動で水車のトルクが変わり、有効電力が揺れる。発電機の固有動揺周波数や水路の固有周波数に近いと、共振して大きくなる</td><td>共振する開度域を避ける、PSS</td></tr>
+<tr><th>振動・騒音・疲労</th><td>軸振れ、軸受の負担、吸出し管やランナの繰返し応力が増え、き裂の原因になる</td><td>軸振動の監視、運転範囲の制限</td></tr>
+<tr><th>キャビテーション</th><td>渦の中心は圧力が低く、空洞が生じる。空洞があると水路の固有周波数も下がり、共振条件が変わる</td><td>吸出し高さを下げる、空気の注入</td></tr>
+<tr><th>効率の低下</th><td>旋回の運動エネルギーは回収しにくい。死水コアで有効な流路も狭まり、圧力回復が減る</td><td>ランナ形状の改良、複数台での負荷配分</td></tr>
+<tr><th>逆旋回での脈動</th><td>過大流量では、軸対称の渦が膨張と収縮を繰り返し、水圧と出力が自励的に揺れることがある</td><td>出力の上限を設ける、空気の注入</td></tr></tbody></table></div>
+<p class="note" style="max-width:none">死水コアの太さは、旋回が強いほど太くなる傾向を示す概念的な計算です。参考資料:<a href="https://www.mdpi.com/1996-1073/14/5/1393/xml">死水域と渦のモデル(Energies)</a>、<a href="https://arxiv.org/pdf/2602.09931">吸出し管旋回流の安定性(arXiv)</a>、<a href="https://research.chalmers.se/en/publication/539984">高負荷の渦(Chalmers)</a></p></div></section>
+
+<section class="th" id="w-power"><h2>開度は有効電力を決め、無効電力には間接的に効く</h2>
+<div><p>系統に並列しているとき、開度を開くと水車の入力が増え、<b>有効電力</b>がほぼ比例して増えます。<b>無効電力</b>を直接決めるのは励磁です。ただし負荷角 $\delta$ が変わるため、開度の影響も受けます。</p>
+<div class="key">$$P=\frac{VE_0}{x}\sin\delta$$ $$Q=\frac{VE_0\cos\delta-V^2}{x}$$</div>
+<p class="note">円筒形とし、電圧 $V$ の点へ送る電力で表した式です。$x$ は起電力からその点までのリアクタンスです。図は突極性と系統リアクタンスを含めて計算した、発電機端子の値です。</p>
+<p class="say" id="w-t2"></p><p class="note">無負荷開度(約6%)では、水車の入力が損失とつり合い、有効電力は0です。それより閉じると、系統から電力を受けて回る状態になります。</p></div>
+<figure><figcaption>開度に対する有効電力と無効電力</figcaption><div id="w-mode" role="group" aria-label="励磁の制御" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"><button data-m="avr">AVR(端子電圧一定)</button><button data-m="fix">手動(励磁一定)</button></div><div><svg id="w-pq" role="img" aria-label="開度と有効電力、無効電力の関係"></svg></div><div class="leg"><span><i style="border-color:var(--c1)"></i>有効電力 P</span><span><i style="border-color:var(--c2)"></i>無効電力 Q(+が遅れ)</span></div>
+<div class="ctl" style="margin-top:10px"><label for="w-vr" id="w-lvr">電圧設定 90R <output id="w-vr-v"></output><input type="range" id="w-vr" min="95" max="106" step=".5" value="102"></label><label for="w-e" id="w-le" hidden>起電力 E₀(励磁) <output id="w-e-v"></output><input type="range" id="w-e" min=".8" max="2.2" step=".05" value="1.4"></label></div><div class="read" id="w-r2"></div></figure></section>
+
+<section class="th" id="w-press"><h2>ランナの入口は高圧、出口は大気圧より低くなる</h2>
+<div><p>フランシス水車は反動水車です。落差の一部はガイドベーンを出るまでに速度へ変わり、残りの圧力がランナの中で下がりながら羽根を押します。</p>
+<div class="key">$$\frac{p_1}{\rho g}=H-H_s-\frac{c_1^2}{2g}-h_1$$ $$\frac{p_2}{\rho g}=-H_s-\eta_d\frac{c_2^2}{2g}$$</div>
+<p><b>開度との関係</b>:約60%より開くと流量が増え、入口の速度が下がって $p_1$ が上がり、出口の速度が増えて $p_2$ が下がります。そのため圧力差が広がります。</p>
+<p>$H$ は有効落差、$H_s$ は放水面からランナまでの吸出し高さ、$h_1$ は入口までの損失、$\eta_d$ は吸出し管の回復効率です(軸方向と旋回の成分を合わせた値)。圧力は大気圧を0とします。</p>
+<p>出口が負圧になるのは、吸出し管が落差 $H_s$ と出口の速度を回収するためです。圧力差 $p_1-p_2$ が広がり、出力が増えます。一方、下がりすぎるとキャビテーションが起きます。</p>
+<p class="say" id="w-t3"></p></div>
+<figure><figcaption>流れに沿った圧力と速度</figcaption><div><svg id="w-pp" role="img" aria-label="流路に沿った圧力水頭と速度水頭"></svg></div><div class="leg"><span><i style="border-color:var(--c1)"></i>圧力水頭</span><span><i style="border-color:var(--c2)"></i>速度水頭</span><span><i style="border-color:var(--sub)"></i>飽和蒸気圧(20℃)</span></div>
+<div class="ctl" style="margin-top:10px"><label for="w-hs">吸出し高さ Hs <output id="w-hs-v"></output><input type="range" id="w-hs" min="-3" max="6" step=".5" value="2"></label></div><div class="read" id="w-r3"></div>
+<figcaption style="margin-top:18px">開度に対する入口圧力と出口圧力</figcaption><div><svg id="w-pg" role="img" aria-label="開度とランナ入口圧力、出口圧力の関係"></svg></div><div class="leg"><span><i style="border-color:var(--c1)"></i>入口 p₁</span><span><i style="border-color:var(--c2)"></i>出口 p₂</span><span><i style="border-color:var(--c3)"></i>圧力差 p₁−p₂</span></div></figure></section>
+<p class="note" style="max-width:none">旋回流・電力・圧力の数値は、有効落差100 m、250 min⁻¹、旋回がなくなる開度85%とした代表例の計算値です。実機の境目や圧力は、比速度、ランナの形状、落差で変わります。旋回方向と周波数の参考資料:<a href="https://rd.springer.com/chapter/10.1007/978-94-010-9385-9_85">逆旋回流の模型実験(Springer)</a>、<a href="https://infoscience.epfl.ch/handle/20.500.14299/146499">部分負荷の渦心(EPFL)</a></p>
+</div></div>
+<div class="band" style="padding-block:0"><div class="in">
+<section class="th" id="w-hill" style="border-top:1px solid var(--line)"><h2>目玉カーブの上に、キャビテーションの出やすい場所が見える</h2>
+<style>#h-pick{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#h-pick button{padding:10px 12px;text-align:start;display:block}#h-pick button[aria-pressed=true]{background:var(--pane);color:var(--ink);border:2px solid var(--red)}#h-pick b{display:flex;justify-content:space-between;gap:8px;font-size:16px;flex-wrap:wrap}#h-pick svg{display:block;width:100%;margin-top:4px;overflow:visible}@media(max-width:760px){#h-pick{grid-template-columns:1fr}#h-pick svg{max-width:340px}}</style>
+<div class="wide"><p style="max-width:60em">等効率曲線は、単位回転速度と流量の面に、効率の等しい点を結んだ図です。形が目に似ているので、目玉カーブと呼ばれます。中心が最高効率点で、外へ行くほど効率が下がります。3種類を同じ目盛で比べます。赤い点が、いまの運転点です。</p></div>
+<div class="wide ctl"><label for="h-h">有効落差(設計落差比) <output id="h-h-v"></output><input type="range" id="h-h" min="65" max="140" value="100"></label><label for="h-q">流量(最大比) <output id="h-q-v"></output><input type="range" id="h-q" min="25" max="118" value="70"></label><label for="h-s">吸出し高さ Hs <output id="h-s-v"></output><input type="range" id="h-s" min="-8" max="6" step=".5" value="2"></label></div>
+<div id="h-pick" role="group" aria-label="水車の種類"><button data-k="f"><b>フランシス <span id="he-f"></span></b><svg id="h-f" aria-hidden="true"></svg></button><button data-k="p"><b>プロペラ <span id="he-p"></span></b><svg id="h-p" aria-hidden="true"></svg></button><button data-k="k"><b>カプラン <span id="he-k"></span></b><svg id="h-k" aria-hidden="true"></svg></button></div>
+<div><p id="h-x"></p><h3>発生条件</h3><p>水の圧力が、その温度の飽和蒸気圧まで下がると気泡が生じます。気泡は圧力の高い所で急につぶれ、羽根を傷めます。発電所の条件は、トーマのキャビテーション係数で表します。</p>
+<div class="key">$$\sigma=\frac{H_a-H_v-H_s}{H}>\sigma_c$$</div>
+<p>$H_a$ は大気圧水頭、$H_v$ は飽和蒸気圧水頭、$H_s$ は吸出し高さ、$H$ は有効落差です。$\sigma$ が臨界値 $\sigma_c$ より大きければ、発生を抑えられます。比速度が高い水車ほど $\sigma_c$ が大きいので、ランナを放水面より低く置きます。</p>
+<p>防ぐには、吸出し高さを下げる、過大流量や低い部分負荷を避ける、比速度を高くしすぎない、羽根の形をよくする、耐食性の高い材料を使う、といった方法があります。</p><p class="say" id="h-say"></p></div>
+<figure><figcaption>目玉カーブと、キャビテーションの発生領域</figcaption><div><svg id="h-big" role="img" aria-label="等効率曲線とキャビテーションの発生領域"></svg></div><div style="margin-top:12px"><svg id="h-sg" role="img" aria-label="発電所のキャビテーション係数と臨界値"></svg></div><div class="leg"><span><i style="border-color:var(--c1)"></i>発電所の σ</span><span><i style="border-color:var(--red)"></i>臨界 σc(これより下で発生)</span></div><div class="read" id="h-r"></div></figure>
+<p class="note wide" style="max-width:none">効率、領域の境目、臨界値は、傾向を示すための概念的な値です。実機では模型試験の結果を使います。参考資料:<a href="https://repository.ukim.mk/bitstream/20.500.12188/15024/1/1-s2.0-S0960148120318607-main.pdf">キャビテーションの種類と運転点(Renewable Energy)</a>、<a href="https://infoscience.epfl.ch/record/254965/files/2004%20Avellan%20Introduction%20to%20Cavitation%20in%20Hydraulic%20Machinery%206th%20International%20Conference%20on%20Hydraulic%20Machinery%20and%20Hydrodynamics%20Timisoara%20.pdf?version=1">水力機械のキャビテーション入門(EPFL)</a></p></section>
+</div></div>
+<div class="band"><div class="in">
+<style>.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:22px 30px;margin-top:20px}.path b{display:block;font-size:18px}.path p{margin:.3em 0;font-size:15px}.path svg{width:100%;height:58px;display:block;margin-bottom:8px}</style>
+<h2>水のエネルギーが電気になるまで</h2>
+<div class="path" id="path"></div>
+<p class="note">モデルは構造を理解するための模式図で、特定の発電所を再現したものではありません。極数は24極、推力軸受が回転子の上にある普通形です。</p>
+</div></div>
+</section>
+
+<!-- ======== 2 ======== -->
+<section class="page" id="p-theory" hidden>
+<style>
+.toc{position:sticky;top:52px;z-index:9;background:var(--pane);border-bottom:1px solid var(--line);padding-inline:max(4vw,16px)}
+.toc div{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:auto}.toc button{flex:none;border:0;background:none;font-size:14px;padding:6px 10px}
+.th{border-top:1px solid var(--line);padding-block:34px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 44px}.th:first-of-type{border:0}
+.th>h2,.th>.wide{grid-column:1/-1}.th ul{padding-inline-start:1.3em;margin:.5em 0}.th li{margin:.35em 0}
+figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self:start;position:relative}figure svg{display:block;width:100%;overflow:visible}figcaption{font-weight:700;margin-bottom:8px;line-height:1.45}
+.key{background:var(--deep);color:var(--on);border-radius:6px;padding:4px 16px;margin:.8em 0}
+.leg{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;margin-top:4px}.leg i{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-inline-end:6px}
+.forms{columns:2 340px;column-gap:40px}.forms div{break-inside:avoid;border-bottom:1px solid var(--line);padding:8px 0}.forms div>span:first-child{font-size:14px;color:var(--sub)}
+@media(max-width:860px){.th{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.toc{position:static}#f-phasor svg text,#f-pole svg text{font-size:20px}}
+</style>
+<div class="band deep"><div class="in"><h1>理論と特性曲線</h1><p>電験二種までに問われる範囲を、数値を動かせる図と一緒に学びます。特記のない量は、定格を1とする単位法(p.u.)です。</p></div></div>
+<div class="toc"><div id="toc"></div></div>
+<div class="band" style="padding-top:8px"><div class="in" id="theory">
+
+<section class="th" id="t-principle" data-t="原理と構造"><h2>回転速度は周波数と極数だけで決まる</h2>
+<div><p>直流で励磁した回転子(界磁)を回すと、固定子の三相巻線を横切る磁束が変化し、三相の誘導起電力が生じます。並列運転中の回転速度は系統周波数に同期します。</p>
+<div class="key">$$N_s=\frac{120f}{p}\ [\mathrm{min^{-1}}]$$ $$E_0=4.44\,k_w f n\phi\ [\mathrm V]$$</div>
+<p>$p$ は極数、$k_w$ は巻線係数(分布巻係数×短節巻係数)、$n$ は1相の直列巻数、$\phi$ は毎極の磁束です。分布巻や短節巻は起電力を少し下げる代わりに、高調波を減らして波形を正弦波に近づけます。</p></div>
+<figure id="f-pole"></figure>
+<div class="wide"><table><thead><tr><th></th><th>水車発電機</th><th>タービン発電機</th></tr></thead><tbody>
+<tr><th>回転速度・極数</th><td>低速・多極</td><td>高速・2極または4極</td></tr><tr><th>回転子</th><td>突極形。直径が大きく軸方向に短い</td><td>円筒形。遠心力に耐えるため細長い</td></tr>
+<tr><th>短絡比の目安</th><td>0.8〜1.2(鉄機械)</td><td>0.5〜0.7程度(銅機械)</td></tr><tr><th>リアクタンス</th><td>$x_d>x_q$</td><td>$x_d\fallingdotseq x_q$</td></tr><tr><th>主な冷却</th><td>空気冷却</td><td>空気、水素、水(固定子)</td></tr></tbody></table></div></section>
+
+<section class="th" id="t-reaction" data-t="電機子反作用"><h2>電機子反作用は力率で性質が変わる</h2>
+<div class="wide"><p>電機子電流がつくる磁束が、界磁磁束に影響する現象です。無負荷誘導起電力 $\dot E_0$ と電流 $\dot I$ の位相差 $\psi$ で、作用が決まります。</p>
+<ul><li><b>同相</b>:交差磁化作用(横軸反作用)</li><li><b>90°遅れ</b>:減磁作用(直軸反作用)</li><li><b>90°進み</b>:増磁作用(直軸反作用)</li></ul>
+<p>この効果を電圧降下に置き換えたものが電機子反作用リアクタンス $x_a$ です。漏れリアクタンス $x_l$ との和が<b>同期リアクタンス</b> $x_s=x_a+x_l$ になります。</p><p>同期電動機では電流の向きが逆なので、遅れ電流で<b>増磁</b>、進み電流で<b>減磁</b>になります。上の分類は発電機の場合です。</p></div>
+<div class="wide ra" id="ra-box">
+<style>
+.ra{background:var(--pane);border-radius:8px;padding:18px}.ra .two{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}.ra h3{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.ra h3 small{font-size:14px;font-weight:400;color:var(--sub)}
+.ra svg{display:block;width:100%}.ra svg.mc{max-width:400px;margin:4px auto}.ra .st{font-size:14px;color:var(--sub);min-height:4.4em;font-variant-numeric:tabular-nums}.ra .st b{display:block;font-size:20px;color:var(--ink);line-height:1.4}
+#ra-pre,.ra .bt{display:flex;flex-wrap:wrap;gap:8px}#ra-tab td.on{background:var(--ink);color:var(--bg);font-weight:700}#ra-tab td,#ra-tab th{padding:9px 12px}.ra table{table-layout:fixed}
+@media(max-width:600px){.ra{padding:12px}.ra .two{gap:10px}.ra .st b{font-size:16px}}
+</style>
+<h3>発電機と電動機を並べて見る</h3>
+<p style="max-width:none">同じ力率角の電流を流して比べます。スライダーか条件のボタンを動かすと、左右の電機子磁束が逆の向きに変わります。</p>
+<div id="ra-pre" role="group" aria-label="電流の位相"></div>
+<div class="ctl" style="margin:12px 0"><label for="ra-psi">電流の位相 ψ <output id="ra-psi-v"></output><input type="range" id="ra-psi" min="-90" max="90" step="5" value="45"></label><label for="ra-i">電機子電流の強さ <output id="ra-i-v"></output><input type="range" id="ra-i" min="0" max="1" step=".05" value=".6"></label></div>
+<div class="two"><div><h3>発電機 <small>起電力 E₀ を基準</small></h3><svg class="mc" id="ra-g" viewBox="0 0 260 260" role="img" aria-label="発電機の磁束と電流"></svg><div class="st" id="ra-gr"></div><svg id="ra-gw" viewBox="0 0 360 76" aria-hidden="true"></svg></div>
+<div><h3>電動機 <small>逆起電力とつり合う電圧 −E₀ を基準</small></h3><svg class="mc" id="ra-m" viewBox="0 0 260 260" role="img" aria-label="電動機の磁束と電流"></svg><div class="st" id="ra-mr"></div><svg id="ra-mw" viewBox="0 0 360 76" aria-hidden="true"></svg></div></div>
+<div class="leg"><span><i style="border-color:var(--red)"></i>界磁磁束 Φf</span><span><i style="border-color:var(--c2)"></i>電機子磁束 Φa・電流の波形</span><span><i style="border-color:var(--c3)"></i>合成磁束 Φ</span><span><i style="border-color:var(--c1)"></i>基準電圧の波形</span><span>ギャップの帯の高さ:磁束密度(赤N・青S)</span><span>●手前向き ×奥向きの電流</span></div>
+<div class="bt" style="margin:12px 0"><button id="ra-run">一時停止</button><button id="ra-up">界磁を上向きで止める</button></div>
+<table><thead><tr><th>電流の位相</th><th>発電機</th><th>電動機</th></tr></thead><tbody id="ra-tab"></tbody></table>
+<p class="note" style="max-width:none">塗られた欄が、いま現れている作用です。中間の位相では、直軸の作用(増磁・減磁)と交差磁化作用が同時に現れます。回転は反時計回りです。同相のとき、発電機では電機子磁束が回転子の後ろから引き止め、電動機では前から引っ張ります。</p>
+</div></section>
+
+<section class="th" id="t-circuit" data-t="等価回路"><h2>等価回路とベクトル図が計算の出発点になる</h2>
+<div><p>1相分を、起電力 $\dot E_0$ と同期インピーダンス $\dot Z_s=r_a+jx_s$ の直列回路で表します。</p>
+<svg viewBox="0 0 420 190" role="img" aria-label="同期発電機の1相等価回路" id="eqc"></svg>
+<div class="key">$$\dot E_0=\dot V+(r_a+jx_s)\dot I$$ $$E_0=\sqrt{(V\cos\varphi+r_aI)^2+(V\sin\varphi+x_sI)^2}$$</div>
+<p>$V$ は<b>相電圧</b>です。線間電圧で与えられたら、先に $\sqrt3$ で割ります。$\dot E_0$ と $\dot V$ の位相差 $\delta$ が負荷角(内部相差角)です。$\dot V$ と $\dot I$ の位相差 $\varphi$ は力率角で、別の角です。違いは<a href="#t-angle">3つの角</a>でまとめます。</p></div>
+<figure id="f-phasor"></figure></section>
+
+<section class="th" id="t-curve" data-t="飽和曲線と短絡比"><h2>2本の曲線から短絡比と同期インピーダンスが求まる</h2>
+<div><p>無負荷飽和曲線は定格速度・無負荷で界磁電流と端子電圧の関係を、三相短絡曲線は端子を短絡したときの界磁電流と電機子電流の関係を表します。短絡時は減磁作用で鉄心が飽和しないため、短絡曲線はほぼ直線です。</p>
+<div class="key">$$K_s=\frac{I_{f1}}{I_{f2}}=\frac{I_s}{I_n}$$ $$\%Z_s=\frac{100}{K_s}\ [\%],\qquad Z_s=\frac{V_n}{\sqrt3\,I_s}\ [\Omega]$$</div>
+<p>$I_{f1}$ は無負荷で定格電圧を、$I_{f2}$ は短絡して定格電流を生じる界磁電流です。</p>
+<table><thead><tr><th>短絡比が大きい(鉄機械)</th><th>短絡比が小さい(銅機械)</th></tr></thead><tbody><tr><td>同期インピーダンスが小さい</td><td>同期インピーダンスが大きい</td></tr><tr><td>電圧変動率が小さく、安定度が高い</td><td>電圧変動率が大きく、安定度が低い</td></tr><tr><td>線路充電容量が大きい</td><td>線路充電容量が小さい</td></tr><tr><td>重く高価。鉄損・機械損が大きい</td><td>小形軽量。効率が高め</td></tr></tbody></table></div>
+<figure id="f-occ"></figure>
+<div class="wide" style="border-top:1px solid var(--line);padding-top:18px"><h3 style="font-size:22px;margin:0 0 6px">短絡比は、機械の「体格」と「磁気のゆとり」を表す</h3></div>
+<div><p><b>式のとおりに読むと、粘り強さです。</b>無負荷で定格電圧を出す励磁のまま端子を短絡し、流れ続ける電流が定格の何倍かを表します。1.0なら定格と同じ、0.6なら6割しか流れません。</p>
+<p><b>中で起きているのは、綱引きです。</b>界磁の磁石は電圧を作ろうとし、電機子電流の反作用はそれを打ち消そうとします。短絡比は、界磁の引く力が、定格電流の反作用の何倍あるかと考えられます。短絡比が大きい機械ほど、負荷電流に引っ張られても電圧が崩れません。</p>
+<p><b>綱引きに強くするには、空隙を広げます。</b>空隙は磁束の通りにくい所なので、電機子電流が磁束を乱しにくくなります。代わりに、同じ電圧を出すための界磁の力が多く要ります。巻線の銅も、それを支える鉄も増え、機械は大きく重くなります。これが鉄機械です。</p>
+<p><b>外から見ると、ばねの硬さです。</b>回転子と固定子は、磁気のばねでつながっています。短絡比が大きいとばねが硬く、同じ負荷でもずれが小さいので、揺さぶられても外れにくくなります。重い回転子は、はずみ車としても働きます。</p>
+<table><tbody><tr><th>大きい(鉄機械)</th><td>どっしりした大型トラック。荷物を積んでも沈まず、横風にも強い。車体は重く高い</td></tr><tr><th>小さい(銅機械)</th><td>軽いスポーツカー。小さく安く作れるが、荷物で沈みやすい。速い励磁制御で姿勢を支える</td></tr></tbody></table></div>
+<figure id="f-body"></figure></section>
+
+<section class="th" id="t-external" data-t="外部特性"><h2>遅れ負荷では電圧が下がり、進み負荷では上がる</h2>
+<div><p>外部特性曲線は、界磁電流と回転速度を一定にして負荷電流を変えたときの端子電圧です。図は定格電流で定格電圧になるように励磁を合わせています。</p>
+<div class="key">$$\varepsilon=\frac{V_0-V_n}{V_n}\times100\ [\%]$$</div>
+<p>$V_0$ は、定格負荷から励磁と速度を変えずに無負荷にしたときの端子電圧です。同期機は $x_s$ が大きいため電圧変動率も大きく、実機ではAVRで電圧を一定に保ちます。</p></div>
+<figure id="f-ext"></figure></section>
+
+<section class="th" id="t-power" data-t="出力と負荷角"><h2>出力は負荷角の正弦で決まる</h2>
+<div><p>$r_a$ を無視した三相出力です。$V,E_0$ を線間電圧にすると、係数3が消えます。</p>
+<div class="key">$$P=\frac{3VE_0}{x_s}\sin\delta$$ $$P=\frac{VE_0}{x_d}\sin\delta+\frac{V^2}{2}\left(\frac1{x_q}-\frac1{x_d}\right)\sin2\delta\ [\mathrm{p.u.}]$$</div>
+<p>下の式は突極機です。第2項の反作用トルク(リラクタンストルク)は、励磁がなくても生じます。最大出力の角度は90°より小さくなります。</p>
+<p>突極機の負荷角は二反作用理論から求めます。</p>$$\tan\delta=\frac{x_qI\cos\varphi}{V+x_qI\sin\varphi}$$
+<p>$dP/d\delta$ を<b>同期化力</b>といい、正の範囲で安定に運転できます。</p></div>
+<figure id="f-pd"></figure></section>
+
+<section class="th" id="t-angle" data-t="3つの角"><h2>負荷角、相差角、力率角は、比べる相手が違う</h2>
+<div><p>どれも位相のずれですが、何と何を比べるかが違います。迷ったら「どの2本の矢印の間か」に戻ります。</p>
+<h3>負荷角は、機械のずれ</h3><p>起電力 $\dot E_0$ は回転子の磁極の位置、端子電圧 $\dot V$ は固定子の回転磁界の位置を表します。負荷角 $\delta$ は、磁極が磁界より先に進んだ角です。負荷をかけるとゴムひもがねじれるように開き、その引っ張りがトルクになります。</p>
+<h3>相差角は、広い意味の言葉</h3><p>2つの電圧の位相差を広く指します。発電機の端子との間なら内部相差角で、負荷角と同じです。送電線や安定度の話では、$\dot E_0$ と遠くの母線の間の角 $\delta_0$ を指すことが多く、変圧器と送電線の分だけ大きくなります。</p>
+<h3>力率角は、電流の遅れ</h3><p>同じ場所の電圧と電流の位相差 $\varphi$ です。機械のねじれではなく、有効電力と無効電力の割合を表します。</p></div>
+<figure id="f-ang"></figure>
+<div class="wide"><div class="scroll"><table style="min-width:640px"><thead><tr><th></th><th>負荷角 δ(内部相差角)</th><th>相差角 δ₀(系統まで含む)</th><th>力率角 φ</th></tr></thead><tbody>
+<tr><th>比べる2つ</th><td>起電力 E₀ と端子電圧 V</td><td>起電力 E₀ と無限大母線の電圧</td><td>端子電圧 V と電流 I</td></tr><tr><th>たとえると</th><td>回転子と固定子をつなぐゴムひものねじれ</td><td>遠くの相手までつないだ、長いゴムひものねじれ</td><td>電圧の号令に対する、電流の遅れ</td></tr><tr><th>主に決めるもの</th><td>原動機の出力。励磁を強めると小さくなる</td><td>出力、励磁、送電線のリアクタンス</td><td>並列中は主に励磁。単独運転では負荷</td></tr><tr><th>分かること</th><td>同期を保つ余裕</td><td>送電できる限界と、事故時の安定度</td><td>無効電力の向きと大きさ、力率</td></tr><tr><th>注意する値</th><td>円筒機の定態の限界は90°</td><td>全体のリアクタンスで90°が限界。電線が長いほど余裕が減る</td><td>0°で力率1。進みが大きいと端部の過熱に注意</td></tr></tbody></table></div>
+<p>図で有効電力を変えずに励磁だけを強めると、δ は小さくなり、φ は遅れ側へ大きくなります。反対向きに動くので、同じ角ではないことが分かります。回転子の実際のずれ(機械角)は、電気角の δ を極対数で割った値です。12極で δ が30°なら、軸のずれは5°です。</p>
+<p class="note" style="max-width:none">本や論文によっては、負荷角と相差角を同じ意味で使ったり、E₀ と母線の間を負荷角と呼んだりします。問題文の定義を先に確かめます。参考資料:<a href="https://www.hitachihyoron.com/jp/pdf/1965/11/1965_11_01.pdf">相差角と内部相差角を区別して使う例(日立評論)</a></p></div></section>
+
+<section class="th" id="t-vcurve" data-t="V曲線と可能出力"><h2>励磁は無効電力を、原動機は有効電力を決める</h2>
+<div><p>無限大母線に並列した発電機では、端子電圧と周波数が系統で決まります。ガイドベーンを開けば有効電力が、励磁を強めれば<b>遅れ無効電力</b>の供給が増えます。</p>
+<p>出力一定で励磁を変えると電機子電流はV字を描きます。谷底が力率1で、右が過励磁(遅れ力率)、左が不足励磁(進み力率)です。点線より左は安定限界(δ=90°)を超えます。</p>
+<p>可能出力曲線は、運転できる $P$–$Q$ の範囲です。遅れ側は界磁巻線の温度、中央は電機子巻線の温度と原動機の出力、進み側は固定子鉄心端部の過熱と安定度で制限されます。</p></div>
+<div><figure id="f-v"></figure><div style="height:16px"></div><figure id="f-cap"></figure><div style="height:16px"></div><figure id="f-op"></figure></div></section>
+
+<section class="th" id="t-parallel" data-t="並行運転"><h2>並行運転には5つの条件がそろう必要がある</h2>
+<div><table><thead><tr><th>一致させる量</th><th>不一致のとき</th></tr></thead><tbody><tr><td>起電力の大きさ</td><td>無効横流(無効循環電流)が流れる</td></tr><tr><td>起電力の位相</td><td>同期化電流(有効横流)が流れる</td></tr><tr><td>周波数</td><td>同期化電流が周期的に流れ、乱調の原因になる</td></tr><tr><td>波形</td><td>高調波無効横流が流れ、巻線が過熱する</td></tr><tr><td>相回転</td><td>短絡に近い大電流になる</td></tr></tbody></table>
+<div class="key">$$I_c=\frac{E_A-E_B}{2Z_s}$$ $$R=\frac{(N_2-N_1)/N_n}{(P_1-P_2)/P_n}\times100\ [\%]$$</div>
+<p>$I_c$ は、インピーダンスの等しい2台の間の循環電流、$R$ は速度調定率です。負荷の増加分は、速度調定率が小さい機ほど多く、定格容量比でみて調定率に反比例して分担します。</p></div>
+<figure id="f-droop"></figure></section>
+
+<section class="th" id="t-short" data-t="突発短絡"><h2>突発短絡電流は3段階で減衰する</h2>
+<div><p>無負荷運転中に端子が三相短絡すると、制動巻線と界磁巻線が磁束を保とうとするため、最初は小さいリアクタンスで大電流が流れます。</p>
+<ul><li><b>初期過渡</b> $x_d''$:制動巻線が有効(数十ms)</li><li><b>過渡</b> $x_d'$:界磁巻線が有効(1〜2秒)</li><li><b>定常</b> $x_d$:持続短絡電流</li></ul>
+<div class="key">$$i_{ac}=\left(\tfrac1{x_d''}-\tfrac1{x_d'}\right)e^{-t/T_d''}+\left(\tfrac1{x_d'}-\tfrac1{x_d}\right)e^{-t/T_d'}+\tfrac1{x_d}$$</div><p>これは交流分の実効値です。電圧が零の瞬間に短絡した相では、直流分が最大になります。</p><p>三相の電圧は120°ずつずれているので、直流分が3相とも0になることはありません。3相の直流分の合計は、いつも0です。</p><p>遮断器が開くときに残っている電流は、初期の値より小さくなります。遮断器の選定では、開くまでの時間で減った交流分と、残っている直流分の両方を見ます。片対数で描くと、それぞれの成分の傾きから時定数を読み取れます。</p></div>
+<div><figure id="f-sc"></figure><div style="height:16px"></div><figure id="f-sc3"></figure><div style="height:16px"></div><figure id="f-scl"></figure></div></section>
+
+<section class="th" id="t-stable" data-t="安定度"><h2>加速面積より減速面積が大きければ同期を保てる</h2>
+<div><p>機械入力と電気出力の差が、回転子を加減速します。</p>
+<div class="key">$$\frac{2H}{\omega_0}\frac{d^2\delta}{dt^2}=P_m-P_e$$</div>
+<p>図は、2回線送電の1回線で三相短絡が起き、角度 $\delta_c$ で故障回線を遮断した場合です。故障中の出力は0としています。朱の加速面積と同じ面積を、青の減速側で取れれば安定です。</p>
+<p>安定度を高める対策は、高速遮断と再閉路、速応励磁、リアクタンスの低減(多回線化、直列コンデンサ)、慣性の増加、制動抵抗、高速バルブ制御などです。</p></div>
+<figure id="f-eac"></figure></section>
+
+<section class="th" id="t-other" data-t="現象と保守"><h2>論説で問われる現象と対策</h2>
+<div><h3>自己励磁現象</h3><p>無負荷の長距離送電線を接続すると、進み電流の増磁作用で、励磁がなくても端子電圧が異常に上昇することがあります。</p>$$K_s>\frac{Q'}{P_n}\left(\frac{V_n}{V'}\right)^2(1+\sigma)$$<p class="note">$Q'$ は電圧 $V'$ での線路充電容量、$P_n$ と $V_n$ は発電機の定格容量と定格電圧、$\sigma$ は飽和率です。対策は、短絡比の大きい発電機の使用、複数台の並列、受電端への分路リアクトルや変圧器の接続です。</p>
+<h3>乱調</h3><p>負荷の急変などで負荷角が周期的に振動する現象です。制動巻線、はずみ車効果の増加、調速機の適正化、PSSで抑えます。</p></div>
+<div><h3>進相運転</h3><p>軽負荷時に系統の余剰な無効電力を吸収する運転です。固定子鉄心端部の過熱、定態安定度の低下、所内電圧の低下に注意します。</p>
+<h3>不平衡負荷</h3><p>逆相電流がつくる磁界は回転子に対して2倍の速度で回り、回転子表面や制動巻線に2倍周波数の渦電流を流して過熱させます。逆相耐量 $I_2^2t$ で管理します。</p>
+<h3>損失と効率</h3><p>無負荷損(鉄損、機械損、界磁抵抗損の無負荷分)と負荷損(電機子銅損、漂遊負荷損)に分けます。</p>$$\eta=\frac{P}{P+\text{全損失}}\times100\ [\%]$$</div></section>
+
+<section class="th" id="t-forms" data-t="公式集"><h2>公式集</h2><div class="wide forms" id="forms"></div></section>
+</div></div></section>
+
+<!-- ======== 3 ======== -->
+<section class="page" id="p-simulator" hidden>
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px 28px}
+.plant{background:#072a30;border-radius:8px;overflow-x:auto}.plant svg{display:block;width:100%;min-width:690px}.plant text{fill:#e6f0ef}.plant .v{fill:#fff;font-weight:700}.plant .d{fill:#a9c6c8}
+.ops{display:grid;gap:8px;align-content:start}.ops .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ops fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}.ops legend{font-weight:700;padding:0;margin-bottom:5px}
+.ops button{font-size:14.5px;padding:6px 8px}
+#s-msg{min-height:3.4em;margin:0;padding:10px 14px;background:var(--pane);border-radius:6px;font-size:15px;line-height:1.55;max-width:none;grid-column:1/-1}
+.strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px 26px;margin-top:20px}.strips h3{font-size:15px;display:flex;flex-wrap:wrap;gap:2px 14px;font-weight:700}.strips h3 span{font-variant-numeric:tabular-nums}.strips canvas{width:100%;height:150px;display:block;border-bottom:1px solid var(--line)}
+.sc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-top:16px}.sc button{text-align:start;padding:11px 14px;align-content:start;font-size:14px;line-height:1.5}.sc b{display:block;font-size:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}@media(max-width:960px){.desk,.duo{grid-template-columns:minmax(0,1fr)}}
+.bd{width:100%;min-width:520px;display:block}
+</style>
+<div class="band" style="padding-bottom:20px"><div class="in"><h1>励磁・AVR・調速機シミュレータ</h1><p>水車、調速機、サイリスタ励磁、発電機、系統を結合して実時間で計算します。定格80%で並列運転中の状態から始まります。</p>
+<div class="desk">
+<div><div class="plant"><svg viewBox="0 0 960 500" id="plant" role="img" aria-label="発電所の系統図と現在値"></svg></div></div>
+<div class="ops">
+<fieldset><legend>運転操作</legend><div class="two"><button id="s-start">起動</button><button id="s-stop">停止</button><button id="s-41">界磁遮断器 41</button><button id="s-sync">自動同期並列</button><button id="s-52">遮断器 52 切</button><button id="s-reset">初期状態へ</button></div></fieldset>
+<label for="s-mode">接続先<br><select id="s-mode" style="width:100%"><option value="grid">無限大母線(系統並列)</option><option value="iso">単独負荷(単独運転)</option></select></label>
+<div class="ctl" id="s-set" style="grid-template-columns:1fr"></div>
+<div class="two"><button id="s-pause">一時停止</button><button id="s-fast">速度 1倍</button></div>
+</div>
+<p id="s-msg" role="status"></p></div>
+<div class="strips" id="strips"></div>
+<h2 style="margin-top:34px">外乱を加えて、制御の働きを見る</h2><div class="sc" id="scen"></div>
+</div></div>
+
+<div class="band" style="background:var(--pane)"><div class="in"><h2>サイリスタ励磁回路:制御角αで界磁電圧を変える</h2>
+<p>発電機端子から励磁用変圧器で降圧し、三相全波サイリスタブリッジで直流にして界磁へ送ります。6個のサイリスタは60°ごとに点弧し、常に上側1個と下側1個が導通します。</p>
+<div class="duo"><div class="scroll"><svg viewBox="0 0 520 350" id="bridge" class="bd" role="img" aria-label="三相サイリスタブリッジ"></svg></div><div style="position:relative"><svg id="wave" style="width:100%;display:block"></svg></div></div>
+<div class="ctl" style="margin-top:12px;align-items:end"><label for="b-alpha">制御角 α <output id="b-alphao"></output><input type="range" id="b-alpha" min="0" max="150" value="60"></label><button id="b-link" aria-pressed="true">上のシミュレータのαに連動</button><button id="b-run" aria-pressed="true">波形を送る</button></div>
+<div class="read" id="b-read"></div>
+<div class="duo" style="margin-top:14px"><div>$$E_d=1.35\,V_2\cos\alpha$$<p>αが90°より小さいと整流運転です。90°を超えると平均電圧が負になり、界磁のエネルギーを交流側へ返すインバータ運転になります。事故時に界磁を急速に減衰させるときに使います。式は電流が連続し、転流重なり角と素子の電圧降下を無視した場合です。</p></div>
+<div><table><thead><tr><th>励磁方式</th><th>特徴</th></tr></thead><tbody><tr><td>サイリスタ(静止形)</td><td>回転励磁機が不要で応答が速い。系統事故で端子電圧が下がると、励磁電圧の上限も下がる</td></tr><tr><td>ブラシレス</td><td>回転整流器を使い、ブラシと集電環が不要。保守が容易だが、界磁を直接遮断できない</td></tr><tr><td>交流励磁機・直流励磁機</td><td>主機と直結した励磁機を使う。系統事故の影響を受けにくいが、応答は遅め</td></tr></tbody></table></div></div>
+</div></div>
+
+<div class="band" id="y-top"><div class="in"><h2>自分で同期投入する</h2><p>針が右回りなら発電機が速く、左回りなら遅い状態です。遮断器は、指令を出してから接点が閉じるまでに0.1秒かかります。針が真上に来る少し前に押します。</p>
+<div class="plant" style="margin-top:12px"><svg id="y-s" viewBox="0 0 860 320" role="img" aria-label="同期検定器とベクトル図"></svg></div>
+<div class="ctl" style="margin-top:12px;align-items:end"><label for="y-f">周波数の差(発電機−系統) <output id="y-f-v"></output><input type="range" id="y-f" min="-.6" max="1" step=".02" value=".3"></label><label for="y-v">電圧の差 <output id="y-v-v"></output><input type="range" id="y-v" min="-15" max="15" step=".5" value="6"></label><button id="y-auto">差を小さくそろえる</button><button class="main" id="y-go">52を投入</button></div>
+<p class="say" id="y-say" role="status">同期検定器の針を見て、上の印に重なる少し前に投入します。</p><div class="read" id="y-r"></div>
+<p class="note" style="max-width:none">「並列成功」は、位相差10°、電圧差5%、周波数差0.2 Hz以内を目安にしています。突入電流は、発電機の過渡リアクタンスと系統を合わせて0.45 p.u.とした概算です。実際の許容値は、設備の仕様に従います。</p></div></div>
+<div class="band" id="go-top"><style>#go-st{position:relative;height:min(72vh,640px);min-height:430px;border-radius:8px;overflow:hidden;background:linear-gradient(#1d6a73,#0a3339)}#go-st canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#go-st svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#go-vw,#go-m{display:flex;flex-wrap:wrap;gap:8px}#go-vw{margin-top:10px}#go-vw button{font-size:14px;padding:5px 12px}
+#go-steps{display:grid;gap:4px;counter-reset:a;margin-bottom:12px}#go-steps button{font-size:14.5px;text-align:start;border:0;border-inline-start:6px solid var(--line);border-radius:0 6px 6px 0;min-height:40px;padding:5px 12px}#go-steps button::before{counter-increment:a;content:counter(a)". "}#go-steps .done{border-color:var(--ok)}#go-steps button[aria-pressed=true]{background:var(--run);color:light-dark(#fff,#1c0b07);border-color:var(--run)}#go-steps .go{animation:bk 1.1s ease-in-out infinite}#go-say{min-height:10.5em;margin:0 0 12px}#go-say b{display:block;font-size:20px;line-height:1.5}@media(max-width:960px){#go-st{height:56vh}#go-say{min-height:0}}</style>
+<div class="in"><h2>調速機の中の圧油の動き</h2><p>制御装置の弱い電気信号を、3段階で大きな力に変えます。コンバータがパイロット弁を動かし、その油が主配圧弁を動かし、主配圧弁がサーボモータへ大量の圧油を送ります。急停止弁は、この流れの途中に入り、いつでも停止側へ切り替えられます。</p>
+<div id="go-m" role="group" aria-label="見る動作"><button data-m="0">通常の制御</button><button data-m="1">急停止弁の動作</button></div>
+<div class="v3"><div><div id="go-st"><svg id="go-ln" aria-hidden="true"></svg><p id="go-no" hidden style="padding:20px;color:#fff">このブラウザでは3D表示(WebGL)を使えません。右の説明は読めます。</p></div><div id="go-vw" role="group" aria-label="視点"></div>
+<div class="lamp" style="margin-top:10px"><span><i style="background:#ff5a3c"></i>圧油がかかる</span><span><i style="background:#56aef5"></i>戻り道につながる</span><span><i style="background:#e0b45a"></i>閉じ込められた油</span><span><i style="background:#db3a20"></i>断面(固定側)</span><span><i style="background:#f2c14e"></i>断面(動く部品)</span></div></div>
+<div><div id="go-say" role="status"></div><div id="go-steps"></div><div class="qb"><button class="main" id="go-play">順に再生</button></div>
+<div id="go-o0" class="ctl" style="margin-top:12px;grid-template-columns:1fr"><label for="go-u">開度指令を自分で動かす <output id="go-u-v"></output><input type="range" id="go-u" min="0" max="100" value="40"></label></div>
+<div id="go-o1" hidden style="margin-top:12px"><div class="qb"><button id="go-f" aria-pressed="false">コンバータが開側で固着</button><button id="go-e" aria-pressed="false">52を同時に開く</button></div><p class="note">固着していても、急停止弁が働けば閉じることを確かめられます。</p></div>
+<div class="ctl" style="grid-template-columns:1fr;margin-top:8px"><label for="go-t">閉鎖時間(ストッパの位置) <output id="go-t-v"></output><input type="range" id="go-t" min="4" max="14" value="7"></label></div></div></div>
+<div class="duo" style="margin-top:18px"><div><svg id="go-c" style="width:100%;display:block" role="img" aria-label="開度、回転速度、水圧の推移"></svg><div class="leg"><span><i style="border-color:var(--c3)"></i>ガイドベーン開度 [%]</span><span><i style="border-color:var(--c1)"></i>回転速度 [%]</span><span><i style="border-color:var(--red)"></i>水圧 [%]</span></div></div><div class="read" id="go-r" style="align-content:start"></div></div>
+<div class="duo" style="margin-top:22px"><div><h3>それぞれの役割</h3><table><tbody><tr><th>コンバータ</th><td>電気信号を、機械の動きや油圧に変える。図は、磁石の中の可動コイルでパイロット弁を動かす形</td></tr><tr><th>パイロット弁</th><td>わずかな力で動く小さな弁。主配圧弁を動かす制御油を出し入れする</td></tr><tr><th>主配圧弁</th><td>サーボモータの開側と閉側へ、圧油と戻り道をつなぎ替える。動いた量が、サーボモータの速さになる</td></tr><tr><th>復原</th><td>開度を制御装置へ戻し、行き過ぎる前に弁を中立へ戻す</td></tr></tbody></table></div>
+<div><h3>急停止で押さえる点</h3><table><tbody><tr><th>消磁で停止</th><td>運転中に励磁しておく方式では、電源が切れても停止側へ動く。発電所によっては、励磁で停止する方式もある</td></tr><tr><th>コンバータを切り離す</th><td>制御装置やコンバータの故障に左右されずに閉じられる</td></tr><tr><th>閉鎖の速さ</th><td>主配圧弁のストッパで決まる。速すぎると<a href="#z-top">水圧</a>が、遅すぎると回転速度が上がりすぎる</td></tr><tr><th>遮断器を開く時期</th><td>全閉を確かめてから開く区分と、指令と同時に開く区分がある。名称と組み合わせは発電所ごとに異なる</td></tr></tbody></table></div></div>
+<p class="note" style="max-width:none">部品の配置、寸法、行程は、見やすいように変えた模式図です。弁の段数、急停止弁の位置、励磁と消磁の向きは、製作者や年代によって異なります。途中の段階は、実際の数十分の1の速さで再生します。参考資料:<a href="https://patents.google.com/patent/JP2007303387A/ja">水力機械の調速機:コンバータ・主配圧弁・緩閉鎖弁(JP2007303387A)</a>、<a href="https://kikakurui.com/b0/B0119-2009-01.html">水車及びポンプ水車用語(JIS B 0119)</a>、<a href="https://cals05.pref.akita.lg.jp/koukoku/094006200680060006A00600060006E0/26-DK-41_2.pdf">停止区分の例(秋田県 早口発電所 仕様書)</a></p></div></div>
+<div class="band" id="z-top" style="background:var(--pane)"><div class="in"><h2>閉鎖時間は、水圧と速度の両方で決める</h2><p>上のシミュレータと同じ計算で、閉鎖時間を変えながら負荷遮断を繰り返した結果です。緑の範囲が、両方の限度を満たす閉鎖時間です。</p>
+<div class="duo" style="margin-top:12px"><div><div><svg id="z-s" style="width:100%;display:block" role="img" aria-label="閉鎖時間と水圧上昇・速度上昇の関係"></svg></div><div class="leg"><span><i style="border-color:var(--c1)"></i>水圧上昇(破線は限度)</span><span><i style="border-color:var(--red)"></i>速度上昇(破線は限度)</span></div><div class="read" id="z-r"></div></div>
+<div><div class="ctl"><label for="z-t">閉鎖時間 <output id="z-t-v"></output><input type="range" id="z-t" min="2" max="20" step=".5" value="8"></label><label for="z-p">遮断する出力 <output id="z-p-v"></output><input type="range" id="z-p" min="30" max="100" step="10" value="90"></label><label for="z-w">水圧管の時定数 Tw <output id="z-w-v"></output><input type="range" id="z-w" min=".4" max="3" step=".2" value="1.2"></label><label for="z-h">慣性定数 H <output id="z-h-v"></output><input type="range" id="z-h" min="2" max="7" step=".5" value="3.5"></label><label for="z-a">水圧上昇の限度 <output id="z-a-v"></output><input type="range" id="z-a" min="15" max="60" step="5" value="35"></label><label for="z-b">速度上昇の限度 <output id="z-b-v"></output><input type="range" id="z-b" min="25" max="60" step="5" value="45"></label></div>
+<p class="say" id="z-say" role="status"></p><p>水圧管が長く流速が大きいほど、$T_w$ が大きくなり、水圧が上がりやすくなります。慣性定数が大きいほど、速度は上がりにくくなります。</p><div class="key">$$T_w=\frac{Lv}{gH_0},\qquad \Delta H=\frac{a\,\Delta v}{g}\ (\text{急閉鎖})$$</div><p class="note">計算は水を縮まないものとして扱うので、ごく速い閉鎖で起きる圧力波は含みません。</p></div></div></div></div>
+<div class="band"><div class="in duo">
+<div><h2>AVR:端子電圧を設定値に保つ</h2><div class="scroll"><svg viewBox="0 0 560 190" class="bd" id="bd-avr" role="img" aria-label="AVRのブロック線図"></svg></div>
+<p>PTで検出した端子電圧と設定値の差を増幅し、αを決めます。並列中に電圧設定を上げると、系統との電圧差が広がり、<b>遅れ無効電力</b>の供給が増えます。系統が強いほど、わずかな設定変更で無効電力が大きく動きます。</p><div class="ctl" id="s-avr"></div><p><button id="s-pss" aria-pressed="false">PSS(系統安定化装置)</button> <button id="s-auto" aria-pressed="true">AVR自動</button></p><p class="note">手動にすると界磁電流を一定に保ちます。負荷の変化や遮断で電圧がどう動くかを比べられます。</p></div>
+<div><h2>GOV:回転速度から開度を決める</h2><div class="scroll"><svg viewBox="0 0 560 190" class="bd" id="bd-gov" role="img" aria-label="調速機のブロック線図"></svg></div>
+<p>速度偏差をPIDで演算し、サーボモータでガイドベーンを動かします。水車は開度を開いた瞬間に水圧が下がり、出力が一度<b>逆向き</b>に振れます。閉鎖を速めると速度上昇は減りますが、水圧上昇(水撃作用)が大きくなります。</p><div class="ctl" id="s-gov"></div></div>
+<div style="grid-column:1/-1"><h3>計算モデル</h3><p class="note" style="max-width:none">発電機:1軸モデル($x_d=1.0,\ x_q=0.65,\ x_d'=0.3,\ T_{d0}'=5\,\mathrm s,\ H=3.5\,\mathrm s$、定格50 Hz)。系統リアクタンス0.3。水車:損失のない水圧管1本の剛性水柱モデル。励磁用変圧器の二次は400 V相当です。制動巻線の過渡、AVR・GOVの保護や制限機能の多くは省略しています。値は教材用の代表値で、実機の設定には使えません。</p></div>
+</div></div></section>
+
+<!-- ======== 4 ======== -->
+<section class="page" id="p-exam" hidden>
+<style>
+.ex{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px 40px;align-items:start}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.filt button{font-size:14px;padding:4px 14px}
+.ql{display:grid;max-height:660px;overflow-y:auto;border-top:1px solid var(--line)}.ql button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;padding:9px 10px;display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:15px}.ql small{display:block;color:var(--sub);font-size:13px}.ql button[aria-pressed=true]{background:var(--pane);color:var(--ink)}.ql i{font-style:normal;font-weight:700}
+.q{background:var(--pane);border-radius:8px;padding:clamp(16px,2.4vw,30px)}.q h2{margin:4px 0 8px;font-size:25px}.q>p{max-width:46em}
+.opts{display:grid;gap:8px;margin:14px 0}.opts button{text-align:start;font-size:16px}.opts button.r{border:2px solid var(--ok)}.opts button.w{border:2px solid var(--red)}
+.bl{display:grid;gap:10px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}.bl select{width:100%}
+.num{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.num input{width:160px;min-height:44px;font-size:17px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:4px 12px}
+.res{font-weight:700;font-size:18px}.sol{border-top:1px solid var(--line);margin-top:16px;padding-top:6px}details summary{cursor:pointer;font-weight:700;min-height:40px;padding-block:6px}
+.bar{height:10px;background:#ffffff2e;border-radius:5px;overflow:hidden;max-width:560px;margin-top:12px}.bar i{display:block;height:100%;background:#ff7a5f}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}.ql{max-height:260px}}
+</style>
+<style>#e-tab{display:flex;gap:8px;flex-wrap:wrap}#e-tab a{color:#f2f8f7;text-decoration:none;border:1px solid #ffffff66;border-radius:6px;padding:8px 18px;min-height:44px}#e-tab a[aria-current]{background:#f2f8f7;color:#10282c;font-weight:700}
+.nq{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 40px;align-items:start}.nset{display:grid;gap:14px}@media(min-width:901px){#n-q{grid-row:1/3}.nq{grid-template-rows:auto 1fr}}.nset b{display:block;margin-bottom:6px}.plate{width:max-content;max-width:100%;min-width:190px;background:#e9efed;color:#10282c;border:3px solid #74837f;border-radius:10px;padding:14px 34px;font:700 76px/1.1 "Zen Kaku Gothic New",sans-serif;text-align:center;box-shadow:inset 0 0 0 4px #fff;font-variant-numeric:tabular-nums}.plate.tx{font-size:clamp(22px,3.4vw,32px);line-height:1.4;padding:24px 30px}.ask{font-size:18px;font-weight:700}#n-q{min-height:470px}#n-q kbd{font:700 14px/1 inherit;border:1px solid var(--line);border-radius:4px;padding:3px 8px;margin-inline-end:6px;color:var(--sub)}#n-tb td b{display:block}#n-tb th{width:3em;font-size:18px}#n-tb td:last-child{width:2em}
+@media(max-width:900px){.nq{grid-template-columns:minmax(0,1fr)}.nset{order:-1}.nmix{order:1}}</style>
+<div class="band deep" style="padding-bottom:0"><div class="in"><nav id="e-tab" aria-label="問題の種類"><a href="#exam">同期機の問題</a><a href="#drill">計算ドリル</a><a href="#numbers">制御器具番号</a><a href="#review">苦手と復習</a></nav></div></div>
+<div id="e-exam"><div class="band deep"><div class="in"><h1>電験の同期機問題</h1><p>過去問は、論点と数値をもとに書き直しています。原文と公式の解答は、各問のリンク先で確認してください。「オリジナル」は二種の対策用に新しく作った問題です。</p><div id="x-sum" style="font-weight:700"></div><div class="bar"><i id="x-bar"></i></div></div></div>
+<div class="band"><div class="in"><div class="filt" id="x-filt" role="group" aria-label="絞り込み"></div>
+<div class="ex"><div class="ql" id="x-list"></div><article class="q" id="x-q"></article></div></div></div></div>
+
+<div id="e-drill" hidden><div class="band deep"><div class="in"><h1>計算ドリル</h1><p>毎回違う数値で出ます。手が止まったら、途中式を1行ずつ開けます。答えは3桁ほどの有効数字で入力してください。</p></div></div><div class="band"><div class="in"><style>.ds{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:8px 0}.ds>b{color:var(--red)}</style><div class="ex"><div class="ql" id="d-l"></div><article class="q" id="d-q"></article></div></div></div></div>
+<div id="e-rev" hidden><div class="band deep"><div class="in"><h1>苦手分野と復習</h1><p>問題、計算ドリル、器具番号、事故の予想の結果をまとめています。間違えた問題はすぐ、正解した問題は1日、3日、7日、14日、30日と間隔を空けて、もう一度出します。</p></div></div><div class="band"><div class="in"><style>.rb{display:grid;grid-template-columns:9.5em minmax(60px,1fr) 3.2em 3.6em 5em;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}.rb div{height:12px;background:var(--grid);border-radius:4px;overflow:hidden}.rb i{display:block;height:100%}.rb b{text-align:end;font-variant-numeric:tabular-nums}.rb small{color:var(--sub)}#r-day{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;align-items:end;height:140px;max-width:560px;text-align:center;font-size:13px}#r-day i{display:block;background:var(--c1);border-radius:3px 3px 0 0}#r-day small{color:var(--sub);border-top:1px solid var(--line);display:block}@media(max-width:600px){.rb{grid-template-columns:7.5em minmax(30px,1fr) 3em 4.6em}.rb small{display:none}}</style>
+<div class="duo"><div><h2>今日の復習</h2><div id="r-due"></div></div><div><h2>分野ごとの正答率</h2><p id="r-adv"></p><div id="r-cat"></div></div></div><h2 style="margin-top:34px">解いた数(14日間)</h2><div id="r-day"></div><p class="note" style="margin-top:22px">記録は、いま使っているブラウザの中にだけ残ります。別の端末やブラウザには引き継がれません。 <button id="r-clr">記録を消す</button></p></div></div></div>
+
+<div id="e-no" hidden><div class="band deep"><div class="in"><h1>制御器具番号の一問一答</h1><p>単線結線図や保護・制御の図面に出てくる番号を、繰り返し答えて覚えます。間違えた番号は「苦手だけ」で復習できます。</p><div id="n-st" style="font-weight:700"></div><div class="bar"><i id="n-bar"></i></div></div></div>
+<div class="band"><div class="in"><div class="nq"><article class="q" id="n-q"></article><div class="nset"><div><b>出題の向き</b><div class="qb" id="n-mode"><button data-v="n">番号 → 名称</button><button data-v="t">名称 → 番号</button><button data-v="x">まぜる</button></div></div><div><b>範囲</b><div class="qb" id="n-sc"><button data-v="h">水力でよく使う</button><button data-v="a">全部</button><button data-v="w">苦手だけ</button></div></div>
+</div><div class="nset nmix"><div><b>まぎらわしい組</b><p class="note" style="margin:0">27 不足電圧 / 59 過電圧<br>51 交流過電流 / 76 直流過電流<br>52 交流遮断器 / 72 直流遮断器<br>26 静止器温度 / 49 回転機温度<br>2 始動・閉路限時 / 62 停止・開路限時<br>65 調速 / 77 負荷調整 / 90 電圧調整</p></div><p class="note" style="margin:0">番号の後ろに付く文字は、用途や対象を表す補助記号です。例:33Q(油面検出)、33W(水位検出)、21B(側路弁)、52F1(フィーダ1の遮断器)。</p></div></div>
+<details style="margin-top:26px"><summary>番号の一覧を見る</summary><table id="n-tb"><tbody id="n-all"></tbody></table></details>
+<p class="note" style="max-width:none">名称は JEM 1090 の基本器具番号を短く書き直したもの、説明は学習用の補足です。58と93は予備のため除いています。正式な定義は規格の本文で確認してください。参考資料:<a href="https://78faman.com/jem1090/">制御器具番号(78faman)</a>、<a href="https://hayamihyou.net/device-number/">制御器具番号早見表</a></p></div></div></div>
+</section>
+
+<!-- ======== 5 ======== -->
+<section class="page" id="p-sequence" hidden>
+<style>
+:root{--run:light-dark(#d1341b,#ff7a5f)}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.35}}
+.qb{display:flex;flex-wrap:wrap;gap:8px}
+#q-ph{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:20px;overflow-x:auto;padding:6px 4px 10px;margin:16px 0 10px}
+#q-ph button{position:relative;min-height:84px;padding:9px 12px;border:2px solid var(--line);border-radius:8px;text-align:start;display:grid;align-content:space-between;background:var(--pane);color:var(--sub);overflow:visible}
+#q-ph button:not(:last-child)::after{content:"";position:absolute;inset-inline-end:-18px;top:50%;margin-top:-7px;border:7px solid transparent;border-inline-start:10px solid var(--line);border-inline-end:0}
+#q-ph b{font-size:18px;display:block}#q-ph small{font-size:13px}#q-ph i{display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}#q-ph u{display:block;height:100%;background:currentColor}
+#q-ph .done{border-color:var(--ok);color:var(--ok)}#q-ph .done::after{border-inline-start-color:var(--ok)!important}
+#q-ph .now{border-color:var(--run);background:var(--run);color:light-dark(#fff,#1c0b07)}#q-ph .now i{background:#0003}#q-ph .now.go{animation:bk 1.1s ease-in-out infinite}
+.sq{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px 26px}
+#q-steps{display:grid;gap:3px;align-content:start;counter-reset:s}#q-steps h3{margin:2px 0 6px}#q-steps p{font-size:14.5px;margin:0 0 8px;color:var(--sub);line-height:1.6}
+#q-steps button{border:0;border-inline-start:6px solid var(--line);border-radius:0 6px 6px 0;background:none;text-align:start;font-size:15px;padding:7px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}#q-steps em{font-style:normal;font-size:13px;flex:none;color:var(--sub)}
+#q-steps .done{border-color:var(--ok)}#q-steps .done em{color:var(--ok);font-weight:700}#q-steps .now{border-color:var(--run);background:var(--pane);font-weight:700;color:var(--ink)}#q-steps .now em{background:var(--run);color:light-dark(#fff,#1c0b07);padding:1px 8px;border-radius:4px}#q-steps .now.go em{animation:bk 1.1s ease-in-out infinite}
+#q-say{min-height:8.6em;padding:12px 18px;background:var(--pane);border-radius:8px;margin-top:12px}#q-say p{max-width:none;margin:.4em 0}
+#q-dev{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px 14px;margin-top:14px}#q-dev div{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;font-size:14px;border-bottom:1px solid var(--line);padding:5px 0}#q-dev i{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--sub)}#q-dev .on i{background:var(--ok);border-color:var(--ok)}#q-dev .mv i{background:var(--run);border-color:var(--run);animation:bk .9s ease-in-out infinite}#q-dev .mv{font-weight:700}#q-dev em{font-style:normal;font-size:13px;color:var(--sub)}#q-dev .mv em{color:var(--run)}
+#q-met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;margin-top:14px;font-size:14px}#q-met b{float:inline-end;font-variant-numeric:tabular-nums}#q-met i{display:block;height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:3px}#q-met u{display:block;height:100%;background:var(--c1)}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}.mrow button{font-size:14px;padding:5px 12px}.mrow span:first-child{font-weight:700}
+.lamp{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.lamp i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:5px}
+@media(max-width:900px){.sq{grid-template-columns:minmax(0,1fr)}.sq>div:last-child{order:-1}#q-ph{grid-auto-columns:118px}}@media(max-width:600px){#q-met{grid-template-columns:1fr 1fr}}
+</style>
+<div class="band"><div class="in"><h1>運転シーケンス</h1><p>停止から負荷運転まで、負荷運転から停止までを、段階のブロックに分けて再生します。ブロックや手順を押すと、そこから始まります。</p>
+<div class="qb" id="q-sel" role="group" aria-label="起動と停止の切り替え"></div>
+<div id="q-ph" role="group" aria-label="段階"></div>
+<div class="lamp"><span><i style="background:var(--ok)"></i>完了・運転中</span><span><i style="background:var(--run)"></i>動作中(点滅)</span><span><i style="background:var(--line)"></i>これから・停止中</span></div>
+<div class="sq" style="margin-top:14px"><div id="q-steps"></div><div><div class="qb" id="q-vw" role="group" aria-label="図の切り替え" style="margin-bottom:10px"><button data-v="p">全体</button><button data-v="o">油管系統図</button><button data-v="w">水管系統図</button></div><div class="plant" id="q-pl"><svg viewBox="0 0 980 552" id="q-plant" role="img" aria-label="発電所の機器の動き"></svg></div>
+<div class="plant" id="q-sys" hidden></div>
+<div class="mrow" id="q-om" hidden><span>手で動かす</span><span>ガイドベーン</span><button data-m="g:1">開く</button><button data-m="g:h">止める</button><button data-m="g:0">閉じる</button><span>入口弁</span><button data-m="va:1">開く</button><button data-m="va:0">閉じる</button><button data-m="auto:0">シーケンスに連動</button></div>
+<div class="mrow" id="q-wm" hidden><span>断水を試す</span><button data-m="stop">冷却水を止める</button><button data-m="auto">シーケンスに連動</button></div>
+<div id="q-say"></div><div class="qb" style="margin:12px 0 0"><button class="main" id="q-play">再生</button><button id="q-prev">前の手順</button><button id="q-next">次の手順</button><button id="q-spd">速さ 1倍</button></div></div></div>
+<div id="q-on" hidden><h2 style="margin-top:30px">油管系統図の見方</h2><div class="lamp" style="margin:8px 0"><span><i style="background:#ff5a3c"></i>圧油(押す油)</span><span><i style="background:#4aa3e0"></i>排油(戻る油)</span><span><i style="background:#c9962c"></i>止まっている油</span><span>白い粒:油の動き</span></div>
+<div class="scroll"><table style="min-width:560px"><tbody><tr><th>圧油タンク</th><td>圧縮空気の力で油圧を蓄える。ポンプが止まっても、弁を閉じられる量を残す</td></tr><tr><th>アンローダ弁</th><td>規定圧になると、ポンプの油を集油槽へ逃がして無負荷で回す。圧力が下がると、タンクへの補給に切り替わる</td></tr><tr><th>配圧弁</th><td>中の棒(スプール)が左右に動き、圧油を開側か閉側へ送る。反対側の油は集油槽へ戻す。中立では両方をふさぎ、開度を保持する</td></tr><tr><th>サーボモータ</th><td>圧油がピストンを押し、反対側の油を押し出す。2台が押しと引きの組になり、調速リングを偏りなく回す</td></tr><tr><th>入口弁サーボモータ</th><td>圧油は開く側だけに入る。閉じるときは油を抜き、おもりの力で戻す</td></tr><tr><th>高圧油ポンプ</th><td>推力軸受の油を使う別の系統。低速時に回転部を浮かせる</td></tr></tbody></table></div><p class="note" style="max-width:none">ブレーキの操作には圧縮空気を使う発電所が多いため、この図には含めていません。油圧装置の構成は発電所によって異なります。</p></div>
+<div id="q-wn" hidden><h2 style="margin-top:30px">水管系統図の見方</h2><div class="scroll"><table style="min-width:560px"><tbody><tr><th>取水</th><td>水圧管や放水路から取る。落差が高い地点では減圧し、低い地点ではポンプで送る</td></tr><tr><th>ストレーナ</th><td>砂やごみを除く。詰まると流量が下がるため、前後の差圧を見て洗浄する</td></tr><tr><th>空気冷却器</th><td>発電機の中を回る温風を水で冷やし、巻線と鉄心の温度を抑える</td></tr><tr><th>軸受油冷却器</th><td>摩擦で温まった潤滑油を冷やす。油の温度が上がると粘度が下がり、油膜が薄くなる</td></tr><tr><th>流量継電器(69W)</th><td>断水を検出し、警報や停止の条件にする。軸受の過熱は38、巻線の過熱は49で検出する</td></tr><tr><th>主軸封水</th><td>主軸と固定部の隙間へ、きれいな水を送る。漏れと異物の侵入を防ぐ</td></tr></tbody></table></div><p class="note" style="max-width:none">温度と流量は、変化の向きを示すための代表値です。温度の変化は実際より速くしています。</p></div>
+<h2 style="margin-top:30px">機器の状態</h2><div id="q-dev"></div><div id="q-met"></div>
+<h2 style="margin-top:34px">各量の動き</h2><div style="position:relative;margin-top:10px"><svg id="q-tr" style="width:100%;display:block" role="img" aria-label="回転速度、電圧、出力、開度の推移"></svg></div><div class="leg"><span><i style="border-color:var(--c1)"></i>回転速度</span><span><i style="border-color:var(--c2);border-top-style:dashed"></i>端子電圧</span><span><i style="border-color:var(--c3)"></i>ガイドベーン開度</span><span><i style="border-color:var(--c4)"></i>有効電力</span><span><i style="border-color:var(--red)"></i>現在位置</span></div>
+<h2 style="margin-top:34px">止め方は、故障の種類で変わる</h2><div class="scroll"><table style="min-width:520px;margin-top:8px"><thead><tr><th>停止の種類</th><th>きっかけの例</th><th>動作</th></tr></thead><tbody><tr><th>通常停止</th><td>計画停止、需給の都合</td><td>負荷を下げてから解列し、上の順序で止める</td></tr><tr><th>急停止</th><td>発電機の内部故障、主変圧器の故障</td><td>52の開放、励磁の停止、ガイドベーンの閉鎖をすぐに行う</td></tr><tr><th>非常停止</th><td>過速度、圧油の異常低下、調速機の故障</td><td>急停止の動作に加え、入口弁も流水中で閉じる</td></tr></tbody></table></div>
+<p>事故ごとの動きは<a href="#fault">事故・保護のページ</a>で、順を追って見られます。</p><p class="note" style="max-width:none">順序、区分の名称、切り替える速度は代表例です。高圧油ポンプや入口弁の動作時期は、発電所によって異なります。実機の操作は、その発電所の手順書に従ってください。操作を自分で試すには<a href="#simulator">励磁・GOVのシミュレータ</a>、弁の動きは<a href="#valve">入口弁のページ</a>を使えます。</p>
+</div></div>
+</section>
+
+<!-- ======== 6 ======== -->
+<!-- ======== 事故と保護 ======== -->
+<section class="page" id="p-fault" hidden>
+<style>.fa{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px 30px;align-items:start}#a-li{display:grid;gap:14px}#a-li div{display:grid;gap:4px;align-content:start}#a-li b{border-inline-start:6px solid;padding-inline-start:10px;margin-bottom:2px}#a-li button{text-align:start;font-size:14.5px;min-height:40px;padding:4px 12px}
+#a-pl{display:block;width:100%;min-width:760px}#a-pl g rect{fill:var(--f);stroke:#7fb2b7}#a-pl g[id^="a-r"] text{fill:var(--x)}#a-rt rect{fill:#7fb2b7!important;stroke:none!important}#a-hl rect{fill:none!important;stroke:#ff7a5f!important}
+#a-ev{display:grid;gap:4px;counter-reset:a}#a-ev button{font-size:14.5px;text-align:start;border:0;border-inline-start:6px solid var(--line);border-radius:0 6px 6px 0;min-height:38px;padding:4px 12px}#a-ev button::before{counter-increment:a;content:counter(a)". "}#a-ev .done{border-color:var(--ok)}#a-ev button[aria-pressed=true]{background:var(--run);color:light-dark(#fff,#1c0b07);border-color:var(--run)}#a-ev .go{animation:bk 1.1s ease-in-out infinite}
+#a-say{min-height:7.2em;margin:0}#a-say b{display:block;font-size:20px;line-height:1.5}#a-k b{font-size:20px;margin-inline-end:10px}.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}.fb input{flex:1 1 200px;width:auto}#a-clk{font-weight:700;font-variant-numeric:tabular-nums;min-width:11em}
+#a-mx td{text-align:center;padding-inline:4px}#a-mx td:last-child{text-align:start;white-space:nowrap}#a-mx button{border:0;background:none;text-align:start;padding:2px 0;min-height:32px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}#a-mx .on{background:var(--pane)}#a-q{background:var(--pane);border-radius:8px;padding:12px 18px;margin-bottom:14px}#a-q p{margin:.2em 0}#a-q .opts{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+@media(max-width:900px){.fa{grid-template-columns:minmax(0,1fr)}#a-li{grid-template-columns:1fr 1fr}}</style>
+<div class="band"><div class="in"><h1>事故が起きたとき、何がどの順で動くか</h1><p>事故を選ぶと、継電器が検出してから機器が止まるまでを順に追えます。発電機に原因があるかどうかで、止め方が変わります。</p>
+<div class="fa" style="margin-top:16px"><div id="a-li"></div><div id="a-top"><div id="a-q" hidden></div><p id="a-k" style="margin:0 0 8px;max-width:none"></p><div class="plant"><svg id="a-pl" viewBox="0 42 940 426" role="img" aria-label="発電所の設備と保護継電器"></svg></div>
+<div class="fb"><button class="main" id="a-play">再生</button><input type="range" id="a-u" min="0" max="8" step=".01" value="0" aria-label="経過"><span id="a-clk"></span><button id="a-g" aria-pressed="false">先に予想する</button></div></div></div>
+<div id="a-ans"><div class="duo" style="margin-top:20px"><div><div id="a-say" role="status"></div><div id="a-ev" style="margin-top:8px"></div></div><div id="a-why"></div></div>
+<h2 style="margin-top:30px">各量の動き</h2><p class="note">横軸は出来事ごとに区切っています。1区間の長さは、数十ミリ秒のことも数分のこともあります。</p><svg id="a-tr" style="width:100%;display:block" role="img" aria-label="速度、電圧、電流、開度の推移"></svg></div></div></div>
+<div class="band" style="background:var(--pane)"><div class="in"><h2>事故と動作の対応表</h2><div class="scroll"><table style="min-width:780px;margin-top:8px"><thead><tr><th>事故</th><th>検出</th><th>警報</th><th>86</th><th>52開</th><th>41開</th><th>水車停止</th><th>入口弁の流水遮断</th><th>区分</th></tr></thead><tbody id="a-mx"></tbody></table></div>
+<p>急停止の指令が、油圧でガイドベーンを閉じるまでの動きは、<a href="#go-top">急停止弁の3Dモデル</a>で見られます。</p><p class="note" style="max-width:none">検出する継電器、時限、動作値、区分の名称は代表例です。発電所によって、緩やかに負荷を下げてから止める区分を設けるなど、組み合わせが異なります。波形は教材用の簡略計算です。参考資料:<a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4474528">ガイドベーンが閉じないときの入口弁の急閉鎖(US4474528)</a>、<a href="https://www.hitachihyoron.com/jp/pdf/1958/ex23/1958_ex_23_09.pdf">比率差動継電器と界磁喪失保護(日立評論)</a>、<a href="https://www.mitsubishielectric.co.jp/fa/ssl/learn/el/eln/course/fa_0142/cha_2/02010002.html">継電器の種類(三菱電機)</a></p></div></div>
+</section>
+
+<!-- ======== ランナ形状 ======== -->
+<section class="page" id="p-runner" hidden><style>#fr-st{position:relative;height:min(72vh,660px);min-height:430px;border-radius:8px;overflow:hidden;background:linear-gradient(#1d6a73,#0a3339)}#fr-st canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#fr-st svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#fr-vw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#fr-vw button{font-size:14px;padding:5px 12px}#fr-say{margin:0 0 12px}#fr-say b{display:block;font-size:20px;line-height:1.5}@media(max-width:960px){#fr-st{height:56vh}}#fr-say{min-height:9em}#fr-pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#fr-pre button{font-size:14.5px}</style>
+<div class="band"><div class="in"><h1>フランシス水車の比速度とランナの形</h1><p>比速度は、形の似た水車を落差1 m、出力1 kWに縮めたときの回転速度です。大きさではなく形の性格を表す数なので、値が分かればランナの形が想像できます。</p>
+<div class="v3"><div><div id="fr-st"><svg id="fr-ln" aria-hidden="true"></svg><p id="fr-no" hidden style="padding:20px;color:#fff">このブラウザでは3D表示(WebGL)を使えません。ほかの図と説明は読めます。</p></div><div id="fr-vw" role="group" aria-label="視点"></div></div>
+<div><div id="fr-say" role="status"></div><div id="fr-pre" role="group" aria-label="代表例"><button data-n="80" data-h="400">低 80</button><button data-n="180" data-h="130">中 180</button><button data-n="300" data-h="50">高 300</button></div>
+<div class="ctl" style="grid-template-columns:1fr"><label for="fr-n">比速度 ns [m·kW] <output id="fr-n-v"></output><input type="range" id="fr-n" min="60" max="340" step="5" value="180"></label><label for="fr-h">有効落差 H <output id="fr-h-v"></output><input type="range" id="fr-h" min="30" max="500" step="10" value="130"></label><label for="fr-p">水車出力 P <output id="fr-p-v"></output><input type="range" id="fr-p" min="5" max="200" step="5" value="50"></label></div>
+<div class="qb" style="margin-top:12px"><button id="fr-sz" aria-pressed="false">同じ落差・出力の大きさで並べる</button><button id="fr-bn" aria-pressed="true">バンドを透かす</button></div></div></div>
+<div class="read" id="fr-r"></div><p class="say" id="fr-w" role="status"></p></div></div>
+<div class="band" style="background:var(--pane)"><div class="in duo"><div><h2>断面で見ると、水の曲がり方が違う</h2><div><svg id="fr-me" style="width:100%;display:block" role="img" aria-label="ランナの子午面断面"></svg></div><div class="leg"><span><i style="border-color:var(--c1)"></i>いまの比速度</span><span><i style="border-color:var(--sub);border-top-style:dashed"></i>ns 180(比較用)</span><span><i style="border-color:var(--c3)"></i>水の流れ</span></div><p>比速度が低いと、水は長い水平の流路を内側へ進みます。高くすると、入口が小さく背が高くなり、流れは縦向きに近づきます。さらに高くすると、バンドのない斜流水車やプロペラ水車の領域です。</p></div>
+<div><h2>なぜ形が変わるのか</h2><p>$$n_s=n\frac{\sqrt P}{H^{5/4}}$$</p><p>低落差では、同じ出力を出すのに多くの水が必要です。水を通すには、入口を高くし、出口を広くします。落差が低いと水の速度も遅いので、入口の直径を小さくして、羽根の周速度を水に合わせます。</p><h3>入口の速度三角形</h3><div><svg id="fr-tr" style="width:100%;display:block" role="img" aria-label="ランナ入口の速度三角形"></svg></div><p>高落差では水の速度が大きいので、周速度も大きくします。外周の大きい、平たいランナが合います。</p></div></div></div>
+<div class="band"><div class="in"><div class="duo"><div><h2>落差ごとに、比速度の上限がある</h2><div><svg id="fr-lm" style="width:100%;display:block" role="img" aria-label="有効落差と限界比速度"></svg></div><div class="key">$$n_s\le\frac{23000}{H+30}+40$$</div><p>比速度を上げると回転が速くなり、水車も発電機も小さくできます。その分、ランナ出口の流速が上がり、圧力が下がってキャビテーションが起きやすくなります。</p></div>
+<div><h2>部分負荷での効率が変わる</h2><div><svg id="fr-ef" style="width:100%;display:block" role="img" aria-label="比速度ごとの部分負荷効率"></svg></div><div class="leg"><span><i style="border-color:var(--c1)"></i>ns 80</span><span><i style="border-color:var(--c3)"></i>ns 180</span><span><i style="border-color:var(--c2)"></i>ns 300</span><span><i style="border-color:var(--red)"></i>いま</span></div><p>比速度が高いほど、設計点から外れたときの効率低下が急になります。</p></div></div>
+<h2 style="margin-top:26px">3つの形を比べる</h2><div class="scroll"><table style="min-width:680px"><thead><tr><th></th><th>低比速度(60〜120)</th><th>中比速度(120〜230)</th><th>高比速度(230〜350)</th></tr></thead><tbody><tr><th>向く条件</th><td>高落差・小流量</td><td>中落差</td><td>低落差・大流量</td></tr><tr><th>入口径と出口径</th><td>入口が大きい</td><td>ほぼ同じ</td><td>入口が小さい</td></tr><tr><th>羽根の入口の高さ</th><td>低い</td><td>中くらい</td><td>高い</td></tr><tr><th>流れの向き</th><td>半径方向が主</td><td>半径方向から軸方向へ</td><td>斜めから軸方向へ</td></tr><tr><th>最高効率</th><td>円板摩擦と漏れの割合が大きく、やや低い</td><td>高くしやすい</td><td>流速が高く、やや低い</td></tr><tr><th>気をつける点</th><td>すき間の漏れ、土砂による摩耗</td><td>部分負荷の旋回流</td><td>キャビテーション、部分負荷の効率、据付け高さ</td></tr></tbody></table></div>
+<p class="note" style="max-width:none">入口径と出口径は、実績をまとめた統計式の傾向に合わせています。入口の高さ、羽根の枚数とねじれ、効率曲線は、違いが分かるように整えた概念的な値です。「同じ落差・出力の大きさ」は、3つに同じ条件を当てはめた比較で、実際には落差ごとの限界があります。参考資料:<a href="https://openjicareport.jica.go.jp/pdf/0000256045.pdf">比速度と限界式(JICA 水力開発ガイドマニュアル)</a>、<a href="https://dergipark.org.tr/tr/download/article-file/886716">de Siervo・de Leva の寸法式によるランナ設計</a>、<a href="https://electrical-engineer.hatenablog.jp/entry/2022/05/23/090000">比速度と効率(解説ノート)</a></p></div></div></section>
+
+<!-- ======== ガイドベーン操作機構 ======== -->
+<section class="page" id="p-gate" hidden><style>#gw-st{position:relative;height:min(72vh,660px);min-height:430px;border-radius:8px;overflow:hidden;background:linear-gradient(#1d6a73,#0a3339)}#gw-st canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#gw-st svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#gw-vw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#gw-vw button{font-size:14px;padding:5px 12px}#gw-say{margin:0 0 12px}#gw-say b{display:block;font-size:20px;line-height:1.5}@media(max-width:960px){#gw-st{height:56vh}}#gw-say{min-height:10em}
+#gw-steps{display:grid;gap:4px;counter-reset:a;margin-bottom:12px}#gw-steps button{font-size:14.5px;text-align:start;border:0;border-inline-start:6px solid var(--line);border-radius:0 6px 6px 0;min-height:40px;padding:5px 12px}#gw-steps button::before{counter-increment:a;content:counter(a)". "}#gw-steps .done{border-color:var(--ok)}#gw-steps button[aria-pressed=true]{background:var(--run);color:light-dark(#fff,#1c0b07);border-color:var(--run)}#gw-steps .go{animation:bk 1.1s ease-in-out infinite}</style>
+<div class="band"><div class="in"><h1>ガイドベーンの操作機構</h1><p>サーボモータの直線の動きを、20枚の羽根の回転にそろえて伝えるしくみです。リングからリンク、アーム、軸、羽根へと順に追えます。1枚に異物がはさまったときの弱点ピンの働きも見られます。</p>
+<div class="v3"><div><div id="gw-st"><svg id="gw-ln" aria-hidden="true"></svg><p id="gw-no" hidden style="padding:20px;color:#fff">このブラウザでは3D表示(WebGL)を使えません。ほかの図と説明は読めます。</p></div><div id="gw-vw" role="group" aria-label="視点"></div></div>
+<div><div id="gw-say" role="status"></div><div id="gw-steps"></div><div class="qb"><button class="main" id="gw-play">順に再生</button><button id="gw-j">異物をはさんで閉じる</button></div>
+<div class="ctl" style="grid-template-columns:1fr;margin-top:12px"><label for="gw-g">ガイドベーン開度 <output id="gw-g-v"></output><input type="range" id="gw-g" min="0" max="100" value="50"></label><label for="gw-e">偏心ピンの調整(手前の1枚) <output id="gw-e-v"></output><input type="range" id="gw-e" min="-30" max="30" step="2" value="0"></label></div></div></div>
+<div class="read" id="gw-r"></div></div></div>
+<div class="band" style="background:var(--pane)"><div class="in duo"><div><h2>行程と開きは、比例に近いが同じではない</h2><div><svg id="gw-c" style="width:100%;display:block" role="img" aria-label="サーボモータの行程と羽根の開き"></svg></div><p>図の機構から計算した関係です。リンクの角度と羽根の向きが変わるため、直線からわずかにずれます。出力と開度の関係には、このずれに水車の特性も加わるので、調速機の側で補正することがあります。</p></div>
+<div><h2>羽根には、水が回そうとする力がかかる</h2><div><svg id="gw-m" style="width:100%;display:block" role="img" aria-label="開度と水によるモーメント"></svg></div><p>軸の位置を選び、全開から無負荷開度の付近まで、水の力が閉じる向きに働くように設計する例があります。圧油を失っても、開く側へ暴れにくくなります。全閉の近くでは、サーボモータの力で押さえます。</p></div></div></div>
+<div class="band"><div class="in duo"><div><h2>部品の役割</h2><table><tbody><tr><th>調速リング</th><td>サーボモータの力と動きを、全部の羽根へ同時に分ける。ガイドリングともいう</td></tr><tr><th>リンク</th><td>リングとアームを結ぶ。ねじで長さを変えられる形もある</td></tr><tr><th>アーム</th><td>羽根の軸に固定し、引かれた動きを回転に変える</td></tr><tr><th>弱点ピン</th><td>過大な力がかかると先に切れ、ほかの部品を守る。切断は電気信号で検出する</td></tr><tr><th>偏心ピン</th><td>中心をずらしたピン。回すと1枚だけ角度が変わり、羽根ごとの開きをそろえられる</td></tr><tr><th>軸受とパッキン</th><td>軸を2〜3か所で支え、カバーを貫く所で水を止める。給油のいらない軸受が増えている</td></tr></tbody></table></div>
+<div><h2>点検で見る3つのすき間</h2><table><tbody><tr><th>立ち合いのすき間</th><td>全閉で、羽根の先と隣の羽根が触れる所。大きいと停止中も漏れ、ブレーキをかけても止まりにくい</td></tr><tr><th>端面のすき間</th><td>羽根の上下とカバー・下リングの間。土砂で摩耗すると漏れが増え、効率が下がる</td></tr><tr><th>リンクとピンのがた</th><td>開度の検出と実際の羽根の角度がずれ、調速が不安定になる</td></tr></tbody></table><h3>全閉後の締め込み</h3><p>羽根が触れてからも、サーボモータをわずかに閉じる側へ動かし、機構のたわみで押し付けます。羽根どうしが密着し、漏れを減らせます。</p></div>
+<p class="note" style="grid-column:1/-1;max-width:none">羽根の枚数、寸法、サーボモータの配置は、見やすくした代表例です。開きの値は、図の縮尺を実機の大きさに当てはめた目安です。水によるモーメントは概念図です。参考資料:<a href="https://patents.google.com/patent/JPH07229468A/ja">偏心ピン・リンク・弱点ピン(JPH07229468A)</a>、<a href="https://patents.google.com/patent/JPH07208318A/ja">ガイドベーン開閉操作機構(JPH07208318A)</a>、<a href="https://cals05.pref.akita.lg.jp/koukoku/094006200680060006A00600060006E0/26-DK-41_2.pdf">操作機構の仕様例(秋田県 早口発電所)</a>、<a href="https://kikakurui.com/b0/B0119-2009-01.html">JIS B 0119</a></p></div></div></section>
+
+<section class="page" id="p-valve" hidden>
+<style>
+#v-type,#v-seq{display:flex;flex-wrap:wrap;gap:8px}.vv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:16px 28px;margin-top:16px}.vv figure svg{overflow:hidden}
+#v-steps{display:flex;flex-wrap:wrap;gap:6px;counter-reset:a}#v-steps button{font-size:14px;padding:5px 12px}#v-steps button::before{counter-increment:a;content:counter(a)". "}
+#v-say{min-height:6.4em;margin:12px 0;font-size:16px}#v-say b{display:block;font-size:20px;line-height:1.5}.vt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:8px 28px;margin-top:20px}.vt #v-tx{border-inline-start:0}
+@media(max-width:860px){.vv,.vt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><div class="in"><h1>入口弁の形と操作機構</h1><p>入口弁は、水圧管とケーシングの間にある主弁です。停止中の漏水を止め、水車の点検時に水を遮断し、ガイドベーンが閉じない非常時には流れを断ちます。</p>
+<div id="v-type" role="group" aria-label="弁の形状"></div>
+<style>
+.v3{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px 26px;margin-top:14px}#v3-st{position:relative;height:min(66vh,600px);min-height:400px;border-radius:8px;overflow:hidden;background:linear-gradient(#1d6a73,#0a3339)}#v3-st canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#v3-st svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#v3-vw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#v3-vw button{font-size:14px;padding:5px 12px}.tag.mv{background:#ff7a5f;color:#1c0b07;font-weight:700;animation:bk 1.1s ease-in-out infinite}
+.v3 #v-steps{display:grid;gap:4px}.v3 #v-steps button{text-align:start;border:0;border-inline-start:6px solid var(--line);border-radius:0 6px 6px 0;min-height:40px}.v3 #v-steps .done{border-color:var(--ok)}.v3 #v-steps button[aria-pressed=true]{background:var(--run);color:light-dark(#fff,#1c0b07);border-color:var(--run)}.v3 #v-steps .go{animation:bk 1.1s ease-in-out infinite}
+@media(max-width:960px){.v3{grid-template-columns:minmax(0,1fr)}#v3-st{height:52vh}}
+</style>
+<div class="v3"><div><div id="v3-st"><svg id="v3-ln" aria-hidden="true"></svg><p id="v3-no" hidden style="padding:20px;color:#fff">このブラウザでは3D表示(WebGL)を使えません。下の断面図は見られます。</p></div><div id="v3-vw" role="group" aria-label="視点"></div></div>
+<div><div id="v-seq" role="group" aria-label="動作"></div><div id="v-say" role="status"></div><div id="v-steps"></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:14px"><button class="main" id="v-play">再生</button><label for="v-open" style="flex:1 1 160px;font-size:14px">弁の開度(手動) <output id="v-open-v" style="float:inline-end;font-weight:700"></output><input type="range" id="v-open" min="0" max="100" value="0"></label></div></div></div>
+<h2 style="margin-top:34px">断面図と操作機構</h2><p>上の3Dモデルと同じ動きを、平面の図で示します。</p>
+<div class="vv"><figure><figcaption>弁体の断面と流れ</figcaption><svg viewBox="0 0 520 360" id="v-body" role="img" aria-label="入口弁の断面"></svg></figure><figure><figcaption>操作機構</figcaption><svg viewBox="0 0 420 360" id="v-mech" role="img" aria-label="サーボモータとおもりの操作機構"></svg></figure></div><div id="v-tx" style="margin-top:14px"></div>
+</div></div>
+<div class="band" style="background:var(--pane)"><div class="in"><h2>形状の選び方</h2><div class="scroll"><table style="min-width:640px;margin-top:8px"><thead><tr><th>形状</th><th>落差の目安</th><th>全開時の損失</th><th>特徴</th></tr></thead><tbody>
+<tr><th>ちょう形弁</th><td>低〜中落差</td><td>弁体が残るため中程度</td><td>軽くて据付面積が小さい</td></tr><tr><th>複葉弁</th><td>中落差まで</td><td>単葉より小さい</td><td>弁体の剛性が高く、板の間も水が通る</td></tr><tr><th>ロータリ弁</th><td>高落差(おおむね200 m以上)</td><td>ほとんどない</td><td>止水性が高い。重く、高価</td></tr><tr><th>仕切弁</th><td>小口径で使用</td><td>小さい</td><td>行程が長く、開閉に時間がかかる</td></tr></tbody></table></div>
+<p class="note">入口弁は、すべての発電所にあるわけではありません。水圧管が短い低落差の地点や、1本の水圧管に水車が1台だけの地点では、取水口のゲートで代用し、省くことがあります。</p></div></div>
+<div class="band"><div class="in duo"><div><h2>操作方式</h2><table><thead><tr><th>方式</th><th>しくみと特徴</th></tr></thead><tbody><tr><th>油圧で開き、おもりで閉じる</th><td>電源や油圧を失っても、重力で閉じられる。非常閉鎖の信頼性が高い</td></tr><tr><th>油圧で開閉</th><td>両方向とも圧油で動かす。おもりが不要で小形。圧油タンクに非常用の油量を残しておく</td></tr><tr><th>水圧で開閉</th><td>水圧管の水を利用する。水をきれいに保つフィルタが必要</td></tr><tr><th>電動</th><td>電動機とねじや減速機で動かす。油が不要で、小容量の発電所に向く。停電時の閉鎖手段を別に考える</td></tr></tbody></table></div>
+<div><h2>付属する機器の役割</h2><table><tbody><tr><th>バイパス弁</th><td>開く前に下流側を満水にし、両側の水圧をそろえる</td></tr><tr><th>空気弁</th><td>充水時は空気を逃がし、排水時は空気を吸って負圧を防ぐ</td></tr><tr><th>ロック装置</th><td>全開・全閉の位置で弁体を固定し、点検中の誤動作を防ぐ</td></tr><tr><th>位置スイッチ</th><td>全開・全閉を検出し、ガイドベーンの起動条件に使う</td></tr><tr><th>伸縮継手</th><td>温度変化や据付誤差を吸収し、弁を取り外せるようにする</td></tr><tr><th>絞り(オリフィス)</th><td>排油の速さを決める。閉鎖時間と水圧上昇を調整する</td></tr></tbody></table></div>
+<p class="note" style="grid-column:1/-1;max-width:none">図は動きを理解するための模式図で、寸法や動作時間は実機と異なります。参考資料:<a href="https://www.andritz.com/hydro-en/hydronews/25/hy-news-03-valves-hydro">弁の種類と落差(ANDRITZ)</a>、<a href="https://adams-armaturen.de/wp/adams-hydrovalves/products/spherical-valves/">ロータリ弁のシールと操作(ADAMS)</a></p></div></div>
+</section>
+<!-- ======== 7 ======== -->
+<section class="page" id="p-kaplan" hidden>
+<style>#k-st{position:relative;height:min(72vh,660px);min-height:430px;border-radius:8px;overflow:hidden;background:linear-gradient(#1d6a73,#0a3339)}#k-st canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#k-st svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#k-vw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#k-vw button{font-size:14px;padding:5px 12px}
+#k-steps{display:grid;gap:4px;counter-reset:a;margin-bottom:12px}#k-steps button{font-size:14.5px;text-align:start;border:0;border-inline-start:6px solid var(--line);border-radius:0 6px 6px 0;min-height:40px;padding:5px 12px}#k-steps button::before{counter-increment:a;content:counter(a)". "}#k-steps .done{border-color:var(--ok)}#k-steps button[aria-pressed=true]{background:var(--run);color:light-dark(#fff,#1c0b07);border-color:var(--run)}#k-steps .go{animation:bk 1.1s ease-in-out infinite}#k-say{min-height:9.5em;margin:0 0 12px}#k-say b{display:block;font-size:20px;line-height:1.5}</style>
+<div class="band"><div class="in"><h1>可変翼機のランナベーン操作機構</h1><p>カプラン水車は、運転中に羽根の角度を変えられます。止まっている油管から、回転する主軸の中を通って、ランナの中のサーボモータへ圧油を送るしくみを見ます。</p>
+<div class="v3"><div><div id="k-st"><svg id="k-ln" aria-hidden="true"></svg><p id="k-no" hidden style="padding:20px;color:#fff">このブラウザでは3D表示(WebGL)を使えません。右の説明は読めます。</p></div><div id="k-vw" role="group" aria-label="視点"></div>
+<div class="lamp" style="margin-top:10px"><span><i style="background:#ff7a5f"></i>圧油</span><span><i style="background:#7cc4ff"></i>戻り油</span><span><i style="background:#e0b45a"></i>止まっている油</span><span><i style="background:#db3a20"></i>断面(固定側・軸)</span><span><i style="background:#f2c14e"></i>断面(上下に動く部品)</span></div></div>
+<div><div id="k-say" role="status"></div><div id="k-steps"></div><div class="qb"><button class="main" id="k-play">順に再生</button><button id="k-ro" aria-pressed="true">回転</button></div></div></div>
+</div></div>
+<div class="band" style="background:var(--pane)"><div class="in"><h2>羽根の角度は、ガイドベーンと協調して決める</h2><p>羽根を固定すると、高い効率は狭い開度でしか得られません。カプラン水車は、ガイドベーン開度と落差に合わせて羽根を動かし、それぞれの山の頂上をつなぎます。</p>
+<div class="ctl" style="align-items:end"><label for="k-g">ガイドベーン開度 <output id="k-g-v"></output><input type="range" id="k-g" min="20" max="100" value="60"></label><label for="k-h">有効落差(設計比) <output id="k-h-v"></output><input type="range" id="k-h" min="80" max="120" value="100"></label><label for="k-b">ランナベーン開度 <output id="k-b-v"></output><input type="range" id="k-b" min="0" max="100" value="50"></label><button id="k-au" aria-pressed="true">カムで協調する</button></div>
+<div class="duo" style="margin-top:16px"><div><h3>協調カム曲線</h3><div><svg id="k-cm" style="width:100%;display:block" role="img" aria-label="ガイドベーン開度とランナベーン開度の関係"></svg></div><div class="leg"><span><i style="border-color:var(--c2)"></i>落差 80%</span><span><i style="border-color:var(--c1)"></i>100%</span><span><i style="border-color:var(--c3)"></i>120%</span></div></div>
+<div><h3>羽根固定と可変の効率</h3><div><svg id="k-ef" style="width:100%;display:block" role="img" aria-label="羽根角ごとの効率と包絡線"></svg></div><div class="leg"><span><i style="border-color:var(--c2);border-top-style:dashed"></i>羽根を固定(プロペラ)</span><span><i style="border-color:var(--c1)"></i>協調運転(カプラン)</span><span><i style="border-color:var(--red)"></i>いまの羽根角</span></div></div></div><div class="read" id="k-r"></div></div></div>
+<div class="band"><div class="in duo"><div><h2>圧油の通り道</h2><table><tbody><tr><th>圧油導入装置</th><td>発電機の上などに置く。止まっている油室に、回転する管を通し、2系統の油を受け渡す</td></tr><tr><th>浮動ブッシュ</th><td>管の振れに合わせて動く軸受状の部品。狭いすき間で2つの油室と外を仕切る。漏れた油は集めて戻す</td></tr><tr><th>二重管</th><td>内管の中と、内管・外管のすき間を別の通路に使う。ピストンと一緒に回り、上下する</td></tr><tr><th>サーボモータ</th><td>ランナのハブの中に置く形と、主軸の継手部に置く形がある。図はハブの中に置いた例</td></tr><tr><th>クロスヘッド</th><td>ピストンの直線運動を、全部の羽根へ同時に伝える</td></tr><tr><th>リンク・レバー</th><td>直線運動を、羽根の軸の回転に変える</td></tr></tbody></table></div>
+<div><h2>保守と異常時の要点</h2><table><tbody><tr><th>羽根軸のシール</th><td>ハブ内の油が川へ漏れるのを防ぎ、水の浸入も防ぐ。油に水が混じると白く濁る(混入検出は68)</td></tr><tr><th>ハブ内の油圧</th><td>潤滑油を外の水圧より少し高く保ち、水が入りにくくする方式がある</td></tr><tr><th>油を使わない方式</th><td>水潤滑の軸受や電動の操作機構を使い、油の流出をなくす方式もある</td></tr><tr><th>すき間の漏れ</th><td>ブッシュが摩耗すると漏れが増え、動きが遅くなる。圧油ポンプの補給回数が増えるのが目安になる</td></tr><tr><th>協調のずれ</th><td>効率が下がり、振動やキャビテーションが増える。羽根が開いたままガイドベーンだけ閉じると、水の力の向きが変わることにも注意する</td></tr></tbody></table></div>
+<p class="note" style="grid-column:1/-1;max-width:none">寸法と行程は見やすいように変えた模式図です。油の送り方、サーボモータの位置、管の本数は、機種によって異なります。効率とカム曲線は概念的な値です。参考資料:<a href="https://www.jsme.or.jp/jsme-medwiki/09:1002292">カプラン水車(日本機械学会)</a>、<a href="https://patents.google.com/patent/US2701313A">同心管による圧油の供給(US2701313A)</a>、<a href="https://patents.google.com/patent/US3229771A/enExample">ピストンとクロスヘッド(US3229771A)</a></p></div></div>
+</section>
+</main>
+<footer class="band"><div class="in"><p>同期発電機の学習室は学習用の教材です。3Dモデルと計算は簡略化しています。試験の原文・解答は、一般財団法人電気技術者試験センターの公表資料を優先してください。</p></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="lib.js"></script><script src="audio.js"></script><script src="runner.js"></script><script src="hill.js"></script><script src="model.js"></script><script src="theory.js"></script><script src="sim.js"></script><script src="lab.js"></script><script src="gov3d.js"></script><script src="react.js"></script><script src="valve.js"></script><script src="valve3d.js"></script><script src="kaplan.js"></script><script src="kit3d.js"></script><script src="fr3d.js"></script><script src="gw3d.js"></script><script src="tags.js"></script><script src="systems.js"></script><script src="seq.js"></script><script src="devno.js"></script><script src="fault.js"></script><script src="drill.js"></script><script src="terms.js"></script><script src="movie.js"></script><script src="exam.js"></script>
+</body></html>

@@ -2,7 +2,7 @@
 function K3(id,page,VW,LB){const T=window.THREE,box=$(id+'-st'),no=()=>{$(id+'-no').hidden=false;return null};if(!T)return no();let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{return no()}
  box.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,120),ctl=new T.OrbitControls(cam,R.domElement);ctl.enablePan=ctl.enableZoom=false;ctl.enableDamping=true;scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.1));const a=new T.DirectionalLight(0xfff3e2,1.9);a.position.set(-5,9,8);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,.9);b.position.set(6,4,-8);scene.add(b);
- const H=Math.PI/2,k={T,scene,cam,ctl,H,view:0,lin:h=>new T.Color(h).convertSRGBToLinear()};
+ const H=Math.PI/2,k={T,R,scene,cam,ctl,H,view:0,lin:h=>new T.Color(h).convertSRGBToLinear()};
  k.mt=(c,m=.3,r=.45,x={})=>new T.MeshStandardMaterial({color:k.lin(c),metalness:m,roughness:r,side:T.DoubleSide,...x});k.tr=(c,o)=>k.mt(c,.05,.6,{transparent:true,opacity:o,depthWrite:false});
  k.mesh=(g,m,p=scene,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};k.bx=(w,h,d,m,p,x,y,z)=>k.mesh(new T.BoxGeometry(w,h,d),m,p,x,y,z);k.cy=(r,l,m,p,x,y,z,ax='y',s=28)=>{const o=k.mesh(new T.CylinderGeometry(r,r,l,s),m,p,x,y,z);if(ax==='x')o.rotation.z=H;if(ax==='z')o.rotation.x=H;return o};k.grp=(p=scene,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g};
  k.re=(r1,r2,y1,y2)=>[[r1,y1],[r2,y1],[r2,y2],[r1,y2]];

@@ -10,7 +10,7 @@ function tex(s){
     try{return katex.renderToString(q,{displayMode:d,throwOnError:false})}catch{return '<code>'+t+'</code>'}};
   return s.replace(/\$\$([\s\S]+?)\$\$/g,(_,t)=>r(t,true)).replace(/\$([^$]+?)\$/g,(_,t)=>r(t,false));
 }
-document.querySelectorAll('#theory p,#theory li,#theory td,#theory .key,#p-simulator p,#p-simulator .key,#w-hill p,#w-hill .key,#p-runner p,#p-runner .key,#p-oilunit p,#p-oilunit .key').forEach(e=>{if(e.innerHTML.includes('$'))e.innerHTML=tex(e.innerHTML)});
+document.querySelectorAll('#theory p,#theory li,#theory td,#theory .key,#p-simulator p,#p-simulator .key,#w-hill p,#w-hill .key,#p-runner p,#p-runner .key,#p-oilunit p,#p-oilunit .key,#oh-top p,#oh-top .key').forEach(e=>{if(e.innerHTML.includes('$'))e.innerHTML=tex(e.innerHTML)});
 document.querySelectorAll('#theory div,#p-simulator .duo>div').forEach(e=>[...e.childNodes].forEach(n=>{
   if(n.nodeType===3&&n.data.includes('$$')){const s=document.createElement('div');s.innerHTML=tex(n.data);n.replaceWith(s)}}));
 

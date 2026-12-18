@@ -55,3 +55,4 @@ svg text{font-family:inherit;fill:var(--ink)}svg .s{fill:var(--sub)}
 .nolb .tag,.nolb>svg{display:none!important}
 .tgb{margin-top:8px;font-size:14px;padding:5px 12px}
 @media(max-width:1439px){header.top nav span{display:none}header.top nav a{padding-inline:9px}header.top .in{column-gap:16px}}
+@media(max-width:600px){header.top nav{grid-template-columns:repeat(6,1fr)}header.top nav a{font-size:12px}}@media(min-width:601px) and (max-width:1439px){header.top nav a{padding-inline:7px;font-size:14.5px}}

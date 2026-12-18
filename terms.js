@@ -1,5 +1,7 @@
 // 用語の索引。1行 = 見出し|読み|行き先|一言
-{const T=`圧油装置|あつゆそうち|sequence|油管系統図で流れを見る
+{const T=`圧油装置|あつゆそうち|oilunit|圧油を作り、ためる
+圧油タンク|あつゆたんく|oilunit|圧縮空気で圧力を保つ
+アンローダ|あんろーだ|oilunit|補給と無負荷を切り替える
 圧油導入装置|あつゆどうにゅうそうち|kaplan|回る軸へ油を渡す
 安定度|あんていど|t-stable|等面積法で判定する
 位相|いそう|y-top|同期投入で合わせる
@@ -21,10 +23,12 @@ AVR(自動電圧調整器)|えーぶいあーる|simulator|器具番号90
 協調カム|きょうちょうかむ|kaplan|開度と羽根角の関係
 緩閉鎖弁|かんへいさべん|go-top|全閉の手前で遅くする
 急停止弁(65S)|きゅうていしべん|go-top|コンバータを切り離して閉じる
+空気補給塔|くうきほきゅうとう|oilunit|油と一緒に空気を送る
 空気弁|くうきべん|valve|充水時に空気を逃がす
 グランド(GV)開度と出力|じーぶいかいど|w-power|有効電力を決める
 クロスヘッド|くろすへっど|kaplan|直線運動を伝える
 コンバータ(電気-油圧)|こんばーた|go-top|電気信号を弁の動きに変える
+差圧伝送計|さあつでんそうけい|oilunit|圧力差から油面を測る
 サージタンク|さーじたんく|z-top|水撃作用を和らげる
 差動継電器|さどうけいでんき|fault|器具番号87
 サイリスタ励磁|さいりすたれいじ|simulator|制御角αで電圧を変える
@@ -59,6 +63,8 @@ AVR(自動電圧調整器)|えーぶいあーる|simulator|器具番号90
 二重管|にじゅうかん|kaplan|行きと帰りの油を分ける
 入口弁|いりぐちべん|valve|形状と操作機構
 配圧弁|はいあつべん|sequence|油の行き先を切り替える
+集油槽|しゅうゆそう|oilunit|戻り油をためる
+油面調整弁|ゆめんちょうせいべん|oilunit|空気の量を決める
 バイパス弁|ばいぱすべん|valve|開く前に均圧する
 バタフライ弁|ばたふらいべん|valve|低・中落差向け
 比速度|ひそくど|runner|ランナの形が変わる
@@ -86,7 +92,7 @@ PSS|ぴーえすえす|simulator|動揺を抑える
 零相電圧|れいそうでんあつ|fault|器具番号64
 ロータリ弁|ろーたりべん|valve|高落差向け
 ロックアウト|ろっくあうと|fault|器具番号86`.split('\n').map(l=>{const[n,r,h,t]=l.split('|');return{n:n.replace('グランド(GV)開度','GV開度'),r,h,t}}).sort((a,b)=>a.r.localeCompare(b.r,'ja'));
-const PN={model:'3Dモデル',theory:'理論と特性',simulator:'励磁・GOV',sequence:'運転',fault:'事故・保護',runner:'ランナ形状',gate:'ガイドベーン',valve:'入口弁',kaplan:'可変翼',exam:'電験問題'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
+const PN={model:'3Dモデル',theory:'理論と特性',simulator:'励磁・GOV',sequence:'運転',oilunit:'圧油装置',fault:'事故・保護',runner:'ランナ形状',gate:'ガイドベーン',valve:'入口弁',kaplan:'可変翼',exam:'電験問題'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
 const kana=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function draw(){const q=kana($('ix-i').value.trim()),L=T.filter(t=>!q||kana(t.n+t.r+t.t).includes(q));$('ix-l').innerHTML=L.map(t=>`<a href="#${t.h}"><b>${t.n}</b><span>${t.t}</span><small>${pg(t.h)}</small></a>`).join('')||'<p>当てはまる用語がありません。短い言葉で試してください。</p>'}
 $('ix-b').onclick=()=>{$('ix-i').value='';draw();dl.showModal();$('ix-i').focus()};$('ix-i').oninput=draw;$('ix-x').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close();const a=e.target.closest('a');if(a){dl.close();if(a.hash===location.hash)route()}};

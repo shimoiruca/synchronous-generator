@@ -1,0 +1,127 @@
+{const T=`Oil pressure unit|oil pressure unit|oilunit|Makes and stores pressure oil
+Oil pressure tank|oil pressure tank|oilunit|Compressed air keeps the pressure
+Oil head|oil head|oh-top|Passes oil to a turning shaft
+Stability|stability|t-stable|Judged by the equal-area criterion
+Unloader|unloader|oilunit|Switches between loading and unloaded
+Phase|phase|y-top|Matched when synchronizing
+Inlet valve|inlet valve|valve|Types and operating mechanism
+Operating sequence|operating sequence|sequence|Order from start to stop
+AVR (automatic voltage regulator)|avr automatic voltage regulator|simulator|Device number 90
+Field coil (field winding)|field coil winding|rotor|Makes flux from DC
+Field circuit breaker|field circuit breaker|exciter|Device number 41
+Loss of field|loss of field|fault|Device number 40
+Rotor|rotor|rotor|The turning electromagnet, in exploded view
+Guide vane (wicket gate)|guide vane wicket gate|gate|Mechanism and opening
+Regulating ring|regulating ring|gate|Moves all vanes at once
+External characteristic|external characteristic|t-external|Load current and terminal voltage
+Overspeed|overspeed|fault|Device number 12
+Transient reactance|transient reactance|t-short|xd′
+Capability curve|capability curve|f-op|Range of possible operation
+Kaplan turbine|kaplan turbine|kaplan|Changes its blade angle
+Adjustable blades|adjustable blades|kaplan|Runner blade operation
+Slow-closing valve|slow-closing valve|go-top|Slows the end of closing
+Device numbers|device numbers|numbers|Quiz
+Negative-sequence current|negative-sequence current|fault|Device number 46
+Cavitation|cavitation|w-hill|Hill chart and conditions
+Emergency stop valve (65S)|emergency stop valve|go-top|Cuts off the converter and closes
+Coordination cam|coordination cam|kaplan|Relates opening and blade angle
+Air valve|air valve|valve|Lets air out while filling
+Air supply tower|air supply tower|oilunit|Sends air in with the oil
+Air cooler|air cooler|stator|Cools machine air with water
+Wedge|wedge|stator|Holds coils or poles in slots
+Main leads|main leads|stator|Bring each phase out
+Crosshead|crosshead|kaplan|Passes on straight motion
+Rim (yoke)|rim yoke|rotor|Thick ring that carries the poles
+Specific speed limit|specific speed limit|runner|Upper limit for each head
+Stator|stator|stator|The stationary side, in exploded view
+Stator coil (armature winding)|stator coil armature winding|stator|Winding where voltage appears
+Stator core|stator core|stator|Flux path of stacked silicon steel
+Corona shield|corona shield|stator|Suppresses discharge on the coil surface
+Converter (electro-hydraulic)|converter electro-hydraulic|go-top|Turns a signal into valve motion
+Surge tank|surge tank|z-top|Eases water hammer
+Differential pressure transmitter|differential pressure transmitter|oilunit|Measures oil level from pressure difference
+Thyristor|thyristor|exciter|Firing time changes the DC voltage
+Thyristor excitation|thyristor excitation|simulator|Voltage set by firing angle α
+Differential relay|differential relay|fault|Device number 87
+Guide vane (GV) opening and output|guide vane gv opening and output|w-power|Sets active power
+Pole|pole|rotor|Electromagnet of core and field coil
+Self-excitation|self-excitation|t-other|Leading current raises the voltage
+Dead-water core|dead-water core|w-swirl|Slow flow at the draft tube center
+Shear pin|shear pin|gate|Breaks first to protect the mechanism
+Sump tank|sump tank|oilunit|Collects return oil
+Output and load angle|output and load angle|t-power|P–δ curve
+Main distributing valve|main distributing valve|go-top|Sends pressure oil to the servomotors
+Subtransient reactance|subtransient reactance|t-short|xd″
+Initial excitation|initial excitation field flashing|exciter|Supplies current just after starting
+Leading power factor operation|leading power factor operation|t-other|Under-excited operation
+Water piping|water piping|sequence|Flow of cooling water
+Water hammer|water hammer|z-top|Relation to closing time
+Draft tube|draft tube|model|Lower part of the 3D model
+Stay vane|stay vane|vf-top|Fixed vanes that line up the flow
+Spider|spider|rotor|Arms joining shaft and rim
+Slip ring|slip ring|exciter|Ring that passes current to the shaft
+Forward and reverse swirl|forward and reverse swirl|w-swirl|Flow at the runner outlet
+Damper winding|damper winding|rotor|Suppresses hunting
+Resistance temperature detector|resistance temperature detector rtd|stator|Measures coil temperature
+Velocity triangle|velocity triangle|model|Shown beside the 3D model
+Speed regulation (droop)|speed regulation droop|t-parallel|Sets load sharing
+Loss of synchronism|loss of synchronism out-of-step|fault|Device number 56
+Dovetail|dovetail|rotor|Root shape that locks the pole in its slot
+Short-circuit ratio|short-circuit ratio|t-curve|Machine size and margin
+Governor (GOV)|governor gov|simulator|Device number 65
+DC component|dc component|t-short|Depends on the short-circuit phase
+Ventilation duct|ventilation duct|stator|Air path that cools the core
+Voltage regulation|voltage regulation|t-external|Large for lagging loads
+Armature reaction|armature reaction|t-reaction|Its nature changes with power factor
+Thoma coefficient|thoma coefficient|w-hill|σ and its critical value
+Equivalent circuit|equivalent circuit|t-circuit|Starting point of the phasor diagram
+Solenoid valve (63QS1)|solenoid valve|pu-sv|Switches the unloader
+Synchronous impedance|synchronous impedance|t-curve|%Zs and short-circuit ratio
+Synchroscope|synchroscope|y-top|Needle shows the phase difference
+Synchronous speed|synchronous speed|t-principle|120f/p
+Synchronizing|synchronizing|y-top|Close 52 by hand
+Equal-area criterion|equal-area criterion|t-stable|Critical clearing angle
+Saliency|saliency|t-power|The reluctance term
+Sudden short circuit|sudden short circuit|t-short|Decays in three stages
+Double pipe|double pipe|kaplan|Separates supply and return oil
+Distributing valve|distributing valve|sequence|Switches where the oil goes
+Bypass valve|bypass valve|valve|Equalizes pressure before opening
+Pilot valve|pilot valve|go-top|Moves the main distributing valve
+Butterfly valve|butterfly valve|valve|For low and medium head
+PSS|pss|simulator|Damps power swings
+Specific speed|specific speed|runner|Changes the shape of the runner
+V-curve|v-curve|t-vcurve|Excitation and armature current
+Load, phase and power factor angles|load phase power factor angles|t-angle|How the three differ
+Load rejection|load rejection|simulator|Speed and pressure rise
+Feedback|feedback|go-top|Prevents overshoot
+Floating bushing|floating bushing|oh-top|Follows runout and limits leakage
+Brush|brush|exciter|Touches the ring and passes current
+Brushless excitation|brushless excitation|exciter|Rectifies on the shaft
+Francis turbine|francis turbine|model|3D cutaway model
+Brakes|brakes|sequence|Device number 75
+Parallel operation|parallel operation|t-parallel|Five conditions
+Closing time|closing time|z-top|Balances pressure and speed
+Phasor diagram|phasor diagram|t-circuit|Draws E₀ and δ
+Eccentric pin|eccentric pin|gate|Adjusts each vane's opening
+Discharge resistor|discharge resistor|exciter|Turns field energy into heat
+Saturation curve|saturation curve|t-curve|Open-circuit saturation curve
+Protective relay|protective relay|fault|Action for each fault
+Runaway speed|runaway speed|rotor|Top speed without load
+Hill chart (efficiency contours)|hill chart efficiency contours|w-hill|Compares three turbine types
+Net head|net head|rel|Sets the output
+EMF|emf electromotive force|t-principle|4.44fwkφ
+Oil level control valve|oil level control valve|oilunit|Sets the amount of air
+Hunting|hunting|t-other|Oscillation of the load angle
+Runner|runner|runner|Specific speed and shape
+Runner blade|runner blade|kaplan|Operating mechanism
+Critical clearing angle|critical clearing angle|t-stable|Limit for keeping synchronism
+Exciter|exciter|exciter|Makes DC and sends it to the field
+Excitation transformer|excitation transformer|exciter|Lowers voltage for the rectifier
+Zero-sequence voltage|zero-sequence voltage|fault|Device number 64
+Rotary valve|rotary valve|valve|For high head
+Lockout|lockout|fault|Device number 86`.split('\n').map(l=>{const[n,r,h,t]=l.split('|');return{n:n.replace('Guide vane (GV) opening','GV opening'),r,h,t}}).sort((a,b)=>a.r.localeCompare(b.r,'ja'));
+const PN={model:'3D model',stator:'Stator',rotor:'Rotor',exciter:'Exciter',theory:'Theory and characteristics',simulator:'Excitation, GOV',sequence:'Operation',oilunit:'Oil pressure unit',fault:'Faults and protection',runner:'Runner shape',gate:'Guide vanes',valve:'Inlet valve',kaplan:'Adjustable blades',exam:'Exam practice'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
+const kana=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+function draw(){const q=kana($('ix-i').value.trim()),L=T.filter(t=>!q||kana(t.n+t.r+t.t).includes(q));$('ix-l').innerHTML=L.map(t=>`<a href="#${t.h}"><b>${t.n}</b><span>${t.t}</span><small>${pg(t.h)}</small></a>`).join('')||'<p>No matching term. Try a shorter word.</p>'}
+$('ix-b').onclick=()=>{$('ix-i').value='';draw();dl.showModal();$('ix-i').focus()};$('ix-i').oninput=draw;$('ix-x').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close();const a=e.target.closest('a');if(a){dl.close();if(a.hash===location.hash)route()}};
+window.__t={T,pg}}

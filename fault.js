@@ -74,6 +74,7 @@ function pick(id,go){f=F.find(x=>x.id===id);u=0;li=-1;play=go&&!still&&!guess;an
  $('a-ev').innerHTML=f.ev.map((e,i)=>`<button data-i="${i}">${e[1]}</button>`).join('');$('a-u').max=data().E.length-1.001;$('a-mx').querySelectorAll('tr').forEach(r=>r.classList.toggle('on',r.dataset.f===id));quiz();btn();chart();draw(0)}
 const btn=()=>$('a-play').textContent=play?'一時停止':u>=data().E.length-1.01?'最初から':'再生';
 function quiz(){const on=guess&&ans===null;$('a-q').hidden=!guess;$('a-ans').hidden=on;if(!guess)return;const o=[f.an,...f.wr].sort((a,b)=>(a*37+f.n.length*11)%23-(b*37+f.n.length*11)%23);$('a-q').innerHTML=`<p class="ask">「${f.n}」を最初に検出する継電器はどれですか。</p><div class="opts">${o.map(n=>`<button data-n="${n}" class="${ans===null?'':n===f.an?'r':n===ans?'w':''}">${n} ${DEVNO.find(d=>d.n===n).t}</button>`).join('')}</div>${ans===null?'':`<p class="res" style="color:var(${ans===f.an?'--ok':'--red'})">${ans===f.an?'正解です。':'不正解です。正しくは'+f.an+'です。'}</p>`}`}
+for(const x of F)LOG.ti['f:'+x.id]=x.n+'を検出する継電器';
 $('a-q').onclick=e=>{const n=+e.target.closest('button')?.dataset.n;if(!n||ans!==null)return;ans=n;const ok=n===f.an;SND.hit(ok?'ok':'ng');LOG.add('事故と保護','f:'+f.id,ok,f.n+'を検出する継電器');quiz();play=!still;btn()};
 $('a-g').onclick=()=>{guess=!guess;$('a-g').setAttribute('aria-pressed',guess);pick(f.id,false)};
 $('a-li').innerHTML=Object.keys(KD).map(k=>`<div><b style="border-color:var(${KD[k][0]})">${k}</b>${F.filter(x=>x.k===k).map(x=>`<button data-f="${x.id}">${x.n}</button>`).join('')}</div>`).join('');

@@ -62,3 +62,13 @@ header.top nav em{display:none;font-style:normal}@media(max-width:1439px){header
 #p-stator th,#p-rotor th,#p-exciter th{white-space:nowrap}@media(max-width:600px){#p-stator .duo th,#p-rotor .duo th,#p-exciter .duo th{white-space:normal;min-width:5.2em}}
 header.top b i{font-style:normal}header.top b span{white-space:nowrap}@media(max-width:1439px) and (min-width:1181px){header.top b{font-size:14.5px;line-height:1.25;padding-block:5px}header.top b span{display:block}header.top .in{column-gap:12px}}@media(max-width:600px){header.top b{font-size:15px}}
 @media(min-width:1181px){header.top nav span{display:none}header.top nav em{display:inline}header.top nav a{padding-inline:7px;font-size:14.5px}header.top b{font-size:14.5px;line-height:1.25;padding-block:5px}header.top b span{display:block}header.top .in{column-gap:14px;flex-wrap:nowrap}}@media(min-width:1181px) and (max-width:1300px){header.top nav a{padding-inline:6px;font-size:14px}}@media(max-width:600px){header.top b{font-size:14px;line-height:1.25;padding-block:6px 2px}header.top b span{display:block}header.top .in{column-gap:12px}}
+
+html.wait body{visibility:hidden}
+header.top button{white-space:nowrap}.mv>ol button span{flex:none}
+
+@media(min-width:1181px){html.en header.top nav{display:grid;grid-template-columns:repeat(7,auto);overflow:visible}html.en header.top nav a{padding-block:6px 3px;border-bottom-width:3px;text-align:center}}
+@media(max-width:600px){html.en header.top nav{grid-template-columns:repeat(5,1fr)}header.top .in{column-gap:8px}header.top .ixb,.snd button{padding-inline:9px;font-size:13px}}
+@media(min-width:1181px) and (max-width:1270px){header.top nav{display:grid;grid-template-columns:repeat(7,auto)}header.top nav a{padding-block:6px 3px;text-align:center}}
+@media(max-width:600px){html.en header.top b{font-size:12.5px}html.en header.top b i{display:none}header.top .ixb,.snd button{padding-inline:7px}.snd:has(input:not([hidden])){flex-basis:100%}}
+@media(max-width:380px){header.top .in{column-gap:6px}header.top b{font-size:12.5px}header.top .ixb,.snd button{font-size:12px;padding-inline:6px}}
+html.en th{white-space:normal!important}

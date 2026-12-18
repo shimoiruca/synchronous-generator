@@ -4,12 +4,13 @@
 <meta name="description" content="フランシス水車の3Dモデル、等価回路と特性曲線、励磁・AVR・調速機のシミュレータ、事故と保護、電験の問題演習で同期発電機を学ぶ日本語サイト">
 <meta property="og:title" content="同期発電機（水力発電）の学習室">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d464e'/%3E%3Cpath d='M6 16c3-9 7-9 10 0s7 9 10 0' fill='none' stroke='%23ff7a5f' stroke-width='3'/%3E%3C/svg%3E">
+<script>{let l='';try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('syncgen-lang')||''}catch{}if(!l&&/^syncgen-(ja|en)$/.test(window.name))l=window.name.slice(8);window.LANG=l==='en'?'en':'ja';if(LANG==='en'){const r=document.documentElement;r.lang='en';r.className='en wait';document.title='Synchronous Generator (Hydropower) Study Room'}}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header class="top"><div class="in"><b>同期発電機<i>（水力発電）</i><span>の学習室</span></b><button id="ix-b" class="ixb">索引</button><span class="snd"><button id="snd" aria-pressed="false" aria-label="効果音">音 切</button><input type="range" id="snd-vol" min="5" max="100" aria-label="音量" hidden></span><nav aria-label="ページ">
+<header class="top"><div class="in"><b>同期発電機<i>（水力発電）</i><span>の学習室</span></b><button id="lang" class="ixb" lang="en">English</button><button id="ix-b" class="ixb">索引</button><span class="snd"><button id="snd" aria-pressed="false" aria-label="効果音">音 切</button><input type="range" id="snd-vol" min="5" max="100" aria-label="音量" hidden></span><nav aria-label="ページ">
 <a href="#model">3Dモデル</a><a href="#stator">固定子</a><a href="#rotor">回転子</a><a href="#exciter">励磁装置</a><a href="#theory">理論<span>と特性</span></a><a href="#simulator"><span>励磁・GOV</span><em>制御</em></a><a href="#sequence">運転</a><a href="#oilunit">圧油装置</a><a href="#fault">事故<span>・保護</span></a><a href="#runner">ランナ</a><a href="#gate">案内羽根</a><a href="#valve">入口弁</a><a href="#kaplan">可変翼</a><a href="#exam">電験<span>問題</span></a></nav></div></header>
 
 <dialog id="ix" aria-label="用語の索引"><div class="ixh"><input type="text" id="ix-i" placeholder="用語を入力(ひらがなも可)" aria-label="用語を探す" autocomplete="off"><button id="ix-x">閉じる</button></div><div id="ix-l"></div></dialog>
@@ -556,5 +557,9 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="lib.js"></script><script src="audio.js"></script><script src="runner.js"></script><script src="hill.js"></script><script src="model.js"></script><script src="theory.js"></script><script src="sim.js"></script><script src="lab.js"></script><script src="gov3d.js"></script><script src="react.js"></script><script src="valve.js"></script><script src="valve3d.js"></script><script src="kaplan.js"></script><script src="kit3d.js"></script><script src="fr3d.js"></script><script src="gw3d.js"></script><script src="oil3d.js"></script><script src="oilhead.js"></script><script src="vaneflow.js"></script><script src="vaneui.js"></script><script src="explode.js"></script><script src="stator.js"></script><script src="rotor.js"></script><script src="exciter.js"></script><script src="tags.js"></script><script src="systems.js"></script><script src="seq.js"></script><script src="devno.js"></script><script src="fault.js"></script><script src="drill.js"></script><script src="terms.js"></script><script src="movie.js"></script><script src="exam.js"></script>
+<script>
+// 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
+{const en=LANG==='en',both=['lib','kit3d','vaneflow'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
+const L=((en?'page ':'')+'lib audio runner hill model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui explode stator rotor exciter tags systems seq devno fault drill terms movie exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+</script>
 </body></html>

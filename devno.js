@@ -97,6 +97,7 @@ const DEVNO=`1|主幹制御器・スイッチ|主要機器の始動・停止を�
 98|連結装置|二つの装置を連結して動力を伝える|0
 99|自動記録装置|オシログラフや故障記録装置|0`.split('\n').map(l=>{const[a,b,c,d]=l.split('|');return{n:+a,t:b,x:c,h:d==='1'}});
 {const NEAR=[[26,49,38,23],[27,59,80,45,84,64],[51,76,37,46,50],[41,31,40,53,9,70],[52,72,54,88,42,6,73],[65,77,15,81,90,95,91],[2,62,48],[12,13,14,15,39],[20,21,74,69,63],[87,44,67,56,46,40],[86,5,4,1,3],[25,56,47,36],[79,82],[71,96,68,39],[60,61,55,57],[10,34,19,18],[28,29,30,99],[89,52,42],[16,17,85,78],[75,98,97,35],[43,83,11,8,7],[33,39,63,69,68]];
+for(const d of DEVNO)LOG.ti['n:'+d.n]=d.n+':'+d.t;
 const rec=store.get('syncgen-dev',{}),by=new Map(DEVNO.map(d=>[d.n,d]));let mode='n',scope='h',q=null,done=false,streak=0,prev=0;
 const pool=()=>scope==='a'?DEVNO:scope==='h'?DEVNO.filter(d=>d.h):DEVNO.filter(d=>rec[d.n]===0),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function next(){let p=pool();if(!p.length){q=null;return draw()}const fresh=p.filter(d=>rec[d.n]!==1&&d.n!==prev);if(fresh.length&&Math.random()<.75)p=fresh;else if(p.length>1)p=p.filter(d=>d.n!==prev);

@@ -63,6 +63,7 @@ function show(id){now=id;cnt='';store.set('syncgen-now',id);const b=QS.find(q=>q
   <div style="display:flex;flex-wrap:wrap;gap:8px">${q.op?'':`<button class="main" id="x-go">${q.es?'解答例を見る':'採点する'}</button>`}${b.gen?'<button id="x-new">数値を変えてもう1問</button>':''}<button id="x-next">次の問題</button></div>
   <p class="res" id="x-res" role="status"></p><details><summary>考え方の要点</summary><p>${tex(q.pt)} <a href="#${q.to}">${q.to==='simulator'?'シミュレータ':'理論ページ'}で確かめる</a></p></details><details><summary>ヒント</summary><p>${tex(q.hi)}</p></details><div class="sol" id="x-sol" hidden></div>`;list()}
 const FD={'t-principle':'原理と構造','t-reaction':'電機子反作用','t-circuit':'等価回路','t-curve':'短絡比と%Z','t-external':'外部特性','t-power':'出力と負荷角','t-vcurve':'V曲線と無効電力','t-parallel':'並行運転','t-short':'突発短絡','t-stable':'安定度','t-other':'現象と保守',simulator:'励磁と調速'},lg=(q,ok)=>LOG.add(FD[q.to]||'その他','x:'+q.id,ok,q.ti);
+for(const q of QS)LOG.ti['x:'+q.id]=q.ti;
 if(!Object.keys(LOG.d.items).length)for(const q of QS)if(q.id in st)lg(q,st[q.id]===1);let cnt='';
 function done(ok){if(ok!==null){if(cnt!==live.q){cnt=live.q;lg(live,ok)}SND.hit(ok?'ok':'ng');st[live.id]=ok?1:(st[live.id]===1?1:0);store.set('syncgen-exam',st);$('x-res').textContent=ok?'正解です。':'不正解です。解説を読んで、もう一度解いてみましょう。';$('x-res').style.color=`var(${ok?'--ok':'--red'})`}
   $('x-sol').innerHTML='<h3 style="margin-top:12px">解説</h3><div>'+tex(live.so)+'</div>'+(live.es?'<p><button data-s="1">書けた</button> <button data-s="0">もう一度やる</button></p>':'');$('x-sol').hidden=false;list()}

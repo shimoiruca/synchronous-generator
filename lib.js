@@ -58,8 +58,14 @@ function plot(svg,o){
   svg.onpointerleave=()=>{tip.hidden=true;svg.querySelector('.xh').removeAttribute('d')};
 }
 // 学習の記録。正解するほど次の復習までの間隔を延ばす(0,1,3,7,14,30日)
-const LOG={d:store.get('syncgen-log',null)||{cats:{},items:{},days:{}},save(){store.set('syncgen-log',this.d)},
- add(c,k,ok,ti){const D=this.d,t=Date.now(),a=D.cats[c]??=[0,0],i=D.items[k]??={b:0,n:0};a[0]++;a[1]+=ok?1:0;i.c=c;i.ti=ti;i.ok=ok?1:0;i.n++;i.b=ok?Math.min(5,i.b+1):0;i.due=t+[0,1,3,7,14,30][i.b]*864e5-(i.b?288e5:0);const y=new Date(t).toLocaleDateString('sv');D.days[y]=(D.days[y]||0)+1;this.save()}};
+// 分野名は日本語のまま保存し、英語表示のときは map で置き換える
+const LOG={map:{},ti:{},d:store.get('syncgen-log',null)||{cats:{},items:{},days:{}},save(){store.set('syncgen-log',this.d)},
+ add(c,k,ok,ti){c=Object.keys(this.map).find(j=>this.map[j]===c)||c;const D=this.d,t=Date.now(),a=D.cats[c]??=[0,0],i=D.items[k]??={b:0,n:0};a[0]++;a[1]+=ok?1:0;i.c=c;i.ti=ti;i.ok=ok?1:0;i.n++;i.b=ok?Math.min(5,i.b+1):0;i.due=t+[0,1,3,7,14,30][i.b]*864e5-(i.b?288e5:0);const y=new Date(t).toLocaleDateString('sv');D.days[y]=(D.days[y]||0)+1;this.save()}};
 // 矢印
 const arrow=(x1,y1,x2,y2,c,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),l=Math.hypot(x2-x1,y2-y1);if(l<2)return'';const h=Math.min(12,l*.6),q=(t,k)=>`${x2-k*Math.cos(a+t)} ${y2-k*Math.sin(a+t)}`;
   return`<path d="M${x1} ${y1}L${x2-h*.7*Math.cos(a)} ${y2-h*.7*Math.sin(a)}" stroke="${c}" stroke-width="${w}"/><path d="M${x2} ${y2}L${q(.42,h)}L${q(-.42,h)}Z" fill="${c}"/>`};
+
+// 表示する言語の切り替え。記録と開いているページはそのまま残す
+$('lang').onclick=()=>{const l=LANG==='en'?'ja':'en';try{localStorage.setItem('syncgen-lang',l)}catch{}window.name='syncgen-'+l;
+  if(/[?&]lang=/.test(location.search))try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
+  location.reload()};

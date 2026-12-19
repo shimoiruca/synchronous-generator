@@ -4,6 +4,13 @@ Oil head|oil head|oh-top|Passes oil to a turning shaft
 Stability|stability|t-stable|Judged by the equal-area criterion
 Unloader|unloader|oilunit|Switches between loading and unloaded
 Phase|phase|y-top|Matched when synchronizing
+Lap winding|lap winding|wd-top|Steps back to the next slot
+Wave winding|wave winding|wd-top|Keeps moving on to the next poles
+Concentric winding|concentric winding|wd-top|Nested coils of different widths
+Chain winding|chain winding|wd-top|Equal coils in every other slot
+Short-pitch winding|short pitch winding|wd-top|Narrower coils reduce harmonics
+Pole connection|pole connection|wd-top|Links the coil groups of the poles
+Developed view|developed view|wd-top|The winding laid out flat
 Inlet valve|inlet valve|valve|Types and operating mechanism
 Operating sequence|operating sequence|sequence|Order from start to stop
 AVR (automatic voltage regulator)|avr automatic voltage regulator|simulator|Device number 90

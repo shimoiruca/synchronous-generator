@@ -24,7 +24,8 @@ window.deckMovie=(p,s)=>{if(p==='model'){window.oneMovie?.(s);return}const D=DK[
 const P=p=>{const g=$('p-'+p),b=[...g.querySelectorAll(':scope>.band')];return{b,i:n=>b[n].querySelector(':scope>.in')||b[n],k:n=>[...(b[n].querySelector(':scope>.in')||b[n]).children],d:(n,j=0)=>[...(b[n].matches('.duo')?b[n]:b[n].querySelectorAll('.duo')[j]).children]}};
 const side=(id,...x)=>{const v=$(id).closest('.v3'),s=v.children[1];s.className='dk-side';const ps=[...v.parentElement.children].find(e=>e.tagName==='P');if(ps)ps.className='dk-i';return[ps,s,x]};
 const is=q=>e=>e.matches(q),no=q=>e=>!e.matches(q);
-{const a=P('stator'),d1=a.d(1),d2=a.d(2);build('stator',[{L:'sn-st',m:'sn-md',t:[['部品と分解',side('sn-st')],['電気の通り道',d1[0]],['組み立て',d1[1]],['点検',d2[0]],['電験の問い',d2.slice(1)]]}])}
+{const a=P('stator'),d1=a.d(1),d2=a.d(2);build('stator',[{g:'つくりと分解',L:'sn-st',m:'sn-md',t:[['部品と分解',side('sn-st')],['電気の通り道',d1[0]],['組み立て',d1[1]],['点検',d2[0]],['電験の問い',d2.slice(1)]]},
+ {g:'巻き方と電気の通り道',id:'wd-top',L:'wd-st',m:'wd-md',t:[['道すじ',side('wd-st',$('wd-r'))],['展開図',$('wd-a')],['比較表',$('wd-b')],['コイルとバー',$('wd-c')],['短節巻と波形',$('wd-d')],['回る磁界',$('wd-e')],['接続',$('wd-q')]]}])}
 {const a=P('rotor'),d1=a.d(1),d2=a.d(2);build('rotor',[{L:'rt-st',m:'rt-md',t:[['部品と分解',side('rt-st')],['遠心力',d1[0]],['極数と速度',d1[1]],['制動巻線',d2[0]],['点検',d2.slice(1)]]}])}
 {const a=P('exciter'),d2=a.d(2),d4=a.d(4),k4=a.k(4),d5=a.d(5),bl=$('bl-3d'),k3=a.k(3);$('bl-st').closest('.v3').before(k3[1]);build('exciter',[{g:'装置のつくり',L:'xc-st',m:'xc-md',t:[['部品と分解',side('xc-st')],['電流の道',a.k(1)],['方式の違い',d2[0]],['界磁を切る',d2[1]],['点検',d5[0]],['器具番号',d5.slice(1)]]},
  {g:'電流の流れとブラシレス',id:'bl-top',L:'bl-st',m:'bl-md',t:[['電流が通る順',side('bl-st',[...bl.children].filter(is('.ctl,.read')))],['しくみ',k4.slice(0,3)],['操作の遅れ',d4[0]],['点検と保護',d4[1],k4.filter(is('.note'))].reduce((r,x,i)=>{if(i===2)r[1]=[r[1],x];else r.push(x);return r},[])]}])}

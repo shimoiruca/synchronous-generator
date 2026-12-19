@@ -11,6 +11,11 @@ Chain winding|chain winding|wd-top|Equal coils in every other slot
 Short-pitch winding|short pitch winding|wd-top|Narrower coils reduce harmonics
 Pole connection|pole connection|wd-top|Links the coil groups of the poles
 Developed view|developed view|wd-top|The winding laid out flat
+Edgewise winding|edgewise winding|rw-top|Flat copper strip wound on edge
+Interpole connection|interpole connection|rw-top|Conductor joining neighboring pole coils
+Turn-to-turn short|turn-to-turn short|rw-top|Short between adjacent turns
+Pole drop test|pole drop test|rw-top|Compares the voltage of each pole
+Cylindrical rotor|cylindrical rotor|rw-top|High-speed rotor wound in slots
 Inlet valve|inlet valve|valve|Types and operating mechanism
 Operating sequence|operating sequence|sequence|Order from start to stop
 AVR (automatic voltage regulator)|avr automatic voltage regulator|simulator|Device number 90

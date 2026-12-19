@@ -246,7 +246,7 @@ view=i=>{const l=LEVELS[i];for(const[j,m]of mats.entries())for(const k in m){con
 ctl.addEventListener('start',()=>goal.on=0);
 let mini=false;function size(){const w=stage.clientWidth,h=R.domElement.clientHeight;if(!w||!h)return;const k0=Math.max(1,1.18/cam.aspect),m=stage.classList.contains('pip');R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   // 縮小表示との切り替えでは、回した向きを保つ
-  if(m||mini){const k=Math.max(1,1.18/cam.aspect)/k0;cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);goal.p.sub(goal.t).multiplyScalar(k).add(goal.t)}else view(level);mini=m}
+  if(m||mini){const k=Math.max(1,1.18/cam.aspect)/k0;cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);goal.p.sub(goal.t).multiplyScalar(k).add(goal.t);R.render(scene,cam)}else view(level);mini=m}
 new ResizeObserver(size).observe(stage);
 const v3=new T.Vector3();
 function labels(){const w=stage.clientWidth,h=stage.clientHeight,L=[],Rr=[];

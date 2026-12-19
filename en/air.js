@@ -20,7 +20,7 @@ const ctl=id=>`<div class="ar-g"><b>Shape of air pipe</b><div role="group" aria-
 $('m-air').innerHTML=ctl('ar-v1')+'<div class="read" id="ar-o" aria-live="polite"></div>';$('w-arc').innerHTML=ctl('ar-v2');
 const set=o=>{Object.assign(AIR,o);rel();window.airPipe?.()},ck=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.t!==undefined)set({t:+d.t});else if(d.m!==undefined)set({m:+d.m});else if(d.f!==undefined)set({f:+d.f})};
 for(const i of['m-air','w-arc','ar-tb'])$(i).onclick=ck;for(const i of['ar-v1','ar-v2'])$(i).oninput=e=>set({v:e.target.value/100});
-$('ar-see').onclick=()=>{$('lift').children[6].click();if(!AIR.t)set({t:2});$('stage').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};$('m-airb').onclick=()=>{$('lift').children[6].click();if(!AIR.t)set({t:1})};
+$('ar-see').onclick=()=>{$('lift').children[6].click();if(!AIR.t)set({t:2});see3d()};$('m-airb').onclick=()=>{$('lift').children[6].click();if(!AIR.t)set({t:1})};
 window.airDraw=g=>{const a=airOf(g),T=AT[AIR.t];
  for(const i of['m-air','w-arc'])$(i).querySelectorAll('button').forEach(b=>{const d=b.dataset;b.setAttribute('aria-pressed',+(d.t??d.m??d.f)===(d.t!==undefined?AIR.t:d.m!==undefined?AIR.m:AIR.f))});
  for(const i of['ar-v1','ar-v2']){$(i).value=AIR.v*100;$(i).parentElement.querySelector('output').textContent=(AIR.v*100).toFixed(0)+'%'}

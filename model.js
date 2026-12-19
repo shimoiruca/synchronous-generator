@@ -244,7 +244,9 @@ view=i=>{const l=LEVELS[i];for(const[j,m]of mats.entries())for(const k in m){con
   tagEls.forEach(e=>e.remove());tagEls=l.p.map(([n])=>{const e=document.createElement('div');e.className='tag';e.textContent=n;tags.append(e);return e});hk='';if(!run)swirl(0,$('m-gate').value/100);readout();
   const k=Math.max(1,1.18/cam.aspect);goal.t.set((l.tx??0)*(cam.aspect<.9&&i===6?.1:1),l.y,l.tz??0);goal.p.set(-.5,l.e??.36,.8).normalize().multiplyScalar(l.d*k).add(goal.t);goal.on=1;if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0}};
 ctl.addEventListener('start',()=>goal.on=0);
-function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();view(level)}
+let mini=false;function size(){const w=stage.clientWidth,h=R.domElement.clientHeight;if(!w||!h)return;const k0=Math.max(1,1.18/cam.aspect),m=stage.classList.contains('pip');R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  // 縮小表示との切り替えでは、回した向きを保つ
+  if(m||mini){const k=Math.max(1,1.18/cam.aspect)/k0;cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);goal.p.sub(goal.t).multiplyScalar(k).add(goal.t)}else view(level);mini=m}
 new ResizeObserver(size).observe(stage);
 const v3=new T.Vector3();
 function labels(){const w=stage.clientWidth,h=stage.clientHeight,L=[],Rr=[];

@@ -69,3 +69,5 @@ const arrow=(x1,y1,x2,y2,c,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),l=Math.hypot(x
 $('lang').onclick=()=>{const l=LANG==='en'?'ja':'en';try{localStorage.setItem('syncgen-lang',l)}catch{}window.name='syncgen-'+l;
   if(/[?&]lang=/.test(location.search))try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
   location.reload()};
+// 上のメニューの高さを、固定する操作欄の位置に使う
+{const h=document.querySelector('header.top'),f=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');f();new ResizeObserver(f).observe(h)}

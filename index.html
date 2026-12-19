@@ -105,11 +105,11 @@
 </div><div id="m-air" class="ar hl" hidden></div></div></div>
 <div class="band" id="rel" style="padding-bottom:8px"><div class="in">
 <style>
-.wbar{position:sticky;top:50px;z-index:8;background:var(--bg);border-block:1px solid var(--line);padding:10px 0 4px;margin-top:16px}
+.wbar{position:sticky;top:var(--hh,50px);z-index:8;background:var(--bg);border-block:1px solid var(--line);padding:10px 0 4px;margin-top:16px}
 #w-states{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#w-states button{display:flex;align-items:center;gap:14px;text-align:start;font-size:14.5px;line-height:1.6;padding:12px 16px}#w-states svg{width:110px;flex:none}#w-states b{display:block;font-size:19px}
 #w-states button[aria-pressed=true]{background:var(--pane);color:var(--ink);border:2px solid var(--red)}
 .say{font-weight:700;border-top:1px solid var(--line);padding-top:10px}
-@media(max-width:760px){#w-states button{flex-direction:column;align-items:flex-start;padding:8px;gap:4px;font-size:13px;justify-content:flex-start}#w-states svg{width:76px}#w-states b{font-size:15px}.wbar{top:74px;grid-template-columns:1fr 1fr;gap:2px 14px}#w-tri text{font-size:20px}}
+@media(max-width:760px){#w-states button{flex-direction:column;align-items:flex-start;padding:8px;gap:4px;font-size:13px;justify-content:flex-start}#w-states svg{width:76px}#w-states b{font-size:15px}.wbar{grid-template-columns:1fr 1fr;gap:2px 14px}#w-tri text{font-size:20px}}
 </style>
 <h2>ガイドベーン開度で変わる三つの関係</h2>
 <p>開度は、上の3Dモデルと連動しています。動かすと、旋回流、電力、圧力の図が同時に変わります。</p>
@@ -220,7 +220,7 @@
 
 <section class="page" id="p-theory" hidden>
 <style>
-.toc{position:sticky;top:52px;z-index:9;background:var(--pane);border-bottom:1px solid var(--line);padding-inline:max(4vw,16px)}
+.toc{position:sticky;top:var(--hh,52px);z-index:9;background:var(--pane);border-bottom:1px solid var(--line);padding-inline:max(4vw,16px)}
 .toc div{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:auto}.toc button{flex:none;border:0;background:none;font-size:14px;padding:6px 10px}
 .th{border-top:1px solid var(--line);padding-block:34px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 44px}.th:first-of-type{border:0}
 .th>h2,.th>.wide{grid-column:1/-1}.th ul{padding-inline-start:1.3em;margin:.5em 0}.th li{margin:.35em 0}
@@ -647,6 +647,6 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
 {const en=LANG==='en',both=['lib','kit3d','vaneflow'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib audio runner hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui explode stator rotor exciter brushless systems seq devno fault hammer tags drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+const L=((en?'page ':'')+'lib audio runner hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui explode stator rotor exciter brushless systems seq devno fault hammer tags pip drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 </body></html>

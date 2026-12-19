@@ -32,7 +32,7 @@ const cone=(z)=>{const dir=z===2?1:-1;let s=`<path d="M46 8L30 96H110L94 8Z" fil
   return`<svg viewBox="0 0 140 124" aria-hidden="true">${s}</svg>`};
 $('w-states').innerHTML=[['正旋回','部分負荷(例 50%)','ランナと同じ向き',50,[0,1]],['ほぼ旋回なし','最高効率点付近(例 85%)','軸方向に抜ける',85,[2]],['逆旋回','過大流量(例 100%)','ランナと逆向き',100,[3]]].map(([a,b,c,g,z],i)=>`<button data-g="${g}" data-z="${z}">${cone(i)}<span><b>${a}</b>${b}<br>${c}</span></button>`).join('');
 $('w-states').onclick=e=>{const b=e.target.closest('button');if(b)setG(+b.dataset.g)};
-$('w-see').onclick=()=>{$('lift').children[6].click();$('stage').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};
+$('w-see').onclick=()=>{$('lift').children[6].click();see3d()};
 
 const rd=(id,l)=>$(id).innerHTML=l.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join(''),n1=(v,d=1)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
 function rel(){const g=g0(),H=HY.H,h=hydro(g),pc=v=>v.toFixed(0)+'%';

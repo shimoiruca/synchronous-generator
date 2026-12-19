@@ -35,14 +35,14 @@ function S3(n){return ku(n)/n/(ku(180)/180)}
 // 下に固定する操作欄。元の操作欄が画面から外れている間だけ出し、値は元の操作欄と共有する
 const FB=[['fb-n','fr-n',''],['fb-h','fr-h',' m'],['fb-q','fr-p',' MW']];
 function bar(ns,H,P,o){FB.forEach(([b,a,u])=>{$(b).value=$(a).value;$(b+'-v').textContent=$(a).value+u});const ng=ns>o.lim;$('fb-r').innerHTML=`<span>回転速度 <b>${o.n.toFixed(0)} min⁻¹</b></span><span>入口径 <b>${o.d1.toFixed(2)} m</b></span><span>出口径 <b>${o.d3.toFixed(2)} m</b></span><span class="${ng?'ng':''}">限界 <b>${o.lim.toFixed(0)}</b>${ng?' を超えています':' の内側'}</span>`}
-function place(){const p=$('p-runner');if(p.hidden)return;const h=innerHeight,c=$('fr-n').closest('.ctl').getBoundingClientRect(),t=document.querySelector('header.top').offsetHeight,e=$('fr-lm').closest('.band').getBoundingClientRect().bottom;$('fb').hidden=c.top>=t&&c.bottom<=h||e<h*.45}
+function place(){$('fb').hidden=true}
 FB.forEach(([b,a])=>$(b).oninput=()=>{$(a).value=$(b).value;$(a).dispatchEvent(new Event('input'))});$('fb-p').onclick=e=>{const n=e.target.dataset.n;if(n)$('fr-pre').querySelector(`[data-n="${n}"]`).click()};
 $('fb-x').onclick=()=>{const m=$('fb').classList.toggle('min');$('fb-x').textContent=m?'操作欄を開く':'たたむ';$('fb-x').setAttribute('aria-expanded',!m)};addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
 function ui(){const{ns,H,P}=V(),o=op(ns,H,P);bar(ns,H,P,o);$('fr-n-v').textContent=ns;$('fr-h-v').textContent=H+' m';$('fr-p-v').textContent=P+' MW';
  const t=ns<120?'低比速度':ns<230?'中比速度':'高比速度';$('fr-say').innerHTML=`<b>${t}のランナ(ns ${ns})</b>`+(ns<120?'入口の直径が出口より大きく、平たい形です。水は外周から中心へ、ほぼ半径方向に流れます。流路が細長いので、高い圧力の少ない水に向きます。':ns<230?'入口と出口の直径が近く、高さもあります。水は半径方向から入り、羽根の中で向きを変えて軸方向へ出ます。':'入口の直径が出口より小さく、背の高い形です。羽根の入口が斜めになり、流れは軸方向に近づきます。多くの水を短い流路で通します。');
  $('fr-r').innerHTML=[['回転速度',o.n.toFixed(0)+' min⁻¹'],['出口径',o.d3.toFixed(2)+' m'],['入口径',o.d1.toFixed(2)+' m'],['流量',o.Q.toFixed(1)+' m³/s'],['この落差での比速度の限界',o.lim.toFixed(0)]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
  $('fr-w').textContent=ns>o.lim?`比速度 ${ns} は、落差 ${H} m での限界 ${o.lim.toFixed(0)} を超えています。流速が高くなりすぎ、キャビテーションが起きやすい選び方です。`:`限界 ${o.lim.toFixed(0)} の内側です。限界に近いほど、小さく速い水車になり、発電機も小さくできます。`;
- if(cur!=='runner'||!$('fr-lm').clientWidth)return;
+ if(cur!=='runner')return;
  plot($('fr-lm'),{x:[30,500],y:[0,360],xt:[50,100,200,300,400,500],yt:[0,100,200,300],xl:'有効落差 H [m]',yl:'比速度 ns [m·kW]',h:300,fx:x=>'H '+x.toFixed(0)+' m',fill:[{d:[...range(30,500,80,x=>[x,Math.min(360,lim(x))]),[500,0],[30,0]],c:'--ok'}],s:[{d:range(30,500,80,x=>[x,lim(x)]),c:'--red',n:'限界',w:3}],pts:[{x:H,y:ns,n:'いま',a:H>380?'end':'start',dx:H>380?-10:10}]});
  const ef=(n,q)=>93.5-2.2*((n-180)/120)**2-(60+n*.45)*Math.abs(1-q)**(2.1-n/900);plot($('fr-ef'),{x:[30,110],y:[50,96],xt:[40,60,80,100],yt:[50,60,70,80,90],xl:'負荷(最高効率点を100%とする)',yl:'効率 [%](概念)',h:300,fx:x=>'負荷 '+x.toFixed(0)+'%',s:[[80,'--c1'],[180,'--c3'],[300,'--c2']].map(([n,c])=>({d:range(30,110,80,x=>[x,ef(n,x/100)]),c,n:'ns '+n})).concat([{d:range(30,110,80,x=>[x,ef(ns,x/100)]),c:'--red',n:'いま',w:3.4}])});
  // 子午面の断面

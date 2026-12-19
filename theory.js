@@ -10,7 +10,7 @@ const all=()=>{if(cur==='theory')figs.forEach(f=>f())};addEventListener('resize'
 
 // 目次
 $('toc').innerHTML=[...document.querySelectorAll('#theory .th')].map(s=>`<button data-t="${s.id}">${s.dataset.t}</button>`).join('');
-$('toc').onclick=e=>{const t=e.target.dataset.t;if(t)$(t).scrollIntoView({behavior:still?'auto':'smooth'})};
+$('toc').onclick=e=>{const t=e.target.dataset.t;if(t)window.deckGo($(t))};
 
 // 極数と回転速度
 fig('f-pole','極数を変えると、同じ周波数でも回転速度が変わる',[['po-p','極数 p',2,48,2,12],['po-f','周波数 f [Hz]',50,60,10,50]],(s,v)=>{

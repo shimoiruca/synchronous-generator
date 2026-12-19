@@ -21,7 +21,7 @@ function route(){
   if(p!==cur){cur=p;if(p!=='home')store.set('syncgen-last',p);pages.forEach(n=>{$('p-'+n).hidden=n!==p});
     document.querySelectorAll('header.top nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     scrollTo(0,0);onShow[p]?.();dispatchEvent(new Event('resize'))}
-  if(sec)sec.scrollIntoView();
+  if(sec){window.deckGo?.(sec);if(!document.documentElement.classList.contains('one'))sec.scrollIntoView()}
 }
 addEventListener('hashchange',route);
 
@@ -35,19 +35,20 @@ const range=(a,b,n,f)=>Array.from({length:n+1},(_,i)=>f(a+(b-a)*i/n));
 
 // 折れ線グラフ。o={x,y,xt,yt,xl,yl,s:[{d,c,n,at,dash}],fill,pts,h,hover,fx}
 function plot(svg,o){
-  const W=Math.max(280,svg.clientWidth||600),H=o.h||320,L=46,R=14,T=24,B=44;
+  const W=Math.max(280,svg.clientWidth||600),H=window.plotH?.(svg)||o.h||320,L=46,R=14,xx=H<165,T=xx?21:24,sm=H<200,B=xx?20:sm?35:44,xs=o.xf&&W<400?11:13;
   const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R),Y=v=>H-B-(v-o.y[0])/(o.y[1]-o.y[0])*(H-T-B);
+  if(sm)o.pts?.forEach(p=>{if(p.dy===26){p.dy=-14;p.dx=10}});
   const P=d=>d.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
   const cid=svg.id+'c';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
   svg.innerHTML=`<clipPath id="${cid}"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath>`
-   +o.yt.map(v=>`<path d="M${L} ${Y(v)}H${W-R}" stroke="var(--${v===0?'sub':'grid'})"/><text class="s" x="${L-7}" y="${Y(v)+4}" font-size="13" text-anchor="end">${o.yf?o.yf(v):v}</text>`).join('')
-   +o.xt.map(v=>`<text class="s" x="${X(v)}" y="${H-B+18}" font-size="13" text-anchor="middle">${o.xf?o.xf(v):v}</text>`).join('')
+   +o.yt.filter((v,i)=>i%2===0||(H-T-B)/o.yt.length>13).map(v=>`<path d="M${L} ${Y(v)}H${W-R}" stroke="var(--${v===0?'sub':'grid'})"/><text class="s" x="${L-7}" y="${Y(v)+4}" font-size="13" text-anchor="end">${o.yf?o.yf(v):v}</text>`).join('')
+   +o.xt.map(v=>`<text class="s" x="${X(v)}" y="${H-B+(sm?14:18)}" font-size="${xs}" text-anchor="middle">${o.xf?o.xf(v):v}</text>`).join('')
    +(o.x[0]<0?`<path d="M${X(0)} ${T}V${H-B}" stroke="var(--sub)"/>`:'')
-   +`<text class="s" x="${W-R}" y="${H-5}" font-size="13" text-anchor="end">${o.xl}</text><text class="s" x="4" y="13" font-size="13">${o.yl}</text><g clip-path="url(#${cid})">`
+   +`<text class="s" x="${W-R}" y="${xx?T+11:H-(sm?4:5)}" font-size="${xx?12:13}" text-anchor="end">${o.xl}</text><text class="s" x="4" y="${xx?11:13}" font-size="${xx?12:13}">${o.yl}</text><g clip-path="url(#${cid})">`
    +(o.fill||[]).map(f=>`<path d="${P(f.d)}Z" fill="var(${f.c})" opacity=".28"/>`).join('')
    +(o.s||[]).map(s=>`<path d="${P(s.d)}" fill="none" stroke="var(${s.c})" stroke-width="${s.w||2.4}" stroke-linejoin="round" ${s.dash?'stroke-dasharray="6 5"':''}/>`).join('')+'</g>'
    +(o.s||[]).filter(s=>s.at).map(s=>`<text x="${X(s.at[0])}" y="${Y(s.at[1])}" font-size="13.5" text-anchor="${s.at[2]||'start'}">${s.n}</text>`).join('')
-   +(o.pts||[]).map(p=>`${p.drop?`<path d="M${X(p.x)} ${Y(p.y)}V${H-B}${p.drop>1?`M${X(p.x)} ${Y(p.y)}H${L}`:''}" stroke="var(--sub)" stroke-dasharray="3 4"/>`:''}<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="var(--red)" stroke="var(--pane)" stroke-width="2"/><text x="${X(p.x)+(p.dx??9)}" y="${Y(p.y)+(p.dy??-9)}" font-size="13.5" text-anchor="${p.a||'start'}" font-weight="700">${p.n||''}</text>`).join('')
+   +(o.pts||[]).map(p=>`${p.drop?`<path d="M${X(p.x)} ${Y(p.y)}V${H-B}${p.drop>1?`M${X(p.x)} ${Y(p.y)}H${L}`:''}" stroke="var(--sub)" stroke-dasharray="3 4"/>`:''}<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="var(--red)" stroke="var(--pane)" stroke-width="2"/><text x="${X(p.x)+(p.dx??9)}" y="${clamp(Y(p.y)+(p.dy??-9),T+8,H-B-5)}" font-size="13.5" text-anchor="${p.a||'start'}" font-weight="700" paint-order="stroke" stroke="var(--pane)" stroke-width="4">${p.n||''}</text>`).join('')
    +`<path class="xh" stroke="var(--ink)" opacity=".5"/>`;
   if(o.hover===false)return;
   const host=svg.parentElement;host.style.position='relative';let tip=svg.nextElementSibling;if(!tip?.classList.contains('tip')){tip=document.createElement('div');tip.className='tip';tip.hidden=true;svg.after(tip)}
@@ -71,3 +72,7 @@ $('lang').onclick=()=>{const l=LANG==='en'?'ja':'en';try{localStorage.setItem('s
   location.reload()};
 // 上のメニューの高さを、固定する操作欄の位置に使う
 {const h=document.querySelector('header.top'),f=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');f();new ResizeObserver(f).observe(h)}
+// 3Dの拡大・縮小: ホイール、2本指、ボタン。動かした後は、画面の大きさが変わっても見ている所を保つ
+const zoom3d=(box,cam,ctl,home)=>{ctl.enableZoom=ctl.enablePan=true;ctl.zoomSpeed=1.1;let d0=10;const o={moved:false,base(d){d0=d;ctl.minDistance=d*.08;ctl.maxDistance=d*3},fit(){const d=cam.position.distanceTo(ctl.target);if(d>ctl.maxDistance)ctl.maxDistance=d}};
+  ctl.addEventListener('start',()=>o.moved=true);const b=document.createElement('div');b.className='z3';b.setAttribute('role','group');b.setAttribute('aria-label',LANG==='en'?'3D zoom':'3Dの拡大と縮小');b.innerHTML=(LANG==='en'?['Zoom in','Zoom out','Reset']:['拡大','縮小','標準']).map((n,i)=>`<button type="button" data-z="${[1,-1,0][i]}" aria-label="${n}">${['＋','−',n][i]}</button>`).join('');box.append(b);
+  b.onclick=e=>{const z=e.target.dataset.z;if(z===undefined)return;if(z==='0'){o.moved=false;home();return}o.moved=true;ctl.dispatchEvent({type:'start'});const v=cam.position.clone().sub(ctl.target),l=v.length(),n=clamp(l*(z==='1'?.8:1.25),ctl.minDistance,ctl.maxDistance);cam.position.copy(ctl.target).add(v.multiplyScalar(n/l));cam.updateProjectionMatrix();o.draw?.()};return o};

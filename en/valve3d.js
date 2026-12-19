@@ -6,7 +6,7 @@ $('v3-vw').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){view=+i;pres
 function build(){
  try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{$('v3-no').hidden=false;return}
  box.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
- const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,80),ctl=new T.OrbitControls(cam,R.domElement);ctl.enablePan=ctl.enableZoom=false;ctl.enableDamping=true;ctl.maxPolarAngle=2;
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,80),ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=2;
  scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.05));const a=new T.DirectionalLight(0xfff3e2,2);a.position.set(-5,9,8);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,1.1);b.position.set(6,5,-8);scene.add(b);
  const lin=h=>new T.Color(h).convertSRGBToLinear(),mt=(c,m=.3,r=.45,x={})=>new T.MeshStandardMaterial({color:lin(c),metalness:m,roughness:r,side:T.DoubleSide,...x});
  const C={pipe:mt(0x2f6672,.2,.6),body:mt(0x3a7885,.25,.5),cut:mt(0xdb3a20,.05,.7),fl:mt(0x9fb0b2,.5),disc:mt(0xd98a48,.5,.35),shaft:mt(0xd5dcdb,.7,.25),lever:mt(0x2f9e85,.2,.5),wt:mt(0x55666a,.5,.5),cyl:mt(0xe7ebe6,.1,.5),rod:mt(0xd5dcdb,.8,.2),base:mt(0xb9b6aa,0,.95),pin:mt(0xc9a227,.4,.4),seal:mt(0x333c3e,.1,.7),by:mt(0x3f7f8a,.3,.5),byv:mt(0x8fa3a5,.3,.4),oil:mt(0x8fa3a5,.2,.5),air:mt(0xaebcbd,.5,.4)};
@@ -70,9 +70,9 @@ function build(){
   C.oil.color.copy(lin(S.oil>.05?0xe2482c:S.oil<-.05?0x3f95d6:0x8fa3a5));const a=Math.round(cyg.rotation.z*60);if(a!==hk){hk=a;const t=new T.Vector3(0,1.12,0).applyAxisAngle(new T.Vector3(0,0,1),cyg.rotation.z).add(bs);hose.geometry.dispose();hose.geometry=new T.TubeGeometry(new T.CatmullRomCurve3([t,t.clone().add(new T.Vector3(.5,.05,-.1)),new T.Vector3(.8,-1.5,-.1),new T.Vector3(1.2,-1.85,0)]),30,.045,8)}
   const pu=still?.5:.5+.5*Math.sin(time*6.5),hot=new Set(act.flatMap(k=>GL[k]||[]));for(const k in C){const m=C[k];m.emissive.copy(hot.has(m)?glow:blk);m.emissiveIntensity=hot.has(m)?.15+.6*pu:0}
   C.seal.color.copy(lin(S.seal>.5?0xd1341b:0x333c3e));water(dt,S,ty)}
- function aim(){const[,p,t,d]=VW[view],gt=lastT==='gt',k=Math.max(1,1.35/cam.aspect);goal.t.set(...t);if(gt&&view!==3)goal.t.y+=view===1?.9:1.3;if(gt&&view===2){goal.t.set(0,3,0)}goal.p.set(...p).normalize().multiplyScalar(d*k*(gt&&view!==3?1.2:1)).add(goal.t);goal.on=1;if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;once()}}
- ctl.addEventListener('start',()=>goal.on=0);
- const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();aim()};
+ function aim(){const[,p,t,d]=VW[view],gt=lastT==='gt',k=Math.max(1,1.35/cam.aspect);goal.t.set(...t);if(gt&&view!==3)goal.t.y+=view===1?.9:1.3;if(gt&&view===2){goal.t.set(0,3,0)}goal.p.set(...p).normalize().multiplyScalar(d*k*(gt&&view!==3?1.2:1)).add(goal.t);goal.on=1;Z.moved=false;Z.base(goal.p.distanceTo(goal.t));Z.fit();if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;once()}}
+ ctl.addEventListener('start',()=>goal.on=0);const Z=zoom3d(box,cam,ctl,()=>aim());
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w){R.setSize(2,2,false);return}R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Z.moved){R.render(scene,cam);return}aim()};
  const once=()=>{const s=__v.st();ctl.update();R.render(scene,cam);labels(s.S,s.ty,s.act)};
  new ResizeObserver(size).observe(box);cam.position.set(-5,5,9);size();set=aim;let last=0;
  const loop=t=>{if(cur!=='valve'){last=0;return}requestAnimationFrame(loop);const dt=last?Math.min(.05,(t-last)/1000):0;last=t;const bb=box.getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight)return;const s=__v.st();pose(s.S,s.ty,s.act,still?0:dt);

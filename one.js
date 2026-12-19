@@ -1,0 +1,46 @@
+// 3Dモデルのページを、スクロールしないで使える1画面にまとめる
+{const pg=$('p-model'),H=document.documentElement,el=(h,p)=>{const t=document.createElement('template');t.innerHTML=h.trim();const n=t.content.firstChild;p?.append(n);return n};
+const ONE=el('<div id="one"><div id="one-l"></div><div id="one-r"><div id="one-t" role="group" aria-label="見る内容"></div><div id="one-p"></div></div><div id="one-b" class="ctl"></div></div>');pg.prepend(ONE);
+const dlg=el('<dialog id="one-d" aria-label="解説"><div class="one-h"><b></b><button type="button">閉じる</button></div><div id="one-x"></div></dialog>',pg);
+window.see3d=()=>{};
+// 左: 階と3D画面、表示の切り替え
+const L=$('one-l');pg.querySelectorAll('style').forEach(e=>pg.append(e));L.append($('lift'),$('stage').parentElement);const kn=document.querySelector('#p-model .knobs');L.append(kn);
+const vb=el('<button type="button" id="one-v" aria-expanded="false">表示</button>');L.append(vb);vb.onclick=()=>{const o=kn.classList.toggle('open');vb.setAttribute('aria-expanded',o)};
+$('m-airb').style.display='none';$('m-air').style.display='none';pg.append($('m-air'));
+const lb=i=>$(i).closest('label');$('one-b').append(lb('w-gate'),lb('w-head'),lb('m-slow'));lb('m-gate').style.display='none';
+// 右: 内容ごとの面。図の枠は、残った高さに合わせて描く
+const cell=(svg,cap,leg)=>{const c=el(`<figure class="o-g"><figcaption>${cap}</figcaption><div class="o-c"></div></figure>`),s=$(svg),g=s.closest('div').nextElementSibling;c.children[1].append(s);if(leg&&g?.classList.contains('leg'))c.firstChild.append(g);return c};
+const T=[
+ {k:'info',n:'階の説明',ids:[],t:'水のエネルギーが電気になるまで'},
+ {k:'swirl',n:'旋回流',ids:['w-swirl'],lv:6,c:()=>[$('w-states')],g:[['w-tri','速度三角形',1],['w-sw','旋回速度',1]],r:'w-r1',s:'w-t1'},
+ {k:'air',n:'給気管',ids:['w-air'],lv:6,c:()=>[$('w-arc')],g:[['ar-p','水圧脈動'],['ar-q','給気弁の開き']],r:'ar-o2',s:'ar-say'},
+ {k:'power',n:'電力',ids:['w-power'],lv:2,c:()=>[$('w-mode'),$('w-lvr').parentElement],g:[['w-pq','有効電力・無効電力',1]],r:'w-r2',s:'w-t2'},
+ {k:'press',n:'圧力',ids:['w-press'],lv:5,c:()=>[lb('w-hs').parentElement],g:[['w-pp','流路の圧力',1],['w-pg','開度と圧力',1]],r:'w-r3',s:'w-t3'},
+ {k:'hill',n:'目玉カーブ',ids:['w-hill'],lv:5,c:()=>[$('h-pick'),lb('h-h').parentElement],g:[['h-big','目玉カーブ<small>縦:流量 [%] 横:単位回転速度 n₁₁</small>'],['h-sg','σ と臨界値',1]],r:'h-r',s:'h-say'}];
+let now='';
+for(const t of T){const p=t.p=el(`<div class="o-p" data-k="${t.k}" hidden></div>`,$('one-p'));t.b=el(`<button type="button">${t.n}</button>`,$('one-t'));t.b.onclick=()=>tab(t.k,1);
+ const mk=()=>{const m=el(`<button type="button" class="o-m">解説を読む</button>`);m.onclick=()=>open(t);return m},m=mk();
+ if(!t.g){const c=el('<div class="o-i"></div>',p);c.append($('info'));p.append(m);continue}
+ const C=el('<div class="o-k"></div>');C.append(...t.c());const G=t.g.map(a=>cell(...a)),sg=el('<div class="o-s" role="group" aria-label="図の切り替え"></div>'),big=t.k!=='swirl';
+ const W=big?[['操作',C],...G.map((c,i)=>[t.g[i][1].split('<')[0],c])]:G.map((c,i)=>[t.g[i][1],c]);if(!big)C.classList.add('st');
+ W.forEach(([n,c],i)=>{const b=el(`<button type="button">${n}</button>`,sg);b.onclick=()=>{W.forEach(([,d],j)=>{d.classList.toggle('on',i===j);sg.children[j].setAttribute('aria-pressed',i===j)});redraw()}});
+ const gg=el(`<div class="o-gs n${G.length}"></div>`);gg.append(...G);$(t.s).classList.add('o-y');const yr=el('<div class="o-yr"></div>');yr.append($(t.s),m);p.append(C,sg,gg,$(t.r),yr);const m2=mk();m2.textContent='解説';sg.children[big?1:0].click();sg.append(m2)}
+// 残りの文章は、解説の窓へ
+const X=$('one-x');for(const t of T)for(const i of t.ids)X.append($(i));const pb=$('path').closest('.band');X.append(pb);
+pg.querySelectorAll(':scope>.hall,:scope>.band').forEach(e=>e.remove());X.querySelectorAll('figure,#w-see,#ar-see').forEach(e=>e.remove());
+function open(t){[...X.children].forEach(e=>e.hidden=t.ids.length?!t.ids.includes(e.id):e!==pb);dlg.querySelector('.one-h b').textContent=t.n;dlg.showModal();X.scrollTop=0}
+dlg.querySelector('button').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('a[href^="#"]'))dlg.close()});
+function redraw(){dispatchEvent(new Event('resize'))}
+function tab(k,user){const t=T.find(t=>t.k===k);if(!t)return;now=k;for(const q of T){q.p.hidden=q!==t;q.b.setAttribute('aria-pressed',q===t)}H.dataset.tab=k;
+ if(user&&t.lv&&$('lift').children[t.lv].getAttribute('aria-pressed')!=='true')$('lift').children[t.lv].click();if(k==='air'&&user&&!AIR.t)$('w-arc').querySelector('[data-t="2"]').click();redraw();requestAnimationFrame(redraw)}
+// 図の高さ: 置いた枠の高さに合わせる
+window.plotH=s=>{const p=s.parentElement;return p?.classList.contains('o-c')?Math.max(84,p.clientHeight):0};
+// 章へのリンクは、対応する面を開く
+const MAP={rel:'swirl','w-swirl':'swirl','w-air':'air','w-power':'power','w-press':'press','w-hill':'hill'};
+function mode(){H.classList.toggle('one',cur!=='');const k=MAP[location.hash.slice(1)];if(cur==='model'){if(k){tab(k,1);scrollTo(0,0)}}else H.classList.remove('mn')}
+pg.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),k=a&&MAP[a.hash.slice(1)];if(k){e.preventDefault();tab(k,1)}});
+const mb=el('<button type="button" id="one-n" class="ixb" aria-expanded="false">ページ一覧</button>');el('<span id="rel" hidden></span>',pg);document.querySelector('header.top nav').before(mb);mb.onclick=()=>mb.setAttribute('aria-expanded',H.classList.toggle('mn'));
+document.querySelector('header.top nav').addEventListener('click',()=>{H.classList.remove('mn');mb.setAttribute('aria-expanded',false)});
+new ResizeObserver(()=>{if(cur==='model')redraw()}).observe($('one-p'));
+addEventListener('hashchange',()=>setTimeout(mode));const om=onShow.model;onShow.model=()=>{mode();om?.()};tab('info');window.oneTab=tab;
+window.oneMovie=s=>{const p=el('<div class="o-p" data-k="movie" hidden></div>',$('one-p')),b=el('<button type="button">動画</button>',$('one-t'));p.append(s);b.onclick=()=>tab('movie',1);T.push({k:'movie',n:'動画',p,b,ids:[]})};window.oneNav=mode}

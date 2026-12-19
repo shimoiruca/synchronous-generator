@@ -72,7 +72,7 @@ const SC=[['Load rejection','Opens 52. Watch the speed rise, pressure rise and A
 function need(m){if(U.mode!==m){$('s-mode').value=m;U.mode=m;iso();reset()}else if(!S.cb)reset()}
 $('scen').innerHTML=SC.map(([a,b],i)=>`<button data-i="${i}"><b>${a}</b>${b}</button>`).join('');
 $('scen').onclick=e=>{const b=e.target.closest('button');if(b){SC[b.dataset.i][2]();$('plant').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}};
-msg('Running in parallel at 80% output. Press a disturbance below, or move the output and voltage settings.');
+msg('Running in parallel at 80% output. Press a disturbance button, or move the output and voltage settings.');
 
 const bxs=(x,y,w,h,t,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#114b54" stroke="#7fb2b7"/><text x="${x+w/2}" y="${y+(s?20:h/2+5)}" text-anchor="middle" font-size="15">${t}</text>${s?`<text class="v" x="${x+w/2}" y="${y+42}" text-anchor="middle" font-size="16" id="${s}"></text>`:''}`;
 const ln=(d,c='#7fb2b7',w=2,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`,

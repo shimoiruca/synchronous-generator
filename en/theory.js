@@ -8,7 +8,7 @@ function fig(id,cap,ctl,draw,leg){const el=$(id);
 const all=()=>{if(cur==='theory')figs.forEach(f=>f())};addEventListener('resize',all);onShow.theory=all;document.fonts?.ready.then(all);
 
 $('toc').innerHTML=[...document.querySelectorAll('#theory .th')].map(s=>`<button data-t="${s.id}">${s.dataset.t}</button>`).join('');
-$('toc').onclick=e=>{const t=e.target.dataset.t;if(t)$(t).scrollIntoView({behavior:still?'auto':'smooth'})};
+$('toc').onclick=e=>{const t=e.target.dataset.t;if(t)window.deckGo($(t))};
 
 fig('f-pole','Change the poles and the speed changes at the same frequency',[['po-p','Poles p',2,48,2,12],['po-f','Frequency f [Hz]',50,60,10,50]],(s,v)=>{
   const p=v['po-p'],n=120*v['po-f']/p,r=62,k=Math.min(26,2*Math.PI*r/p*.55);s.setAttribute('viewBox','0 0 420 260');

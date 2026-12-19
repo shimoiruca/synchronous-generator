@@ -78,7 +78,7 @@ const SC=[['負荷遮断','52を開放。速度上昇、水圧上昇、AVRの減
 function need(m){if(U.mode!==m){$('s-mode').value=m;U.mode=m;iso();reset()}else if(!S.cb)reset()}
 $('scen').innerHTML=SC.map(([a,b],i)=>`<button data-i="${i}"><b>${a}</b>${b}</button>`).join('');
 $('scen').onclick=e=>{const b=e.target.closest('button');if(b){SC[b.dataset.i][2]();$('plant').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}};
-msg('出力80%で並列運転中です。下の「外乱」を押すか、出力設定と電圧設定を動かしてください。');
+msg('出力80%で並列運転中です。「外乱」のボタンを押すか、出力設定と電圧設定を動かしてください。');
 
 // ---- 系統図 ----
 const bxs=(x,y,w,h,t,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#114b54" stroke="#7fb2b7"/><text x="${x+w/2}" y="${y+(s?20:h/2+5)}" text-anchor="middle" font-size="15">${t}</text>${s?`<text class="v" x="${x+w/2}" y="${y+42}" text-anchor="middle" font-size="16" id="${s}"></text>`:''}`;

@@ -4,7 +4,7 @@ const po=matchMedia('(max-width:600px)').matches,sf=po?'-m':'';let lang=store.ge
 for(const p in M){const d=M[p],s=document.createElement('div');s.className='band mv-band';s.innerHTML=`<div class="in"><h2>Review the key points by video</h2><p>The key points of the ${N[p]} page in ${mm(d.dur)}. Narration and on-screen text are in Japanese; choose English subtitles below.</p>
 <div class="mv"><div><video id="mv-${p}" controls playsinline preload="none" ${po?'class="po" ':''}poster="video/${p}${sf}.jpg" aria-label="Key-point video: ${N[p]}"><source src="video/${p}${sf}.mp4" type="video/mp4"></video><div class="qb" role="group" aria-label="Subtitle language"><span>Subtitles</span><button data-l="ja">日本語</button><button data-l="en">English</button><button data-l="off">None</button></div></div>
 <ol>${d.sc.map(c=>`<li><button data-t="${c.t}"><b>${c.h}</b><span>${mm(c.t)}</span></button><ul>${c.pt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol></div></div>`;
-  $('p-'+p).append(s);const v=$('mv-'+p);V.push(v);const C=window.VTTCue;
+  $('p-'+p).append(s);window.deckMovie?.(p,s);const v=$('mv-'+p);V.push(v);const C=window.VTTCue;
   if(C)for(const[l,n]of[['ja','日本語'],['en','English']]){const t=v.addTextTrack('subtitles',n,l);for(const[a,b,j,e]of d.cues)t.addCue(new C(a,b,l==='ja'?j:e));t.mode='disabled'}
   s.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l){lang=b.dataset.l;store.set(CC,lang);cc()}else if(b.dataset.t!==undefined){v.currentTime=+b.dataset.t;v.play().catch(()=>{})}};
   v.onplay=()=>{V.forEach(o=>o!==v&&o.pause());if(SND.on)$('snd').click()};

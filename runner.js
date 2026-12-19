@@ -38,7 +38,7 @@ const rd=(id,l)=>$(id).innerHTML=l.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).jo
 function rel(){const g=g0(),H=HY.H,h=hydro(g),pc=v=>v.toFixed(0)+'%';
   $('w-gate-v').textContent=pc(g*100);$('w-head-v').textContent=H+' m';$('w-hs-v').textContent=n1(HY.Hs)+' m';$('w-vr-v').textContent=(+$('w-vr').value).toFixed(1)+'%';$('w-e-v').textContent=(+$('w-e').value).toFixed(2)+' p.u.';
   document.querySelectorAll('#w-states button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z.split(',').includes(''+h.zone)));
-  if(cur!=='model'||!$('w-tri').clientWidth)return;window.airDraw?.(g);
+  if(cur!=='model')return;window.airDraw?.(g);
   // --- 速度三角形 ---
   const sv=$('w-tri');sv.setAttribute('viewBox','0 0 500 232');sv.innerHTML=triSVG(h);
   const gz=HY.gn/Math.sqrt(H/100)*100,zs=[.45,.85,1.06].map(q=>Math.min(100,q*gz));

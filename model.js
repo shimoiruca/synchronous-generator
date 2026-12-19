@@ -19,7 +19,7 @@ const LEVELS=[
   li:[['ステーベーン','ケーシングの強度を受け持つ固定の羽根です。'],['ガイドベーン','開度で流量と出力を変えます。'],['ランナ','フランシス水車は反動水車で、水の圧力と速度の両方を羽根が受けます。'],['適用範囲','中落差から高落差で、およそ40〜500 m。']],go:['#t-power','出力と負荷角へ'],
   p:[['ケーシング',-2.86,.78,0],['ステーベーン',.17,.05,2.1],['ガイドベーン',.15,.25,1.82],['ランナ羽根',-.85,-.25,.95],['上カバー',-1.2,.55,.6],['ケーシング入口',2.9,.1,1.6,'in'],['ランナ入口',-.4,.2,1.6,'r1'],['ランナ出口',-.6,-1,1,'r2']]},
  {k:'B',n:'吸出し管',y:-2.75,d:9.6,tx:1.1,t:'吸出し管',x:'断面を広げて流れを遅くし、ランナ出口の速度エネルギーを圧力として回収します。ランナから放水面までの落差も利用できます。',
-  li:[['キャビテーション','ランナ出口の圧力が下がりすぎると気泡が生じ、つぶれるときに羽根を傷めます。吸出し高さを抑えて防ぎます。'],['旋回流','開度を動かすと、らせん状の渦(正旋回)、旋回なし、軸対称の渦(逆旋回)に変わります。左下の速度三角形と見比べてください。'],['ドラフト給気管','ランナのすぐ下から空気を入れ、渦の振れ回りを抑えます。下のボタンで形と弁の動かし方を変えて試せます。']],go:['#rel','下の図で開度との関係を見る'],
+  li:[['キャビテーション','ランナ出口の圧力が下がりすぎると気泡が生じ、つぶれるときに羽根を傷めます。吸出し高さを抑えて防ぎます。'],['旋回流','開度を動かすと、らせん状の渦(正旋回)、旋回なし、軸対称の渦(逆旋回)に変わります。「旋回流」の速度三角形と見比べてください。'],['ドラフト給気管','ランナのすぐ下から空気を入れ、渦の振れ回りを抑えます。「給気管」で形と弁の動かし方を変えて試せます。']],go:['#rel','開度との関係を見る'],
   p:[['ランナ出口',-.55,-1.1,.95,'r2'],['死水コア',0,-2.3,0,'core'],['給気管',-.9,-1.55,-.1,'air'],['給気弁',-2.1,-1.55,-.25,'valve'],['エルボ',.9,-4.7,-.6],['吸出し管出口',5.9,-4.9,0,'out']]}];
 
 $('path').innerHTML=[
@@ -45,7 +45,7 @@ stage.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outp
 scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.05));
 const sun=new T.DirectionalLight(0xfff3e2,2.1);sun.position.set(-7,13,9);scene.add(sun);
 const rim=new T.DirectionalLight(0x9fe4ee,.8);rim.position.set(9,4,-8);scene.add(rim);
-const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.enableZoom=false;ctl.minPolarAngle=.35;ctl.maxPolarAngle=1.95;
+const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.minPolarAngle=.35;ctl.maxPolarAngle=1.95;
 
 // 階ごとに材質を分け、選んだ階以外を薄くする
 const COL={steel:[0xaebcbd,.62,.36],dark:[0x55666a,.5,.5],shaft:[0xd5dcdb,.75,.24],paint:[0x5d9ea6,.15,.5],iron:[0x7d8a8c,.45,.5],cu:[0xd0783a,.55,.38],conc:[0xb9b6aa,0,.95],draft:[0x0f3a45,.05,.9],cut:[0xdb3a20,.05,.65],cutc:[0xcf7a64,0,.95],blade:[0xd9b25c,.65,.3],vane:[0x8fd0d3,.45,.35],cab:[0xe7ebe6,.1,.5],dk:[0x1c2c30,.2,.5],oil:[0xc9a227,.3,.4]};
@@ -242,11 +242,9 @@ gate();
 const tags=$('stage');let tagEls=[];
 view=i=>{const l=LEVELS[i];for(const[j,m]of mats.entries())for(const k in m){const on=!i||j===i,x=m[k];x.transparent=!on;x.opacity=on?1:.1;x.depthWrite=on;x.needsUpdate=true}
   tagEls.forEach(e=>e.remove());tagEls=l.p.map(([n])=>{const e=document.createElement('div');e.className='tag';e.textContent=n;tags.append(e);return e});hk='';if(!run)swirl(0,$('m-gate').value/100);readout();
-  const k=Math.max(1,1.18/cam.aspect);goal.t.set((l.tx??0)*(cam.aspect<.9&&i===6?.1:1),l.y,l.tz??0);goal.p.set(-.5,l.e??.36,.8).normalize().multiplyScalar(l.d*k).add(goal.t);goal.on=1;if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0}};
-ctl.addEventListener('start',()=>goal.on=0);
-let mini=false;function size(){const w=stage.clientWidth,h=R.domElement.clientHeight;if(!w||!h)return;const k0=Math.max(1,1.18/cam.aspect),m=stage.classList.contains('pip');R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  // 縮小表示との切り替えでは、回した向きを保つ
-  if(m||mini){const k=Math.max(1,1.18/cam.aspect)/k0;cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);goal.p.sub(goal.t).multiplyScalar(k).add(goal.t);R.render(scene,cam)}else view(level);mini=m}
+  const k=Math.max(1,1.18/cam.aspect);goal.t.set((l.tx??0)*(cam.aspect<.9&&i===6?.1:1),l.y,l.tz??0);goal.p.set(-.5,l.e??.36,.8).normalize().multiplyScalar(l.d*k).add(goal.t);goal.on=1;Z.moved=false;Z.base(l.d*k);Z.fit();if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0}};
+ctl.addEventListener('start',()=>goal.on=0);const Z=zoom3d($('stage'),cam,ctl,()=>view(level));
+function size(){const w=stage.clientWidth,h=R.domElement.clientHeight;if(!w||!h){R.setSize(2,2,false);return}R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Z.moved)R.render(scene,cam);else view(level)}
 new ResizeObserver(size).observe(stage);
 const v3=new T.Vector3();
 function labels(){const w=stage.clientWidth,h=stage.clientHeight,L=[],Rr=[];

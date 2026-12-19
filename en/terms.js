@@ -11,6 +11,7 @@ Field coil (field winding)|field coil winding|rotor|Makes flux from DC
 Field circuit breaker|field circuit breaker|exciter|Device number 41
 Loss of field|loss of field|fault|Device number 40
 Rotor|rotor|rotor|The turning electromagnet, in exploded view
+Rotating rectifier|rotating rectifier|bl-top|Turns AC into DC on the shaft
 Guide vane (wicket gate)|guide vane wicket gate|gate|Mechanism and opening
 Regulating ring|regulating ring|gate|Moves all vanes at once
 External characteristic|external characteristic|t-external|Load current and terminal voltage
@@ -38,7 +39,7 @@ Stator coil (armature winding)|stator coil armature winding|stator|Winding where
 Stator core|stator core|stator|Flux path of stacked silicon steel
 Corona shield|corona shield|stator|Suppresses discharge on the coil surface
 Converter (electro-hydraulic)|converter electro-hydraulic|go-top|Turns a signal into valve motion
-Surge tank|surge tank|z-top|Eases water hammer
+Surge tank|surge tank|wh-top|Eases water hammer
 Differential pressure transmitter|differential pressure transmitter|oilunit|Measures oil level from pressure difference
 Thyristor|thyristor|exciter|Firing time changes the DC voltage
 Thyristor excitation|thyristor excitation|simulator|Voltage set by firing angle α
@@ -56,6 +57,7 @@ Initial excitation|initial excitation field flashing|exciter|Supplies current ju
 Leading power factor operation|leading power factor operation|t-other|Under-excited operation
 Water piping|water piping|sequence|Flow of cooling water
 Water hammer|water hammer|z-top|Relation to closing time
+Pressure regulator|pressure regulator relief valve|wh-top|Releases water to limit the pressure rise
 Draft tube|draft tube|model|Lower part of the 3D model
 Stay vane|stay vane|vf-top|Fixed vanes that line up the flow
 Spider|spider|rotor|Arms joining shaft and rim
@@ -83,6 +85,7 @@ Synchronizing|synchronizing|y-top|Close 52 by hand
 Equal-area criterion|equal-area criterion|t-stable|Critical clearing angle
 Saliency|saliency|t-power|The reluctance term
 Sudden short circuit|sudden short circuit|t-short|Decays in three stages
+Draft tube air pipe|draft tube air admission pipe aeration|w-air|Suppresses precession and pulsation
 Double pipe|double pipe|kaplan|Separates supply and return oil
 Distributing valve|distributing valve|sequence|Switches where the oil goes
 Bypass valve|bypass valve|valve|Equalizes pressure before opening
@@ -96,7 +99,7 @@ Load rejection|load rejection|simulator|Speed and pressure rise
 Feedback|feedback|go-top|Prevents overshoot
 Floating bushing|floating bushing|oh-top|Follows runout and limits leakage
 Brush|brush|exciter|Touches the ring and passes current
-Brushless excitation|brushless excitation|exciter|Rectifies on the shaft
+Brushless excitation|brushless excitation|bl-top|Rectifies on the shaft
 Francis turbine|francis turbine|model|3D cutaway model
 Brakes|brakes|sequence|Device number 75
 Parallel operation|parallel operation|t-parallel|Five conditions

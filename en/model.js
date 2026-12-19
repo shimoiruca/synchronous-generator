@@ -18,8 +18,8 @@ const LEVELS=[
   li:[['Stay vanes','Fixed vanes that give the casing its strength.'],['Guide vanes','Their opening changes flow and output.'],['Runner','A Francis turbine is a reaction turbine; its blades receive both the pressure and the velocity of the water.'],['Range of use','Medium to high head, about 40 to 500 m.']],go:['#t-power','Go to power and load angle'],
   p:[['Casing',-2.86,.78,0],['Stay vanes',.17,.05,2.1],['Guide vanes',.15,.25,1.82],['Runner blades',-.85,-.25,.95],['Head cover',-1.2,.55,.6],['Casing inlet',2.9,.1,1.6,'in'],['Runner inlet',-.4,.2,1.6,'r1'],['Runner outlet',-.6,-1,1,'r2']]},
  {k:'B',n:'Draft tube',y:-2.75,d:9.6,tx:1.1,t:'Draft tube',x:'Its widening section slows the flow and recovers the outlet velocity as pressure. The drop from the runner to the tailwater can also be used.',
-  li:[['Cavitation','If the pressure at the runner outlet falls too far, bubbles form and damage the blades when they collapse. Limiting the draft head prevents this.'],['Swirling flow','As you move the opening, the flow changes from a helical vortex (forward swirl) to no swirl and then to an axisymmetric vortex (reverse swirl). Compare it with the velocity triangle at the lower left.']],go:['#rel','See the relation to opening in the charts below'],
-  p:[['Runner outlet',-.55,-1.1,.95,'r2'],['Dead-water core',0,-2.3,0,'core'],['Elbow',.9,-4.7,-.6],['Draft tube outlet',5.9,-4.9,0,'out']]}];
+  li:[['Cavitation','If the pressure at the runner outlet falls too far, bubbles form and damage the blades when they collapse. Limiting the draft head prevents this.'],['Swirling flow','As you move the opening, the flow changes from a helical vortex (forward swirl) to no swirl and then to an axisymmetric vortex (reverse swirl). Compare it with the velocity triangle at the lower left.'],['Draft tube air pipe','Admits air just below the runner to suppress vortex precession. Use the buttons below to try different shapes and valve actions.']],go:['#rel','See the relation to opening in the charts below'],
+  p:[['Runner outlet',-.55,-1.1,.95,'r2'],['Dead-water core',0,-2.3,0,'core'],['Air pipe',-.9,-1.55,-.1,'air'],['Air valve',-2.1,-1.55,-.25,'valve'],['Elbow',.9,-4.7,-.6],['Draft tube outlet',5.9,-4.9,0,'out']]}];
 
 $('path').innerHTML=[
  ['Penstock','Water from a height arrives with pressure and velocity. $P=9.8QH\\eta$ [kW]','M2 12H198M2 46H198M24 29H74l-9-6m9 6l-9 6M110 29h50l-9-6m9 6l-9 6'],
@@ -31,7 +31,7 @@ $('path').innerHTML=[
 {let level=0,view=null;
 const lift=$('lift'),info=$('info');
 lift.innerHTML=LEVELS.map((l,i)=>`<button data-i="${i}"><i>${l.k}</i><span>${l.n}</span></button>`).join('');
-function setLevel(i){level=i;[...lift.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const l=LEVELS[i];
+function setLevel(i){level=i;$('m-air').hidden=i!==6;$('m-airb').hidden=i===6;[...lift.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const l=LEVELS[i];
   info.innerHTML=`<h2>${l.t}</h2><p>${l.x}</p><ul>${l.li.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><a href="${l.go[0]}">${l.go[1]}</a>`;view?.(i)}
 lift.onclick=e=>{const b=e.target.closest('button');if(b)setLevel(+b.dataset.i)};
 
@@ -140,6 +140,19 @@ ring(6,'draft',[[1.3,-1.02],[1.36,-1.02],[1.66,-2.8],[1.6,-2.8]]);ring(5,'iron',
  surf(40,30,sweep(Math.PI,2*Math.PI),M(6,'draft'),cutG);surf(40,50,sweep(0,2*Math.PI),M(6,'draft'),fullG);
  for(const f of[0,Math.PI]){const s=sweep(f,f);surf(40,1,(u,v)=>{const a=s(u,0),p=path.getPoint(u);const k=1+.05*v;return[p.x+(a[0]-p.x)*k,p.y+(a[1]-p.y)*k,.012]},M(6,'cut'),cutG)}
  var draft=path}
+COL.air=[0xf0a04a,.4,.4];COL.hole=[0x13262a,.1,.8];
+const AY=-1.55,aw=Math.PI-.1,apG=range(0,5,5,()=>{const g=new T.Group();g.visible=false;scene.add(g);return g}),apR=new T.Group(),apX=new T.Group();rotor.add(apR);scene.add(apX);
+{const pa=M(6,'air'),hl=M(6,'hole'),D=new T.Vector3(...at(1,aw)),S=new T.Vector3(D.z,0,-D.x);
+ const rod=(g,a,b,r=.085,m=pa)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),o=mesh(new T.CylinderGeometry(r,r,A.distanceTo(B),20),m,g);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());return o},pt=(r,s=0,y=AY)=>[D.x*r+S.x*s,y,D.z*r+S.z*s],holes=(g,L)=>L.forEach(p=>mesh(new T.CylinderGeometry(.032,.032,.02,12),hl,g,p[0],p[1]-.082,p[2]));
+ rod(apX,pt(1.36),pt(2.75));mesh(new T.SphereGeometry(.085,16,12),pa,apX,...pt(2.75));rod(apX,pt(2.75),pt(2.75,0,-.98));mesh(new T.CylinderGeometry(.2,.12,.2,20),M(6,'dark'),apX,...pt(2.75,0,-.9));mesh(new T.SphereGeometry(.17,20,14),M(6,'paint'),apX,...pt(2.12));rod(apX,pt(2.12),pt(2.12,0,-1.2),.035,M(6,'steel'));mesh(new T.BoxGeometry(.26,.2,.2),M(6,'cut'),apX,...pt(2.12,0,-1.14));rod(apX,pt(1.62),pt(1.7),.14,M(6,'dark'));
+ surf(1,28,(u,v)=>{const f=v*2*Math.PI,l=u?.42-.2*Math.cos(f):1.4;return[D.x*l+S.x*.1*Math.sin(f),AY+.1*Math.cos(f),D.z*l+S.z*.1*Math.sin(f)]},pa,apG[1]);surf(1,28,(u,v)=>{const f=v*2*Math.PI,l=(u?.42-.2*Math.cos(f):1.4)+.004;return[D.x*l+S.x*.078*Math.sin(f),AY+.078*Math.cos(f),D.z*l+S.z*.078*Math.sin(f)]},hl,apG[1]);
+ rod(apG[2],pt(1.4),pt(0));rod(apG[2],pt(0,-.6),pt(0,.6),.095);holes(apG[2],range(-.52,.52,6,s=>pt(0,s)));
+ rod(apG[3],pt(1.4),pt(-1.4));rod(apG[3],pt(0,-1.4),pt(0,1.4));mesh(new T.SphereGeometry(.15,20,14),pa,apG[3],...pt(0));holes(apG[3],[...range(-1.1,1.1,8,s=>pt(s)),...range(-1.1,1.1,8,s=>pt(0,s))]);
+ mesh(new T.CylinderGeometry(.11,.11,.42,24),pa,apR,0,-1.02,0);mesh(new T.CylinderGeometry(.08,.08,.02,20),hl,apR,0,-1.235,0);
+ var fins=[20,95,170,300].map(x=>x*RAD);for(const a of fins){const o=bx(6,'air',.34,.85,.07,apG[5],1.24,a,-1.75);bx(6,'hole',.2,.02,.05,apG[5],1.2,a,-2.18)}
+ {const g=new T.TorusGeometry(1.62,.06,12,60,Q);g.rotateZ(-H);g.rotateX(-H);mesh(g,pa,apG[5],0,-1.42,0)}}
+const AO=[[],()=>[AY-.1,.36+.2*Math.random(),aw+.1*(Math.random()-.5)],()=>{const s=Math.random()*1.1-.55;return[AY-.1,Math.abs(s)+.02,aw+(s>0?1:-1)*H]},()=>{const s=Math.random()*2.2-1.1;return[AY-.1,Math.abs(s)+.02,aw+(s>0?0:Math.PI)+(Math.random()<.5?H:0)]},()=>[-1.26,.08*Math.random(),Math.random()*6.3],()=>[-2.2,1.12+.14*Math.random(),fins[Math.floor(Math.random()*4)]]];
+window.airPipe=()=>{const t=AIR.t;apG.forEach((g,i)=>g.visible=i===t);apR.visible=t===4;apX.visible=t>0&&t!==4;const P=LEVELS[6].p,A=P.find(p=>p[4]==='air'),V=P.find(p=>p[4]==='valve');[A[1],A[2],A[3]]=t===4?[-.1,-1.1,.05]:t===5?[...at(1.25,fins[2],-1.8)]:[-.95,AY,-.1];V[5]=t===4;hk='';if(!run&&water.visible)swirl(0,$('m-gate').value/100)};
 const N=900,pos=new Float32Array(N*3),wp=range(0,N-1,N-1,()=>({t:Math.random(),a:Math.random()*6.2,h:Math.random(),k:Math.random()}));
 const wg=new T.BufferGeometry();wg.setAttribute('position',new T.BufferAttribute(pos,3));
 const lin=h=>new T.Color(h).convertSRGBToLinear(),STOPS=[0x3a6fd0,0x35c4d8,0xe6f7c0,0xffc23a].map(lin),LUT=range(0,1,63,x=>{const y=x*3,n=Math.min(2,Math.floor(y));return STOPS[n].clone().lerp(STOPS[n+1],y-n)}),cmap=v=>LUT[clamp(Math.round(v/30*63),0,63)];
@@ -156,35 +169,37 @@ const DL=range(0,1,80,u=>{const c=draft.getPoint(u),n=draft.getTangent(u);return
 function dpos(s,q,f){if(s<.35){const z=Math.max(0,s)/.35;return at((1.2+.35*z)*q,f,-1-1.8*z)}const u=Math.min(1,(s-.35)/.65),d=DL[Math.round(u*80)],h=q*(1.5-.3*u);return[d[0]-d[3]*h*Math.cos(f),d[1]+d[2]*h*Math.cos(f),-(1.5+u)*q*Math.sin(f)]}
 const rad=s=>s<.35?1.2+s:1.55+.4*(s-.35),core=(h,s)=>h.rc*Math.min(1,s/.05)*(s<.45?1:Math.max(0,1-(s-.45)/.35));
 const TAIL=6,NF=innerWidth<700?600:1000,NR=innerWidth<700?1000:1700,NC=innerWidth<700?700:1300;
-const fl=cloud(NF*TAIL,.07),vr=cloud(NR,.085),dc=cloud(NC,.08),rnd=Math.random;
+const fl=cloud(NF*TAIL,.07),vr=cloud(NR,.085),dc=cloud(NC,.08),NB=innerWidth<700?600:1100,ab=cloud(NB,.075),bp=range(1,NB,NB-1,()=>({s:9,q:0,f:0,h:Math.random(),n:0})),CA=lin(0xffffff),rnd=Math.random;
 const fp=range(1,NF,NF-1,()=>({s:rnd(),h:rnd(),f:rnd()*6.3})),vp=range(1,NR,NR-1,()=>({t:rnd(),f:rnd()*6.3,h:rnd(),n:Math.floor(rnd()*3)})),cp=range(1,NC,NC-1,()=>({s:rnd(),h:rnd(),f:rnd()*6.3}));
 const CR=lin(0xff7a52),CV=lin(0xc9a6ff),BG=lin(0x12434c);let prec=0,ph3=0;
 const wedge=p=>cut&&p[0]<0&&p[2]>0; // 断面表示では手前の点を省き、中心を見えるようにする
-function swirl(dt,g){const h=hydro(g),real=dt*$('m-slow').value/100,w0=2*Math.PI*250/60;prec+=real*w0*.3;ph3+=dt;
-  for(let i=0;i<NF;i++){const a=fp[i];const go=(s)=>{const rc=core(h,s),q=Math.sqrt(rc*rc+(1-rc*rc)*(.02+.93*a.h)),R=rad(s),va=h.cm2/(1-rc*rc)*1.44/(R*R),cu=h.cu2*(s<.35?1:Math.max(.3,1-(s-.35)*1.3));return[q,va*(s<.35?.195:.087),cu/(Math.max(.18,q)*R),Math.hypot(va,cu)]};
+function swirl(dt,g){const h=hydro(g),ar=airOf(g),ak=ar.k,real=dt*$('m-slow').value/100,w0=2*Math.PI*250/60;prec+=real*w0*.3;ph3+=dt;
+  for(let i=0;i<NF;i++){const a=fp[i];const go=(s)=>{const rc=core(h,s),q=Math.sqrt(rc*rc+(1-rc*rc)*(.02+.93*a.h)),R=rad(s),va=h.cm2/(1-rc*rc)*1.44/(R*R),cu=h.cu2*(s>.1?ar.sw:1)*(s<.35?1:Math.max(.3,1-(s-.35)*1.3));return[q,va*(s<.35?.195:.087),cu/(Math.max(.18,q)*R),Math.hypot(va,cu)]};
     let o=go(a.s);a.s+=o[1]*real;a.f+=o[2]*real;if(a.s>1){a.s=rnd()*.03;a.h=rnd();a.f=rnd()*6.3;o=go(a.s)}
     const c=cmap(o[3]);for(let k=0;k<TAIL;k++){const t=k*.0032,p=dpos(a.s-o[1]*t,o[0],a.f-o[2]*t),m=1-k/TAIL*.55,j=i*TAIL+k;if(wedge(p)&&a.s<.75)fl.put(j,OFF,c);else{fl.put(j,p,c);const C=fl.C.array;C[j*3]=c.r*m+BG.r*(1-m);C[j*3+1]=c.g*m+BG.g*(1-m);C[j*3+2]=c.b*m+BG.b*(1-m)}}}
   fl.done();
-  vr.visible=water.visible&&h.zone!==2&&seen();if(vr.visible){for(let i=0;i<NR;i++){const a=vp[i];a.f+=dt*(h.zone===3?-2.4:5);let p,m=.65+.35*(1-a.h);
+  vr.visible=water.visible&&h.zone!==2&&seen();if(vr.visible){for(let i=0;i<NR;i++){const a=vp[i];a.f+=dt*(h.zone===3?-2.4:5);let p,m=.65+.35*(1-a.h);if(i>NR*(.12+.88*ak)){vr.put(i,OFF,CR);continue}
     if(h.zone===3){a.t=(a.t+real*1.2)%1;const b=Math.min(.36,.1+Math.abs(h.S)*.8)*(1+.14*Math.sin(ph3*2));p=dpos(a.t*.42,(.03+b*Math.pow(Math.sin(Math.PI*Math.min(1,.1+a.t*.95)),1.1))*Math.sqrt(a.h),a.f)}
-    else{a.t=(a.t+real*.9)%1;const z0=h.zone===0,s=.02+a.t*(z0?.4:.6),w=(z0?.05:.1)*Math.sqrt(a.h)*(.5+a.t),q=Math.max(.06,core(h,Math.min(s,.5))+.07),th=prec*(z0?1.3:1)+(z0?a.n*2.1+.25*Math.sin(ph3*1.7+a.n):0)-a.t*(z0?6:9.5);p=dpos(s+w*.25*Math.sin(a.f),q+w*Math.cos(a.f),th+w*Math.sin(a.f)/Math.max(.25,q))}
+    else{a.t=(a.t+real*.9)%1;const z0=h.zone===0,s=.02+a.t*(z0?.4:.6),w=(z0?.05:.1)*Math.sqrt(a.h)*(.5+a.t),q=Math.max(.06,(core(h,Math.min(s,.5))+.07)*(s<.1?1:.25+.75*ak)),th=prec*(z0?1.3:1)+(z0?a.n*2.1+.25*Math.sin(ph3*1.7+a.n):0)-a.t*(z0?6:9.5);p=dpos(s+w*.25*Math.sin(a.f),q+w*Math.cos(a.f),th+w*Math.sin(a.f)/Math.max(.25,q))}
     vr.put(i,p,CR,m)}vr.done()}
-  dc.visible=water.visible&&h.rc>0&&seen();if(dc.visible){for(let i=0;i<NC;i++){const a=cp[i];a.s-=real*.06;a.f+=real*w0*.05;if(a.s<.03)a.s=.68;if(a.s>.68)a.s*=.68;const q=core(h,a.s)*.9*Math.sqrt(a.h);dc.put(i,dpos(a.s,q,a.f),CV,.7+.3*a.h)}dc.done()}
+  dc.visible=water.visible&&h.rc>0&&seen();if(dc.visible){for(let i=0;i<NC;i++){const a=cp[i];a.s-=real*.06;a.f+=real*w0*.05;if(a.s<.03)a.s=.68;if(a.s>.68)a.s*=.68;const q=core(h,a.s)*.9*Math.sqrt(a.h);if(i>NC*(1-.75*ar.R)){dc.put(i,OFF,CV);continue}dc.put(i,dpos(a.s,q,a.f),CV,.7+.3*a.h)}dc.done()}
+  ab.visible=water.visible&&seen()&&ar.qa>.02;if(ab.visible){const nb=NB*Math.min(1,.12+ar.qa/2.6),pull=h.zone===2?.6:3.5,sim=(a,d)=>{a.s+=d*h.cm2*.16*(.55+.5*a.h)*(a.q<h.rc?.55:1);const tq=Math.max(.05,h.rc*.85)*Math.sqrt(a.h);a.q+=(tq-a.q)*Math.min(1,d*pull*6);a.f+=d*h.cu2*ar.sw/(Math.max(.25,a.q)*1.4)},born=a=>{const[y,r,f]=AO[AIR.t]();a.s=(-1-y)/1.8*.35;a.q=r/rad(a.s);a.f=f+(AIR.t===4?rotor.rotation.y:0);a.t=AIR.t};
+    for(let i=0;i<NB;i++){const a=bp[i];if(i>nb){ab.put(i,OFF,CA);a.s=9;continue}if(a.s>.78||a.t!==AIR.t){born(a);const d=rnd()*.5;for(let k=0;k<12;k++)sim(a,d/12)}else sim(a,real);const p=dpos(a.s,a.q,a.f);ab.put(i,a.s>.9?OFF:p,CA,.75+.25*a.h)}ab.done()}
   fl.visible=water.visible&&seen()}
 const seen=()=>level===0||level===6;
 const vec=new T.Group();scene.add(vec);const mkV=c=>{const m=new T.MeshBasicMaterial({color:lin(c)}),o=new T.Group();o.s=mesh(new T.CylinderGeometry(.022,.022,1,10),m,o);o.h=mesh(new T.ConeGeometry(.065,.17,14),m,o);vec.add(o);return o},VU=mkV(0x2fd0a6),VW=mkV(0xff9a52),VC=mkV(0x6cc0ff),UP=new T.Vector3(0,1,0);
 function setV(o,a,b){const d=b.clone().sub(a),l=d.length();o.visible=l>.06;if(!o.visible)return;o.position.copy(a);o.quaternion.setFromUnitVectors(UP,d.normalize());const b1=Math.max(.01,l-.17);o.s.scale.y=b1;o.s.position.y=b1/2;o.h.position.y=l-.085}
 function vectors(h){const a=222*RAD,k=.05,o=new T.Vector3(...at(1.02,a,-1.12)),t=new T.Vector3(-Math.sin(a),0,-Math.cos(a)),U=o.clone().addScaledVector(t,21*k),C=o.clone().addScaledVector(t,h.cu2*k);C.y-=h.cm2*k;setV(VU,o,U);setV(VW,U,C);setV(VC,o,C)}
 let par=true,tri=true,hk='';
-function value(k,h,g){const u=(p,v)=>`<b>${g<.3&&k!=='out'?'':p.toFixed(0).replace('-','−')+' kPa / '}${v.toFixed(1)} m/s</b>`;
+function value(k,h,g){if(k==='air'||k==='valve'){const a=airOf(g);return k==='air'?`<b>Air ${a.qa.toFixed(1)}%</b>`:`<b>Open ${(a.val*100).toFixed(0)}%</b>`}const u=(p,v)=>`<b>${g<.3&&k!=='out'?'':p.toFixed(0).replace('-','−')+' kPa / '}${v.toFixed(1)} m/s</b>`;
   return k==='in'?u(h.p0*9.81,h.v0):k==='r1'?u(h.p1*9.81,h.c1):k==='r2'?u(h.p2*9.81,h.c2):k==='out'?u(29.4,h.v3):h.rc?`<b>Velocity almost 0 / about ${(h.rc*100).toFixed(0)}% of the pipe diameter</b>`:'<b>None</b>'}
-function readout(){const g=$('m-gate').value/100,h=hydro(g),key=[g,HY.H,HY.Hs,level,par,tri,water.visible].join();if(key===hk)return;hk=key;
-  LEVELS[level].p.forEach(([n,,,,k],i)=>{if(tagEls[i]){tagEls[i].hidden=!!k&&!par;tagEls[i].innerHTML=n+(k?value(k,h,g):'');tagEls[i].classList.toggle('core',k==='core')}});
-  const t=tri&&level>4;vec.visible=t;vectors(h);$('ov-tri').hidden=!t;$('ov-key').hidden=!(water.visible&&(seen()||level===5));$('ov-sw').hidden=!seen();
+function readout(){const g=$('m-gate').value/100,h=hydro(g),key=[g,HY.H,HY.Hs,level,par,tri,water.visible,AIR.t,AIR.m,AIR.v,AIR.f].join();if(key===hk)return;hk=key;
+  LEVELS[level].p.forEach(([n,,,,k,off],i)=>{if(tagEls[i]){const ai=k==='air'||k==='valve';tagEls[i].hidden=ai?!AIR.t||!!off:!!k&&!par;tagEls[i].innerHTML=n+(k?value(k,h,g):'');tagEls[i].classList.toggle('core',k==='core')}});
+  const t=tri&&level>4;vec.visible=t;vectors(h);$('ov-tri').hidden=!t;$('ov-key').hidden=!(water.visible&&(seen()||level===5));$('ov-sw').hidden=!seen();$('ov-air').hidden=!AIR.t;
   if(t){$('tri3').innerHTML=triSVG(h);$('tri3t').textContent=`Opening ${(g*100).toFixed(0)}%: ${ZONE[h.zone][0]}`}}
 let run=!still,cut=true,hz=50,dragged=false;const goal={p:new T.Vector3(),t:new T.Vector3(),on:0};
 const tog=(id,f)=>$(id).onclick=()=>{const v=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',v);f(v)};
-$('m-run').setAttribute('aria-pressed',run);tog('m-run',v=>run=v);tog('m-cut',v=>{cut=v;sync()});tog('m-water',v=>{water.visible=v;if(!run)swirl(0,$('m-gate').value/100);if(!v)fl.visible=vr.visible=dc.visible=false});tog('m-par',v=>par=v);tog('m-tri',v=>tri=v);
+$('m-run').setAttribute('aria-pressed',run);tog('m-run',v=>run=v);tog('m-cut',v=>{cut=v;sync()});tog('m-water',v=>{water.visible=v;if(!run)swirl(0,$('m-gate').value/100);if(!v)fl.visible=vr.visible=dc.visible=ab.visible=false});tog('m-par',v=>par=v);tog('m-tri',v=>tri=v);
 $('m-hz').onclick=()=>{hz=110-hz;$('m-hz').textContent=hz+' Hz';lab()};
 const lab=()=>{$('m-slowo').textContent='of real speed: '+$('m-slow').value+'%';$('m-gateo').textContent=$('m-gate').value+'%';$('m-speed').textContent=`24 poles, ${120*hz/24} min⁻¹`};
 $('m-slow').oninput=lab;$('m-gate').oninput=()=>{lab();gate()};lab();
@@ -206,13 +221,13 @@ function labels(){const w=stage.clientWidth,h=stage.clientHeight,L=[],Rr=[];
     for(const o of a){const e=tagEls[o.i],tx=side?w-e.offsetWidth-8:8;e.style.transform=`translate(${tx}px,${o.ty}px)`;e.style.left=e.style.top=0;const ex=side?tx:tx+e.offsetWidth;s+=`<path d="M${ex} ${o.ty+12}L${o.x} ${o.y}" stroke="#f2f8f7" stroke-width="1.3"/><circle cx="${o.x}" cy="${o.y}" r="3.5" fill="#ff7a5f" stroke="#fff"/>`}}
   $('leads').innerHTML=s}
 let last=0;function frame(t){if(cur!=='model'){last=0;return}requestAnimationFrame(frame);const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
-  if(run){rotor.rotation.y+=dt*(hz/12)*2*Math.PI*$('m-slow').value/100;if(water.visible){flow(dt,$('m-gate').value/100);if(seen())swirl(dt,$('m-gate').value/100);else fl.visible=vr.visible=dc.visible=false}}
-  {const g=$('m-gate').value/100,h=hydro(g);SND.set(run?{flow:water.visible?.25+.6*h.qr:0,hum:.7,speed:hz/50,rope:h.zone===1?Math.min(1,.4+h.S*.4):h.zone===0?.5:h.zone===3?.35:0}:{})}
+  if(run){rotor.rotation.y+=dt*(hz/12)*2*Math.PI*$('m-slow').value/100;if(water.visible){flow(dt,$('m-gate').value/100);if(seen())swirl(dt,$('m-gate').value/100);else fl.visible=vr.visible=dc.visible=ab.visible=false}}
+  {const g=$('m-gate').value/100,h=hydro(g);const ak=airOf(g).k;SND.set(run?{flow:water.visible?.25+.6*h.qr:0,hum:.7,speed:hz/50,rope:ak*(h.zone===1?Math.min(1,.4+h.S*.4):h.zone===0?.5:h.zone===3?.35:0)}:{})}
   if(goal.on){const k=1-Math.exp(-dt*4.5);cam.position.lerp(goal.p,k);ctl.target.lerp(goal.t,k);if(cam.position.distanceTo(goal.p)<.01)goal.on=0}
   readout();ctl.update();R.render(scene,cam);labels()}
 onShow.model=()=>{size();rel();dispatchEvent(new Event('resize'));requestAnimationFrame(frame)};
 cam.position.set(-7,9,13);flow(0,.8);swirl(0,.8);
-window.__m={cam,ctl,goal,draw(i){setLevel(i);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;flow(0,$('m-gate').value/100);swirl(0,$('m-gate').value/100);if(!seen())fl.visible=vr.visible=dc.visible=false;readout();ctl.update();R.render(scene,cam);labels()}};
+airPipe();window.__m={rot(x){run=false},cam,ctl,goal,draw(i){setLevel(i);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;flow(0,$('m-gate').value/100);swirl(0,$('m-gate').value/100);if(!seen())fl.visible=vr.visible=dc.visible=ab.visible=false;readout();ctl.update();R.render(scene,cam);labels()}};
 }
 onShow.model??=rel;
 setLevel(0)}

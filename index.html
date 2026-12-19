@@ -10,13 +10,66 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header class="top"><div class="in"><b>同期発電機<i>（水力発電）</i><span>の学習室</span></b><button id="lang" class="ixb" lang="en">English</button><button id="ix-b" class="ixb">索引</button><span class="snd"><button id="snd" aria-pressed="false" aria-label="効果音">音 切</button><input type="range" id="snd-vol" min="5" max="100" aria-label="音量" hidden></span><nav aria-label="ページ">
-<a href="#model">3Dモデル</a><a href="#stator">固定子</a><a href="#rotor">回転子</a><a href="#exciter">励磁装置</a><a href="#theory">理論<span>と特性</span></a><a href="#simulator"><span>励磁・GOV</span><em>制御</em></a><a href="#sequence">運転</a><a href="#oilunit">圧油装置</a><a href="#fault">事故<span>・保護</span></a><a href="#runner">ランナ</a><a href="#gate">案内羽根</a><a href="#valve">入口弁</a><a href="#kaplan">可変翼</a><a href="#exam">電験<span>問題</span></a></nav></div></header>
+<header class="top"><div class="in"><a class="hb" href="#home"><b>同期発電機<i>（水力発電）</i><span>の学習室</span></b></a><button id="lang" class="ixb" lang="en">English</button><button id="ix-b" class="ixb">索引</button><span class="snd"><button id="snd" aria-pressed="false" aria-label="効果音">音 切</button><input type="range" id="snd-vol" min="5" max="100" aria-label="音量" hidden></span><nav aria-label="ページ">
+<a href="#home">ホーム</a><a href="#model">3Dモデル</a><a href="#stator">固定子</a><a href="#rotor">回転子</a><a href="#exciter">励磁装置</a><a href="#theory">理論<span>と特性</span></a><a href="#simulator"><span>励磁・GOV</span><em>制御</em></a><a href="#sequence">運転</a><a href="#oilunit">圧油装置</a><a href="#fault">事故<span>・保護</span></a><a href="#runner">ランナ</a><a href="#gate">案内羽根</a><a href="#valve">入口弁</a><a href="#kaplan">可変翼</a><a href="#exam">電験<span>問題</span></a></nav></div></header>
 
 <dialog id="ix" aria-label="用語の索引"><div class="ixh"><input type="text" id="ix-i" placeholder="用語を入力(ひらがなも可)" aria-label="用語を探す" autocomplete="off"><button id="ix-x">閉じる</button></div><div id="ix-l"></div></dialog>
 <main>
+<!-- ======== ホーム ======== -->
+<section class="page" id="p-home">
+<div class="hm"><div class="in">
+<div class="hm-t"><h1>水の力が電気になるまでを、動かして学ぶ</h1>
+<p>水力発電所の同期発電機と水車を、3Dモデルと動く図で学ぶサイトです。機械のしくみから、運転、事故、電験三種・二種の問題まで扱います。</p>
+<div class="hm-b"><a class="btn" href="#model">3Dモデルから始める</a><a class="btn" href="#exam">電験の問題を解く</a></div>
+<p id="hm-last" hidden><span>前回の続き</span><a></a></p><p id="hm-rev" hidden><a href="#review"></a></p></div>
+<div class="hm-m"><p>図の名前を押すと、その機器のページへ移動します。</p>
+<div class="hm-f"><svg viewBox="0 0 820 620" aria-hidden="true">
+<path d="M0 176H96V160H120L262 400V120H318V372H392V386H548V372H622V120H660V346H820V620H0Z" fill="#1a565f"/>
+<path d="M0 128H88V176H0Z" fill="#56bccb"/><path d="M88 96h22v94H88Z" fill="#b9c8c4"/>
+<path d="M0 128H88" stroke="#d8f5f7" stroke-width="3"/>
+<path d="M76 160H120L276 424H352" fill="none" stroke="#e2492f" stroke-width="50" stroke-linejoin="round"/><path d="M76 160H120L276 424H352" fill="none" stroke="#56bccb" stroke-width="38" stroke-linejoin="round"/>
+<circle cx="366" cy="424" r="47" fill="#e2492f"/><circle cx="366" cy="424" r="40" fill="#56bccb"/><circle cx="572" cy="424" r="39" fill="#e2492f"/><circle cx="572" cy="424" r="32" fill="#56bccb"/>
+<path d="M366 406H572V442H366Z" fill="#56bccb"/>
+<path d="M426 468C426 510 412 530 412 560Q412 606 470 606H820V546H548Q526 546 524 520L514 468Z" fill="#56bccb" stroke="#e2492f" stroke-width="6"/><path d="M816 549h6v54h-6z" fill="#56bccb"/><path d="M429 462h82v12h-82z" fill="#56bccb"/>
+<g class="fl" fill="none" stroke="#f0feff" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 21"><path d="M80 152H124L281 414H400"/><path d="M78 168H114L270 434H400"/><path d="M450 470Q446 520 452 560Q460 584 500 584H820"/><path d="M490 470Q492 530 506 556Q516 568 550 568H820"/></g>
+<g fill="#dfe8e5"><path d="M415 404h8v40h-8zM427 404h5v40h-5zM517 404h8v40h-8zM508 404h5v40h-5z"/></g>
+<path d="M392 386H548V403H392Z" fill="#e2492f"/>
+<path d="M438 403H502Q500 436 514 466L494 470Q476 452 470 470Q464 452 446 470L426 466Q440 436 438 403Z" fill="#e79a68"/><path d="M452 408Q448 440 438 464M470 408V456M488 408Q492 440 502 464" stroke="#8c4316" stroke-width="3" fill="none"/>
+<path d="M352 118H588V134H352ZM360 296H440V312H360ZM500 296H580V312H500Z" fill="#9fb4b1"/>
+<path d="M458 66H482V404H458Z" fill="#f2f8f7"/><path d="M458 66H466V404H458Z" fill="#c3d2cf"/><path d="M448 326h44v14h-44z" fill="#c3d2cf"/>
+<path d="M436 134h68v22h-68z" fill="#e2492f"/>
+<path d="M396 190H544V206H396ZM396 250H544V266H396Z" fill="#c3d2cf"/><path d="M392 180h14v96h-14zM534 180h14v96h-14z" fill="#e2492f"/><path d="M372 184h18v88h-18zM550 184h18v88h-18z" fill="#e79a68"/><path d="M372 198h18v60h-18zM550 198h18v60h-18z" fill="#dfe8e5"/>
+<path d="M334 182h34v92h-34zM572 182h34v92h-34z" fill="#e2492f"/><path d="M344 162h20v20h-20zM344 274h20v20h-20zM576 162h20v20h-20zM576 274h20v20h-20z" fill="#e79a68" /><path d="M322 150h10v156h-10zM608 150h10v156h-10z" fill="#9fb4b1"/>
+<path d="M450 78h40v7h-40zM450 92h40v7h-40z" fill="#e79a68"/><path d="M490 81H640V70M490 95H640" stroke="#e79a68" stroke-width="3" fill="none"/>
+<path d="M622 112H820V120H622ZM660 338H820V346H660Z" fill="#b9c8c4"/>
+<path d="M640 42h62v70h-62z" fill="#f2f8f7"/><path d="M650 52h18v14h-18zM674 52h18v14h-18zM650 76h42v4h-42zM650 86h42v4h-42zM650 96h42v4h-42z" fill="#0d464e"/>
+<path d="M674 258h46v80h-46z" fill="#f2f8f7"/><circle cx="697" cy="280" r="12" fill="none" stroke="#0d464e" stroke-width="3"/><path d="M697 280l7-7M684 304h26M684 316h26" stroke="#0d464e" stroke-width="3"/>
+<rect x="748" y="222" width="50" height="116" rx="24" fill="#c3d2cf"/><path d="M748 284h50v30a24 24 0 0 1-24 24h-2a24 24 0 0 1-24-24z" fill="#e0a92e"/>
+<path d="M674 326H640V376H552" stroke="#e0a92e" stroke-width="4" fill="none"/><path d="M526 368h30v15h-30z" fill="#e0a92e"/>
+<circle cx="300" cy="424" r="27" fill="#f2f8f7"/><circle cx="300" cy="424" r="20" fill="#56bccb"/><path d="M297 403h6v42h-6z" fill="#e2492f"/>
+<g class="ld" stroke="#f2f8f7" stroke-width="2"><path d="M120 338L205 304"/><circle cx="205" cy="304" r="4" fill="#f2f8f7"/><path d="M335 530L470 432"/><circle cx="470" cy="432" r="4" fill="#f2f8f7"/><path d="M650 500L521 424"/><circle cx="521" cy="424" r="4" fill="#f2f8f7"/><path d="M244 228L350 228"/><circle cx="350" cy="228" r="4" fill="#f2f8f7"/><path d="M704 154L541 200"/><circle cx="541" cy="200" r="4" fill="#f2f8f7"/></g><g class="nm" text-anchor="middle" font-size="30" font-weight="700"><circle cx="205" cy="304" r="23"/><text x="205" y="315">1</text><circle cx="300" cy="424" r="23"/><text x="300" y="435">2</text><circle cx="470" cy="446" r="23"/><text x="470" y="457">3</text><circle cx="548" cy="412" r="23"/><text x="548" y="423">4</text><circle cx="350" cy="228" r="23"/><text x="350" y="239">5</text><circle cx="541" cy="228" r="23"/><text x="541" y="239">6</text><circle cx="671" cy="77" r="23"/><text x="671" y="88">7</text><circle cx="697" cy="290" r="23"/><text x="697" y="301">8</text><circle cx="773" cy="280" r="23"/><text x="773" y="291">9</text><circle cx="656" cy="577" r="23"/><text x="656" y="588">10</text></g></svg>
+<a href="#wh-top" style="--x:14.6%;--y:54.5%"><i>1</i><span>水圧鉄管と水撃</span></a>
+<a href="#valve" style="--x:36.6%;--y:75.8%"><i>2</i><span>入口弁</span></a>
+<a href="#runner" style="--x:40.9%;--y:85.5%"><i>3</i><span>ランナ</span></a>
+<a href="#gate" style="--x:79.3%;--y:80.6%"><i>4</i><span>案内羽根</span></a>
+<a href="#stator" style="--x:30.2%;--y:36.8%"><i>5</i><span>固定子</span></a>
+<a href="#rotor" style="--x:85.9%;--y:24.8%"><i>6</i><span>回転子</span></a>
+<a href="#exciter" style="--x:92.7%;--y:12.6%"><i>7</i><span>励磁装置</span></a>
+<a href="#go-top" style="--x:85.0%;--y:58.4%"><i>8</i><span>調速機</span></a>
+<a href="#oilunit" style="--x:93.9%;--y:32.9%"><i>9</i><span>圧油装置</span></a>
+<a href="#w-air" style="--x:80.0%;--y:93.1%"><i>10</i><span>吸出し管と給気管</span></a>
+</div></div></div></div>
+<div class="band"><div class="in"><h2>はじめての方は、この順に</h2>
+<ol class="hm-o"><li><a href="#model">3Dモデル</a><p>発電所の全体と、水の通り道をつかむ</p></li><li><a href="#stator">固定子</a><p>回転子、励磁装置と続けて、電気の生まれる所を見る</p></li><li><a href="#theory">理論と特性</a><p>等価回路と特性曲線で、数式と結び付ける</p></li><li><a href="#simulator">励磁・GOV</a><p>電圧と周波数を、自分で調整する</p></li><li><a href="#sequence">運転</a><p>起動から停止までの順序を追う</p></li><li><a href="#exam">電験問題</a><p>覚えたことを問題で確かめる</p></li></ol></div></div>
+<div class="band" style="background:var(--pane)"><div class="in"><h2>全部のページ</h2>
+<div class="hm-g"><div><h3>発電機</h3><ul><li><a href="#model">3Dモデル</a><p>断面、旋回流、給気管、キャビテーション</p></li><li><a href="#stator">固定子</a><p>分解図、溝の中の絶縁</p></li><li><a href="#rotor">回転子</a><p>磁極の分解、極数と回転速度</p></li><li><a href="#exciter">励磁装置</a><p>サイリスタ式とブラシレス式の電流の流れ</p></li></ul></div>
+<div><h3>水車</h3><ul><li><a href="#runner">ランナ</a><p>比速度と羽根車の形</p></li><li><a href="#gate">案内羽根</a><p>操作機構、ステーベーンとの流れ</p></li><li><a href="#valve">入口弁</a><p>弁の形と開閉の手順</p></li><li><a href="#kaplan">可変翼</a><p>カプラン水車の羽根操作と圧油導入装置</p></li></ul></div>
+<div><h3>運転と保護</h3><ul><li><a href="#simulator">励磁・GOV</a><p>AVR、調速機、同期投入のシミュレータ</p></li><li><a href="#sequence">運転</a><p>起動と停止の順序、油管・水管系統</p></li><li><a href="#oilunit">圧油装置</a><p>アンローダ、油面調整弁、空気の補給</p></li><li><a href="#fault">事故・保護</a><p>12種類の事故、非常停止の水撃作用</p></li></ul></div>
+<div><h3>理論と試験</h3><ul><li><a href="#theory">理論と特性</a><p>等価回路、短絡比、安定度</p></li><li><a href="#exam">電験問題</a><p>過去問をもとにした問題と解説</p></li><li><a href="#drill">計算ドリル</a><p>数値を変えて繰り返し解く</p></li><li><a href="#numbers">制御器具番号</a><p>一問一答</p></li></ul></div></div>
+<p class="hm-h">用語から探すときは、画面上の「索引」を使います。3Dモデルはドラッグで回せます。各ページの最後には、要点の動画があります。</p></div></div>
+</section>
 <!-- ======== 1 ======== -->
-<section class="page" id="p-model">
+<section class="page" id="p-model" hidden>
 <style>
 .hall{background:#0d464e;color:#f2f8f7;padding:20px max(4vw,16px) 28px}:root[data-theme=dark] .hall{background:#072a30}
 .hall .in{display:grid;grid-template-columns:200px minmax(0,1fr) 290px;gap:14px 26px}
@@ -594,6 +647,6 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
 {const en=LANG==='en',both=['lib','kit3d','vaneflow'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib audio runner hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui explode stator rotor exciter brushless systems seq devno fault hammer tags drill terms movie exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+const L=((en?'page ':'')+'lib audio runner hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui explode stator rotor exciter brushless systems seq devno fault hammer tags drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 </body></html>

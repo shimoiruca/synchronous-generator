@@ -15,10 +15,10 @@ document.querySelectorAll('#theory div,#p-simulator .duo>div').forEach(e=>[...e.
   if(n.nodeType===3&&n.data.includes('$$')){const s=document.createElement('div');s.innerHTML=tex(n.data);n.replaceWith(s)}}));
 
 // ページ切り替え(#model など)。表示中のページだけ描画を回す
-const pages=['model','stator','rotor','exciter','theory','simulator','exam','sequence','oilunit','fault','runner','gate','valve','kaplan'],ALIAS={numbers:'e-no',drill:'e-drill',review:'e-rev'},onShow={};let cur='';
+const pages=['home','model','stator','rotor','exciter','theory','simulator','exam','sequence','oilunit','fault','runner','gate','valve','kaplan'],ALIAS={numbers:'e-no',drill:'e-drill',review:'e-rev'},onShow={};let cur='';
 function route(){
-  const h=location.hash.slice(1),top=pages.includes(h)||h in ALIAS,e=$(ALIAS[h]||h),q=pages.includes(h)?h:(e?.closest('.page')?.id||'p-model').slice(2),p=pages.includes(q)?q:'model',sec=!top&&e?.closest('.page')&&e;
-  if(p!==cur){cur=p;pages.forEach(n=>{$('p-'+n).hidden=n!==p});
+  const h=location.hash.slice(1),top=pages.includes(h)||h in ALIAS,e=$(ALIAS[h]||h),q=pages.includes(h)?h:(e?.closest('.page')?.id||'p-home').slice(2),p=pages.includes(q)?q:'home',sec=!top&&e?.closest('.page')&&e;
+  if(p!==cur){cur=p;if(p!=='home')store.set('syncgen-last',p);pages.forEach(n=>{$('p-'+n).hidden=n!==p});
     document.querySelectorAll('header.top nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     scrollTo(0,0);onShow[p]?.();dispatchEvent(new Event('resize'))}
   if(sec)sec.scrollIntoView();

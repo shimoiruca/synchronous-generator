@@ -51,3 +51,12 @@ const is=q=>e=>e.matches(q),no=q=>e=>!e.matches(q);
 {const a=P('kaplan'),o=$('oh-top'),q=[...o.querySelector('.duo').children],k2=a.k(2),d2=a.d(2),d3=a.d(3);build('kaplan',[{g:'Blade mechanism',L:'k-st',t:[['Controls and motion',side('k-st')],['Cam curve',[k2.filter(no('.duo,.read')),d2[0],$('k-r')]],['Efficiency',d2[1]],['Path of the pressure oil',d3[0]],['Maintenance',d3.slice(1)]]},{g:'Oil head',id:'oh-top',L:'oh-st',t:[['Controls and motion',side('oh-st',$('oh-r'))],['Parts and roles',q[0]],['Leakage',q[1]],['Common questions',q[2]],['Signs of trouble',q.slice(3)]]}])}
 {const h=$('p-home'),i=h.querySelector('.hm .in'),l=h.querySelector('.hm-t'),b=el('<div class="hm-s" role="group" aria-label="Guide"><button type="button">New here? Follow this order</button><button type="button">All pages</button></div>',l),A=[h.querySelector('.hm-o'),el('<div class="hm-a"></div>')];A[1].append(h.querySelector('.hm-g'),h.querySelector('.hm-h'));const q=el('<div class="hm-q"></div>',l);q.append(...A);
  const sw=n=>A.forEach((e,j)=>{e.hidden=j!==n;b.children[j].setAttribute('aria-pressed',j===n)});[...b.children].forEach((e,j)=>e.onclick=()=>sw(j));sw(0);const f=document.querySelector('footer p');if(f){f.className='hm-n';l.append(f)}h.querySelectorAll(':scope>.band').forEach(e=>e.remove())}$('p-exam').classList.add('dke')}
+
+// スマホ(幅600px以下): ページ全体を縦に流し、3Dは上に固定する。読み進めると3Dを小さくする
+{const mq=matchMedia('(max-width:600px)'),se=()=>document.scrollingElement;let raf=0;
+ const top=()=>se().scrollTop||document.body.scrollTop||0;
+ const upd=()=>{raf=0;const on=mq.matches,s=on&&top()>30;document.querySelectorAll('.dk').forEach(d=>d.classList.toggle('sm',s))};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{capture:true,passive:true});
+ // 見出しや組を切り替えたら、読み始めの位置へ戻す
+ document.addEventListener('click',e=>{if(!mq.matches)return;if(e.target.closest('#one-t button')){requestAnimationFrame(()=>se().scrollTo({top:0}));return}const b=e.target.closest('.dk-t button,.dk-g button');if(!b)return;const d=b.closest('.dk'),r=d?.querySelector('.dk-r');if(!r)return;requestAnimationFrame(()=>{const y=r.getBoundingClientRect().top+top()-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||60)-(d.classList.contains('full')?0:d.querySelector('.dk-l').offsetHeight);if(top()>y+2||b.closest('.dk-g'))(se()).scrollTo({top:Math.max(0,b.closest('.dk-g')?0:y)})})});
+ mq.addEventListener?.('change',upd);addEventListener('hashchange',()=>{se().scrollTo({top:0});upd()})}

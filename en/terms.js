@@ -69,7 +69,8 @@ Initial excitation|initial excitation field flashing|exciter|Supplies current ju
 Leading power factor operation|leading power factor operation|t-other|Under-excited operation
 Water piping|water piping|sequence|Flow of cooling water
 Water hammer|water hammer|z-top|Relation to closing time
-Pressure regulator|pressure regulator relief valve|wh-top|Releases water to limit the pressure rise
+Dashpot|dashpot needle valve|pr-top|Oil damper that passes on only fast motion
+Pressure regulator|pressure regulator relief valve|pr-top|Releases water to limit the pressure rise
 Draft tube|draft tube|model|Lower part of the 3D model
 Stay vane|stay vane|vf-top|Fixed vanes that line up the flow
 Spider|spider|rotor|Arms joining shaft and rim

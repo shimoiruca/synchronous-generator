@@ -1,12 +1,12 @@
 const WHP={H0:106,Hn:100,Q0:24.5,a:1000,dx:25,L2:400,A1:9.8,A2:4.9,t0:.5};
-function whSim({L1=800,Tc=6,Tr=30,D=8,tank=false,reg=false,H2=7,cap=.8},T=40){
+function whSim({L1=800,Tc=6,Tr=30,D=8,tank=false,reg=false,H2=7,cap=.8,gv,pr},T=40){
   const{H0,Hn,Q0,a,dx,L2,A1,A2,t0}=WHP,g=9.81,dt=dx/a,n1=Math.round(L1/dx),n2=Math.round(L2/dx),N=n1+n2,B1=a/(g*A1),B2=a/(g*A2),R1=3*L1/800/n1/Q0**2,R2=3/n2/Q0**2,As=Math.PI*D*D/4,hj=H0-3*L1/800,hT=hj-3,nt=Math.round(T/dt);
   let H=range(0,N,N,i=>i<=n1?H0-(H0-hj)*i/n1:hj-3*(i-n1)/n2),Q=H.map(()=>Q0),M=Q.slice(),z=hj,qs=0,qd=Q0,n=1,th=1,tr=0;
   const o={T,dt,n1,N,hT,hj,f:[],t:[],hi:[],z:[],n:[],g:[],r:[],hm:[],max:0,min:1e9,nm:1,zm:hj,zl:hj,tm:0,top:1e9},every=2;
   for(let k=0;k<=nt;k++){const t=k*dt;
     if(k%every===0){if(k<=1600||k%40===0)o.f.push([Float32Array.from(H),Float32Array.from(Q)]);o.t.push(t);o.hi.push(H[N]);o.z.push(z);o.n.push(n);o.g.push(th);o.r.push(tr)}
     if(H[N]>o.max){o.max=H[N];o.tm=t}o.min=Math.min(o.min,H[N]);o.top=Math.min(o.top,H[n1]);o.nm=Math.max(o.nm,n);o.zm=Math.max(o.zm,z);o.zl=Math.min(o.zl,z);
-    const s=Math.max(0,t+dt-t0);th=Math.max(0,1-s/Tc);tr=!reg?0:s<Tc?cap*s/Tc:Math.max(0,cap*(1-(s-Tc)/Tr));
+    const s=Math.max(0,t+dt-t0);th=gv?gv(s):Math.max(0,1-s/Tc);tr=pr?pr(s):!reg?0:s<Tc?cap*s/Tc:Math.max(0,cap*(1-(s-Tc)/Tr));
     const du=th>0?0:.012,h=H.slice(),q=Q.slice(),cp=i=>{const B=i<=n1?B1:B2,R=i<=n1?R1:R2;const x=i===n1+1?qd:Q[i-1];return H[i-1]+x*(B-R*Math.abs(x))-du*B*(x-M[i-1])},cm=i=>{const B=i<n1?B1:B2,R=i<n1?R1:R2;return H[i+1]-Q[i+1]*(B-R*Math.abs(Q[i+1]))+du*B*(Q[i+1]-M[i+1])};
     for(let i=1;i<N;i++){if(i===n1)continue;const B=i<n1?B1:B2,p=cp(i),m=cm(i);h[i]=(p+m)/2;q[i]=(p-m)/2/B}
     h[0]=H0;q[0]=(H0-cm(0))/B1;

@@ -27,7 +27,7 @@ const tag=(r,a,x,y,n,v,al)=>{const t=tf(),p=pol(r,a,t),b=pill(x,y,n,v,al),e=[cla
 const ANG=()=>({cas:ac,mid:Math.atan(1/S.mid)/R,out:Math.atan(1/S.kap)/R});
 function move(dt){const o=[0,0],t=tf();tx.globalCompositeOperation='destination-out';tx.fillStyle=`rgba(0,0,0,${1-Math.exp(-dt*5)})`;tx.fillRect(0,0,W,H);tx.globalCompositeOperation='source-over';tx.strokeStyle='rgba(255,255,255,.85)';tx.lineWidth=vw?1:1.6;tx.lineCap='round';tx.beginPath();const k=M*.0178*dt*(vw?1.5:1);for(const p of ps){if(p.r<1.76||p.r>3.8||p.n>30){spawn(p);continue}const r0=p.r,a0=p.a,n=Math.abs(k)>.02?2:1;for(let i=0;i<n;i++){smp(p.r,p.a,o);const q=1/p.r*k/n;p.r+=o[0]*q;p.a+=o[1]*q/p.r}p.n+=dt;if(inside(p.r,p.a)){spawn(p);continue}const A=pol(r0,a0,t),B=pol(p.r,p.a,t);tx.moveTo(A[0],A[1]);tx.lineTo(B[0],B[1])}tx.stroke()}
 function draw(){const t=tf(),N=S.N,per=TAU/N,tagOn=!$('vf-st').classList.contains('nolb');if(!heat)paint();cx.clearRect(0,0,W,H);cx.imageSmoothingEnabled=true;cx.drawImage(hc,0,0,W,H);
- cx.fillStyle='#0a3339';cx.beginPath();cx.rect(0,0,W,H);cx.arc(t.x,t.y,3.77*t.s,0,TAU,true);cx.fill();cx.beginPath();cx.arc(t.x,t.y,1.765*t.s,0,TAU);cx.fill();
+ cx.fillStyle='#070f19';cx.beginPath();cx.rect(0,0,W,H);cx.arc(t.x,t.y,3.77*t.s,0,TAU,true);cx.fill();cx.beginPath();cx.arc(t.x,t.y,1.765*t.s,0,TAU);cx.fill();
  const ks=[];for(let k=0;k<N;k++){const a=k*per,d=Math.abs(((a-PB+Math.PI)%TAU+TAU)%TAU-Math.PI);if(vw||d<1.25)ks.push(k)}
  if(lines||still2){cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1.1;if(!S.sl){S.sl=[];const n=half?14:7;for(let i=0;i<n;i++)S.sl.push(trace(3.76,(i+.5)/n*per,1))}if(M>.01)for(let k=0;k<N;k++)for(const l of S.sl){line(cx,l.map(p=>[p[0],p[1]+k*per]),t);cx.stroke()}}
  cx.drawImage(tc,0,0,W,H);

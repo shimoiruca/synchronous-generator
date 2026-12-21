@@ -34,7 +34,7 @@ function rel(){const g=g0(),H=HY.H,h=hydro(g),pc=v=>v.toFixed(0)+'%';
   $('w-gate-v').textContent=pc(g*100);$('w-head-v').textContent=H+' m';$('w-hs-v').textContent=n1(HY.Hs)+' m';$('w-vr-v').textContent=(+$('w-vr').value).toFixed(1)+'%';$('w-e-v').textContent=(+$('w-e').value).toFixed(2)+' p.u.';
   document.querySelectorAll('#w-states button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z.split(',').includes(''+h.zone)));
   if(cur!=='model')return;window.airDraw?.(g);
-  const sv=$('w-tri');sv.setAttribute('viewBox','0 0 500 232');sv.innerHTML=triSVG(h);
+  const sv=$('w-tri');sv.setAttribute('viewBox','0 0 500 232');sv.innerHTML=triSVG(h);window.veloDraw?.(g);
   const gz=HY.gn/Math.sqrt(H/100)*100,zs=[.45,.85,1.06].map(q=>Math.min(100,q*gz));
   plot($('w-sw'),{x:[5,100],y:[-10,21],xt:[20,40,60,80,100],yt:[-10,0,10,20],xl:'Guide vane opening [%]',yl:'Swirl velocity cᵤ₂ [m/s] (+ is forward)',h:280,fx:x=>'Opening '+pc(x),
    fill:[{d:[[zs[0],-10],[zs[1],-10],[zs[1],21],[zs[0],21]],c:'--red'},{d:[[zs[1],-10],[zs[2],-10],[zs[2],21],[zs[1],21]],c:'--c3'}],

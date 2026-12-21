@@ -10,6 +10,7 @@ const cell=(svg,cap,leg)=>{const c=el(`<figure class="o-g"><figcaption>${cap}</f
 const T=[
  {k:'info',n:'Floor',ids:[],t:'From water energy to electricity'},
  {k:'swirl',n:'Swirling flow',ids:['w-swirl'],lv:6,c:()=>[$('w-states')],g:[['w-tri','Velocity triangle',1],['w-sw','Swirl speed',1]],r:'w-r1',s:'w-t1'},
+ {k:'vel',n:'Velocity triangle',ids:['w-vel'],lv:5,c:()=>[$('w-vk')],g:[['w-vin','Runner inlet',1],['w-vout','Runner outlet',1]],r:'w-vq',s:'w-vs'},
  {k:'air',n:'Air pipe',ids:['w-air'],lv:6,c:()=>[$('w-arc')],g:[['ar-p','Pressure pulsation'],['ar-q','Air valve opening']],r:'ar-o2',s:'ar-say'},
  {k:'power',n:'Power',ids:['w-power'],lv:2,c:()=>[$('w-mode'),$('w-lvr').parentElement],g:[['w-pq','Active and reactive power',1]],r:'w-r2',s:'w-t2'},
  {k:'press',n:'Pressure',ids:['w-press'],lv:5,c:()=>[lb('w-hs').parentElement],g:[['w-pp','Pressure along the flow',1],['w-pg','Opening and pressure',1]],r:'w-r3',s:'w-t3'},
@@ -30,7 +31,7 @@ function redraw(){dispatchEvent(new Event('resize'))}
 function tab(k,user){const t=T.find(t=>t.k===k);if(!t)return;now=k;for(const q of T){q.p.hidden=q!==t;q.b.setAttribute('aria-pressed',q===t)}H.dataset.tab=k;
  if(user&&t.lv&&$('lift').children[t.lv].getAttribute('aria-pressed')!=='true')$('lift').children[t.lv].click();if(k==='air'&&user&&!AIR.t)$('w-arc').querySelector('[data-t="2"]').click();redraw();requestAnimationFrame(redraw)}
 window.plotH=s=>{const p=s.parentElement;return p?.classList.contains('o-c')?Math.max(84,p.clientHeight):0};
-const MAP={rel:'swirl','w-swirl':'swirl','w-air':'air','w-power':'power','w-press':'press','w-hill':'hill'};
+const MAP={rel:'swirl','w-swirl':'swirl','w-vel':'vel','w-air':'air','w-power':'power','w-press':'press','w-hill':'hill'};
 function mode(){H.classList.toggle('one',cur!=='');const k=MAP[location.hash.slice(1)];if(cur==='model'){if(k){tab(k,1);scrollTo(0,0)}}else H.classList.remove('mn')}
 pg.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),k=a&&MAP[a.hash.slice(1)];if(k){e.preventDefault();tab(k,1)}});
 const mb=el('<button type="button" id="one-n" class="ixb" aria-expanded="false">Pages</button>');el('<span id="rel" hidden></span>',pg);document.querySelector('header.top nav').before(mb);mb.onclick=()=>mb.setAttribute('aria-expanded',H.classList.toggle('mn'));

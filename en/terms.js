@@ -11,6 +11,10 @@ Chain winding|chain winding|wd-top|Equal coils in every other slot
 Short-pitch winding|short pitch winding|wd-top|Narrower coils reduce harmonics
 Pole connection|pole connection|wd-top|Links the coil groups of the poles
 Developed view|developed view|wd-top|The winding laid out flat
+Flywheel effect (GD²)|flywheel effect gd2|iz-top|How hard the speed is to change
+Inertia constant|inertia constant h|iz-top|Rotational energy ÷ rated capacity
+Critical clearing time|critical clearing time|iz-top|Latest clearing that keeps synchronism
+Rate of change of frequency (RoCoF)|rocof|iz-top|Slope of frequency right after a plant trip
 Edgewise winding|edgewise winding|rw-top|Flat copper strip wound on edge
 Interpole connection|interpole connection|rw-top|Conductor joining neighboring pole coils
 Turn-to-turn short|turn-to-turn short|rw-top|Short between adjacent turns
@@ -69,8 +73,8 @@ Initial excitation|initial excitation field flashing|exciter|Supplies current ju
 Leading power factor operation|leading power factor operation|t-other|Under-excited operation
 Water piping|water piping|sequence|Flow of cooling water
 Water hammer|water hammer|z-top|Relation to closing time
-Dashpot|dashpot needle valve|pr-top|Oil damper that passes on only fast motion
 Pressure regulator|pressure regulator relief valve|pr-top|Releases water to limit the pressure rise
+Dashpot|dashpot needle valve|pr-top|Oil damper that passes on only fast motion
 Draft tube|draft tube|model|Lower part of the 3D model
 Stay vane|stay vane|vf-top|Fixed vanes that line up the flow
 Spider|spider|rotor|Arms joining shaft and rim

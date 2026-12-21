@@ -115,6 +115,25 @@
 <p>開度は、上の3Dモデルと連動しています。動かすと、旋回流、電力、圧力の図が同時に変わります。</p>
 <div class="wbar ctl"><label for="w-gate">ガイドベーン開度 <output id="w-gate-v"></output><input type="range" id="w-gate" min="5" max="100" value="80"></label><label for="w-head">有効落差 <output id="w-head-v"></output><input type="range" id="w-head" min="80" max="120" value="100"></label></div>
 
+<section class="th" id="w-vel"><h2>周速・相対速度・絶対速度と、開度で絶対速度が変わる理由</h2><div id="w-vk" class="qb" role="group" aria-label="開度の例"><button data-g="40">開度40%</button><button data-g="70">開度70%</button><button data-g="85">開度85%</button><button data-g="100">開度100%</button></div>
+<div><h3>3つの速度は、見る人の立場の違い</h3><p>ランナの中の水の速さは、だれから見るかで変わります。動く電車の中を歩く人を、ホームから見るのと、電車の中から見るのとで速さが違うのと同じです。</p>
+<table><tbody><tr><th>周速 $u$</th><td>羽根のその場所が、回転で進む速さです。$u=\pi Dn/60$ で、回転の中心から遠いほど大きくなります。発電機が系統につながっている間は回転速度が一定なので、<b>開度を変えても周速は変わりません</b>。入口(外周)の $u_1$ は、出口の $u_2$ より大きくなります。</td></tr>
+<tr><th>相対速度 $w$</th><td>回る羽根に乗った人から見た水の速さです。水は羽根の面に沿って流れるので、羽根を出るときの<b>向きは羽根の角度 $\beta$ で決まります</b>。大きさは流量に比例します。</td></tr>
+<tr><th>絶対速度 $c$</th><td>止まっているケーシングや吸出し管から見た水の速さです。周速と相対速度を矢印で足したもので、$\vec c=\vec u+\vec w$ です。</td></tr></tbody></table>
+<p>絶対速度は、2つの成分に分けて考えます。回転の向きの成分 $c_u$ は<b>旋回</b>で、羽根を押してトルクを生みます。軸の向き(入口では中心へ向かう向き)の成分 $c_m$ は、<b>流量</b>を運びます。流路の断面積を $A$ とすると $c_m=Q/A$ です。</p>
+<div class="key">$$gH\eta_h=u_1c_{u1}-u_2c_{u2}$$</div>
+<p>これがオイラーの式です。水は入口で大きな旋回 $c_{u1}$ を持って入り、出口で旋回 $c_{u2}$ をほとんど失って出ます。その旋回の差の分が、ランナを回す仕事になります。</p>
+<h3>入口: ガイドベーンが、水の向きと量を同時に決める</h3><p>ガイドベーンは、水に向きを付けてランナへ送る羽根です。開度を変えると、羽根の角度と、羽根の間のすき間(のど幅)が一緒に変わります。</p>
+<table><tbody><tr><th>閉じ気味</th><td>すき間が狭く、流量が少ないので $c_{m1}$ が小さくなります。水は寝た角度で、円周に沿うように入ります。</td></tr><tr><th>開いた状態</th><td>すき間が広く、流量が増えるので $c_{m1}$ が大きくなります。水は中心へ向かう角度が立ってきます。</td></tr></tbody></table>
+<p>周速 $u_1$ は一定なので、$c_1$ が変わると、$\vec w_1=\vec c_1-\vec u_1$ の向きも変わります。$w_1$ が羽根の入口の向きと合うのは、設計点の付近だけです。ずれると、水が羽根の前縁にぶつかって流れがはがれ、<b>入口の損失</b>が増えます。部分負荷で効率が下がる理由のひとつです。</p>
+<h3>出口: 周速と羽根の角度は一定、変わるのは流量だけ</h3><p>出口では、$u_2$ は回転で決まり一定、$w_2$ の向きは羽根の出口角 $\beta_2$ で一定です。変わるのは、流量に比例する $w_2$ の長さだけです。そのため、$c_2$ の矢印の先は、図の点線の上を動きます。</p>
+<div class="key">$$c_{u2}=u_2-\frac{c_{m2}}{\tan\beta_2}$$</div>
+<table><tbody><tr><th>流量が少ない</th><td>$w_2$ が短く、$u_2$ を打ち消しきれません。$c_2$ は回転の向きに傾き、<b>正旋回</b>が残ります。</td></tr><tr><th>設計点</th><td>$w_2$ の回転方向の成分が、ちょうど $u_2$ を打ち消します。$c_2$ は軸の向きにまっすぐになり、旋回がなくなります。</td></tr><tr><th>流量が多い</th><td>$w_2$ が長く、$u_2$ を打ち消しすぎます。$c_2$ は回転と逆に傾き、<b>逆旋回</b>になります。</td></tr></tbody></table>
+<p>開度を変えても周速と羽根の角度は変わらず、変わるのは流量です。流量が $c_m$ と $w$ の長さを変え、その結果として絶対速度 $c$ の向きと大きさが変わります。可変翼のカプラン水車は、ランナの羽根の角度も一緒に変えて、出口の旋回を小さく保ちます。</p>
+<p class="say" id="w-vs"></p></div>
+<figure><figcaption>ランナ入口の速度三角形</figcaption><div><svg id="w-vin" role="img" aria-label="ランナ入口の速度三角形"></svg></div><div class="leg"><span><i style="border-color:var(--c3)"></i>周速 u₁</span><span><i style="border-color:var(--c2)"></i>相対速度 w₁</span><span><i style="border-color:var(--c1)"></i>絶対速度 c₁</span><span><i style="border-color:var(--sub)"></i>ほかの開度</span></div>
+<div style="margin-top:14px"><svg id="w-vout" role="img" aria-label="ランナ出口の速度三角形"></svg></div><div class="leg"><span><i style="border-color:var(--c3)"></i>周速 u₂</span><span><i style="border-color:var(--c2)"></i>相対速度 w₂</span><span><i style="border-color:var(--c1)"></i>絶対速度 c₂</span><span><i style="border-color:var(--sub)"></i>c₂の先が動く線</span></div><div class="read" id="w-vq"></div></figure></section>
+
 <section class="th" id="w-swirl"><h2>開度が変わると、旋回の向きが入れ替わる</h2><div id="w-states"></div>
 <div><p>回転速度と羽根の出口角 $\beta_2$ は一定なので、ランナを出る水の向きは流量で決まります。</p>
 <div class="key">$$c_{u2}=u_2-\frac{c_{m2}}{\tan\beta_2}$$</div>
@@ -347,7 +366,8 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <h3>損失と効率</h3><p>無負荷損(鉄損、機械損、界磁抵抗損の無負荷分)と負荷損(電機子銅損、漂遊負荷損)に分けます。</p>$$\eta=\frac{P}{P+\text{全損失}}\times100\ [\%]$$</div></section>
 
 <section class="th" id="t-forms" data-t="公式集"><h2>公式集</h2><div class="wide forms" id="forms"></div></section>
-</div></div></section>
+</div></div><div class="band" id="iz-top"><div class="in" id="iz-in"></div></div>
+</section>
 
 <!-- ======== 3 ======== -->
 <section class="page" id="p-simulator" hidden>
@@ -649,7 +669,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
 {const en=LANG==='en',both=['lib','kit3d','vaneflow','relief'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib audio runner hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui explode stator winding rotor rwind exciter brushless systems seq devno fault hammer relief tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui explode stator winding rotor rwind inertia exciter brushless systems seq devno fault hammer relief tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 <script>{const t=()=>{let e=document.getElementById('cr-st');if(!e){const h=document.querySelector('header.top .snd');if(!h)return;e=document.createElement('div');e.id='cr-st';e.setAttribute('aria-hidden','true');e.innerHTML='G1 <b>50.00</b>Hz <i>●</i> <span></span>';h.after(e)}const d=new Date();e.querySelector('span').textContent=d.toTimeString().slice(0,8);e.querySelector('b').textContent=(50+Math.sin(d/2300)*.012+Math.sin(d/700)*.004).toFixed(2)};t();setInterval(t,1000);
 // 来訪者番号(GitHub Pagesのときだけ)。外部の無料カウンターで、ブラウザごとに1回だけ数える

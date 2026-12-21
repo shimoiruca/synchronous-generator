@@ -40,7 +40,7 @@ const is=q=>e=>e.matches(q),no=q=>e=>!e.matches(q);
   else if(id==='t-stable'){t.splice(pi+1,0,[n,[mk,h,o[0]],o.slice(1)])}
   else if(id==='t-forms')push(n,[mk,h,o]);
   else push(n,[mk,h,o[0]],o.slice(1))}
- const GN=[['基礎',5],['短絡比と出力',6],['運転',5],['短絡と現象',4],['公式集',9]],G=[];for(const[g,n]of GN){const x=t.splice(0,n);if(x.length)G.push({g,t:x})}build('theory',G)}
+ const GN=[['基礎',5],['短絡比と出力',6],['運転',5],['短絡と現象',4],['公式集',9]],G=[];for(const[g,n]of GN){const x=t.splice(0,n);if(x.length)G.push({g,t:x})}if($('iz-st'))G.splice(3,0,{g:'はずみ車効果',id:'iz-top',L:'iz-st',m:'iz-md',t:[['3Dと操作',side('iz-st',$('iz-r'))],['はずみ車効果とは',$('iz-pa')],['負荷遮断',$('iz-pb')],['過渡安定度',$('iz-pc')],['系統の周波数',$('iz-pd')],['電験の問い',$('iz-pe')]]});build('theory',G)}
 {const a=P('simulator'),k0=a.k(0),k1=a.k(1),d1=a.d(1),d1b=a.d(1,1),k3=a.k(3),g0=a.d(3),g1=a.d(3,1),d4=a.d(4),d5=a.d(5),k4=a.k(4),desk=k0.find(is('.desk')),[pl,ops]=desk.children;
  build('simulator',[{g:'運転盤',t:[['運転盤',[pl,$('s-msg'),ops],[$('strips'),k0.filter(is('h2,.sc'))]]]},{g:'励磁回路',t:[['回路と波形',[k1[0],k1[1],d1[0],$('b-read').previousElementSibling,$('b-read')],d1[1]],['説明と比較',d1b[0],d1b[1]]]},{g:'同期投入',id:'y-top',t:[['同期投入',a.k(2)]]},
  {g:'調速機の圧油',id:'go-top',L:'go-st',m:'go-m',t:[['操作',side('go-st')],['動きのグラフ',g0],['機器の役割',g1[0]],['急停止の要点',[g1[1],k3.filter(is('.note'))]]]},{g:'閉鎖時間',id:'z-top',t:[['閉鎖時間',d4[0],[k4[0],k4[1],d4[1]]]]},{g:'AVRとGOV',t:[['制御の流れ',d5[0],d5[1]],['計算モデル',d5[2]]]}])}

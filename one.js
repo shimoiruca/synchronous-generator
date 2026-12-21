@@ -13,6 +13,7 @@ const cell=(svg,cap,leg)=>{const c=el(`<figure class="o-g"><figcaption>${cap}</f
 const T=[
  {k:'info',n:'階の説明',ids:[],t:'水のエネルギーが電気になるまで'},
  {k:'swirl',n:'旋回流',ids:['w-swirl'],lv:6,c:()=>[$('w-states')],g:[['w-tri','速度三角形',1],['w-sw','旋回速度',1]],r:'w-r1',s:'w-t1'},
+ {k:'vel',n:'速度三角形',ids:['w-vel'],lv:5,c:()=>[$('w-vk')],g:[['w-vin','ランナ入口',1],['w-vout','ランナ出口',1]],r:'w-vq',s:'w-vs'},
  {k:'air',n:'給気管',ids:['w-air'],lv:6,c:()=>[$('w-arc')],g:[['ar-p','水圧脈動'],['ar-q','給気弁の開き']],r:'ar-o2',s:'ar-say'},
  {k:'power',n:'電力',ids:['w-power'],lv:2,c:()=>[$('w-mode'),$('w-lvr').parentElement],g:[['w-pq','有効電力・無効電力',1]],r:'w-r2',s:'w-t2'},
  {k:'press',n:'圧力',ids:['w-press'],lv:5,c:()=>[lb('w-hs').parentElement],g:[['w-pp','流路の圧力',1],['w-pg','開度と圧力',1]],r:'w-r3',s:'w-t3'},
@@ -36,7 +37,7 @@ function tab(k,user){const t=T.find(t=>t.k===k);if(!t)return;now=k;for(const q o
 // 図の高さ: 置いた枠の高さに合わせる
 window.plotH=s=>{const p=s.parentElement;return p?.classList.contains('o-c')?Math.max(84,p.clientHeight):0};
 // 章へのリンクは、対応する面を開く
-const MAP={rel:'swirl','w-swirl':'swirl','w-air':'air','w-power':'power','w-press':'press','w-hill':'hill'};
+const MAP={rel:'swirl','w-swirl':'swirl','w-vel':'vel','w-air':'air','w-power':'power','w-press':'press','w-hill':'hill'};
 function mode(){H.classList.toggle('one',cur!=='');const k=MAP[location.hash.slice(1)];if(cur==='model'){if(k){tab(k,1);scrollTo(0,0)}}else H.classList.remove('mn')}
 pg.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),k=a&&MAP[a.hash.slice(1)];if(k){e.preventDefault();tab(k,1)}});
 const mb=el('<button type="button" id="one-n" class="ixb" aria-expanded="false">ページ一覧</button>');el('<span id="rel" hidden></span>',pg);document.querySelector('header.top nav').before(mb);mb.onclick=()=>mb.setAttribute('aria-expanded',H.classList.toggle('mn'));

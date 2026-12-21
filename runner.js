@@ -40,7 +40,7 @@ function rel(){const g=g0(),H=HY.H,h=hydro(g),pc=v=>v.toFixed(0)+'%';
   document.querySelectorAll('#w-states button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z.split(',').includes(''+h.zone)));
   if(cur!=='model')return;window.airDraw?.(g);
   // --- 速度三角形 ---
-  const sv=$('w-tri');sv.setAttribute('viewBox','0 0 500 232');sv.innerHTML=triSVG(h);
+  const sv=$('w-tri');sv.setAttribute('viewBox','0 0 500 232');sv.innerHTML=triSVG(h);window.veloDraw?.(g);
   const gz=HY.gn/Math.sqrt(H/100)*100,zs=[.45,.85,1.06].map(q=>Math.min(100,q*gz));
   plot($('w-sw'),{x:[5,100],y:[-10,21],xt:[20,40,60,80,100],yt:[-10,0,10,20],xl:'ガイドベーン開度 [%]',yl:'旋回速度 cᵤ₂ [m/s](+が正旋回)',h:280,fx:x=>'開度 '+pc(x),
    fill:[{d:[[zs[0],-10],[zs[1],-10],[zs[1],21],[zs[0],21]],c:'--red'},{d:[[zs[1],-10],[zs[2],-10],[zs[2],21],[zs[1],21]],c:'--c3'}],

@@ -290,3 +290,5 @@ html .tag b{color:var(--grn);text-shadow:var(--glow)}
 html .tag.core{background:#130c22eb;border-color:#a585ee;color:#ece4ff;box-shadow:0 0 10px #000a,0 0 8px #a585ee44}
 html .tag.core b{color:#d2b8ff;text-shadow:0 0 6px #c9a6ff77}
 @media(max-width:600px){.dk-h h1::before{display:none}}
+
+#cr-st:has(em){display:grid;grid-template-columns:repeat(5,auto);align-items:center;column-gap:10px;row-gap:5px;padding-block:5px;flex:none;width:max-content}#cr-st em{grid-column:1/-1;font-style:normal;font-size:11.5px;color:#cfe0ea}

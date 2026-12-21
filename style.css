@@ -293,3 +293,36 @@ html .tag.core b{color:#d2b8ff;text-shadow:0 0 6px #c9a6ff77}
 
 #cr-st:has(em){display:grid;grid-template-columns:repeat(5,auto);align-items:center;column-gap:10px;row-gap:5px;padding-block:5px;flex:none;width:max-content}#cr-st em{grid-column:1/-1;font-style:normal;font-size:11.5px;color:#cfe0ea}
 #w-vin,#w-vout{height:100%}
+/* スマホ: ページ全体を縦にスクロールし、3Dは上に固定(読み進めると小さくなる) */
+@media(max-width:600px){
+.dk{--l3:min(46svh,380px);height:auto;min-height:0;display:block}
+.dk.sm{--l3:min(30svh,240px)}
+.dk.full{--l3:0px}
+.dk .dk-m,.dk.full .dk-m{display:block}
+.dk-l{position:sticky;top:var(--hh,60px);z-index:6;height:var(--l3);transition:height .25s ease;border-bottom:1px solid #22384e;box-shadow:0 6px 14px #0008}
+.dk.sm .dk-f{display:none}
+.dk-r{display:block;padding:0 12px 28px;background:none}
+.dk-t{position:sticky;top:calc(var(--hh,60px) + var(--l3));z-index:5;background:#08101a;transition:top .25s ease;margin-inline:-12px;padding-inline:6px}
+.dk-p{height:auto}
+.dk-c,.dk-c.n2,.dk-c.n3,.dk[data-p] .dk-c{height:auto;overflow:visible;padding-top:12px}
+.dk-k{margin-bottom:18px}
+.dk-k p,.dk-k li{font-size:15.5px;line-height:1.7}
+.dk-k .note{font-size:13.5px}
+.dk-h{position:relative;z-index:7}
+.dk .tag{font-size:10.5px;padding:1px 4px}.dk .tag b{font-size:10.5px}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){.dk-l,.dk-t{transition:none}}
+@media(max-width:600px){
+#one{--l3:min(44svh,360px);display:block;height:auto;min-height:0}
+#one-l{position:sticky;top:var(--hh,60px);z-index:6;height:var(--l3);transition:height .25s ease;box-shadow:0 6px 14px #0008}
+#one-r{display:block;padding:0 12px 24px}
+#one-t{position:sticky;top:calc(var(--hh,60px) + var(--l3));z-index:5;background:#08101a;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:6px;gap:2px;transition:top .25s ease}
+#one-t button{flex:none;padding:4px 9px;font-size:13px}
+#one-p{position:static;height:auto}
+#one .o-p{position:static;overflow:visible;padding-bottom:10px}
+#one .o-p[hidden]{display:none!important}
+#one .o-gs{flex:none!important;grid-template-rows:none!important;grid-auto-rows:auto!important;height:auto!important}#one .o-g{flex:none!important;min-height:0}#one .o-c{flex:none!important;height:260px}#one .o-g .read,#one .o-p>.read{flex:none}
+#one-b{position:sticky;bottom:0;z-index:6;box-shadow:0 -6px 14px #0008}
+#one .o-y{display:block;min-height:0}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){#one-l,#one-t{transition:none}}

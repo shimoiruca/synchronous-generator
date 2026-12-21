@@ -287,4 +287,6 @@ footer{background:#060b12;border-top:1px solid #1f3346}
 html .tag{background:#08121ee6;color:#dce8f1;border:1px solid #3a6688;border-radius:2px;box-shadow:0 0 10px #000a}
 html .tag b{color:var(--grn);text-shadow:var(--glow)}
 .key .katex-display{background:none!important;border:0!important}
+html .tag.core{background:#130c22eb;border-color:#a585ee;color:#ece4ff;box-shadow:0 0 10px #000a,0 0 8px #a585ee44}
+html .tag.core b{color:#d2b8ff;text-shadow:0 0 6px #c9a6ff77}
 @media(max-width:600px){.dk-h h1::before{display:none}}

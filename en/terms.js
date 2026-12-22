@@ -11,6 +11,10 @@ Chain winding|chain winding|wd-top|Equal coils in every other slot
 Short-pitch winding|short pitch winding|wd-top|Narrower coils reduce harmonics
 Pole connection|pole connection|wd-top|Links the coil groups of the poles
 Developed view|developed view|wd-top|The winding laid out flat
+Balance holes|balance holes|bh-top|Holes releasing water above the runner to the outlet
+Balance pipe|balance pipe|bh-top|Pipe from head cover to draft tube
+Hydraulic thrust|hydraulic thrust|bh-top|Axial water force on the runner
+Back-pressure chamber|back pressure chamber crown|bh-top|Space between runner crown and head cover
 Flywheel effect (GD²)|flywheel effect gd2|iz-top|How hard the speed is to change
 Inertia constant|inertia constant h|iz-top|Rotational energy ÷ rated capacity
 Critical clearing time|critical clearing time|iz-top|Latest clearing that keeps synchronism

@@ -14,7 +14,7 @@
 {n:'Shaft and field leads',v:[0,2],y:'',c:['sh'],t:'Current from the slip rings flows through leads along the shaft to the field coils of the rotor below.',a:u=>[4.75,-1.0,.22]}];
 const BP=[
 {n:'Dust cover',y:'',c:['cov'],t:'Keeps carbon dust from worn brushes out of the machine. Some have a suction port to collect it. The dust conducts electricity and is a great enemy of insulation.',a:u=>[-1.2,1.5+2.6*u,.9]},
-{n:'Pressure spring',y:'Brush spring',c:['spr'],t:'Presses the brush on the ring with constant force. Too weak causes sparks; too strong causes fast wear. Coil springs whose force changes little as the brush shortens are common.',a:u=>[-.05,.62,2.02+1.9*u]},
+{n:'Pressure spring',y:'Brush spring',c:['spr'],t:'Presses the brush against the ring with a steady force. Too weak causes sparking; too strong wears it quickly. A <strong>constant-force spring</strong>, a thin flat strip wound tightly into a spiral, is common. It presses as it uncoils, so the force hardly changes as the brush gets shorter. With a helical coil spring, the force falls as it extends.',a:u=>[-.05,.62,2.02+1.9*u]},
 {n:'Pigtail',y:'Shunt lead',c:['pig'],t:'A flexible copper lead embedded in the brush. Current flows through this lead and not through the spring. Discoloration is a sign of uneven current.',a:u=>[.42+.0*u,.95+.3*u,1.6+1.4*u]},
 {n:'Brushes',y:'Carbon brush',c:['bru'],t:'A sliding, conductive part made mainly of graphite. It wears little by little and is replaced at a set length. Several brushes on each ring share the current.',a:u=>[0,.55,1.45+1.15*u]},
 {n:'Brush holder',y:'Brush holder',c:['hol'],t:'A box that keeps the brush in position. A slight clearance lets the brush slide smoothly. The distance from the ring is also specified.',a:u=>[.24,.45,1.35+.65*u]},
@@ -66,7 +66,13 @@ EX('xc','exciter',VW,[{n:'Whole exciter',h:'Assembled',t:'It takes power from th
  const each=(i,f,e2)=>{const g=p(1,i),A=sets.map(([y,t])=>{const q=grp(g,0,y,0);q.rotation.y=t;const s=grp(q);f(s);return s});M[1].p[i].e2=u=>A.forEach(s=>e2(s,u))};
  each(3,s=>{const b=bx(.26,.3,.5,C.bru,s,0,0,1.26);bx(.262,.302,.1,C.dc,s,0,0,1.47)},(s,u)=>s.position.z=1.15*u);
  each(4,s=>{for(const x of[-.17,.17])bx(.05,.4,.42,C.hol,s,x,0,1.34);for(const y of[-.19,.19])bx(.34,.04,.42,C.hol,s,0,y,1.34);bx(.1,.3,.3,C.hol,s,.24,0,1.42)},(s,u)=>s.position.z=.65*u);
- each(1,s=>{const q=[];for(let i=0;i<=60;i++){const a=i/60*TAU*3,r=.03+.0022*i;q.push([0,r*Math.sin(a),1.68+r*Math.cos(a)])}curve(q,.016,C.spr,s);bx(.14,.03,.2,C.spr,s,0,.02,1.56)},(s,u)=>s.position.z=1.9*u);
+ each(1,s=>{
+  const Q=[],zc=1.588,n=150;for(let i=0;i<=n;i++){const a=i/n*TAU*3.6,r=.042+.009*a/TAU;Q.push([r*Math.sin(a),zc-r*Math.cos(a)])}
+  const L=Q.at(-1);Q.push([.168,L[1]],[.168,1.28],[.205,1.28]);
+  const v=[],ix=[],w=.2;Q.forEach(([y,z],i)=>{v.push(-w/2,y,z,w/2,y,z);if(i){const k=i*2;ix.push(k-2,k-1,k,k-1,k+1,k)}});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
+  mesh(g,C.sprb||(C.sprb=mt(0xdfe5e4,.75,.22,{side:T.DoubleSide})),s);
+  bx(.04,.03,.04,C.hol,s,0,.2,1.28)},(s,u)=>s.position.z=1.9*u);
  each(2,s=>{curve([[.05,.08,1.5],[.12,.3,1.62],[.28,.36,1.6],[.34,.2,1.5]],.026,C.pig,s);bx(.09,.03,.12,C.pig,s,.34,.18,1.48)},(s,u)=>s.position.set(.0,.3*u,1.4*u));
  {const g=p(1,5);for(const[y,o]of[[.5,0],[-.5,.8]])for(let i=0;i<4;i++){const t=o+i*H+.17,r=1.5;cy(.05,2.6,C.rod,g,r*Math.sin(t),-.1,r*Math.cos(t),'y',10);for(const z of[-1.25,-1.0])cy(.1,.1,C.ins2,g,r*Math.sin(t),z,r*Math.cos(t),'y',14)}lat(re(1.35,1.65,-1.42,-1.32),C.rod,g);M[1].p[5].e2=u=>g.position.set(0,-1.1*u,0);M[1].p[5].a=u=>{const t=.8+.17+0;return[1.5*Math.sin(t),-.9-1.1*u,1.5*Math.cos(t)]}}
  {const g=p(1,6);for(const[y,c]of[[.98,C.bus],[-.98,C.bus]]){const q=lat(re(1.56,1.62,y-.06,y+.06),c,g)}for(const[y,s]of[[.98,1],[-.98,-1]])bx(.9,.1,.1,C.bus,g,-2.0,y,-.3);M[1].p[6].e2=u=>g.position.set(-1.0*u*0,.65*u,0)}

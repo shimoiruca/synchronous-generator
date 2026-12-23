@@ -20,7 +20,7 @@
 <div class="hm"><div class="in">
 <div class="hm-t"><h1>水の力が電気になるまでを、動かして学ぶ</h1>
 <p>水力発電所の同期発電機と水車を、3Dモデルと動く図で学ぶサイトです。機械のしくみから、運転、事故、電験三種・二種の問題まで扱います。</p>
-<div class="hm-b"><a class="btn" href="#model">3Dモデルから始める</a><a class="btn" href="#exam">電験の問題を解く</a></div>
+<div class="hm-b"><a class="btn" href="#model">3Dモデルから始める</a><a class="btn" href="#exam">電験の問題を解く</a><a class="btn" href="https://shimoiruca.github.io/protection-relay/">保護リレー 学習サイトへ</a></div>
 <p id="hm-last" hidden><span>前回の続き</span><a></a></p><p id="hm-rev" hidden><a href="#review"></a></p></div>
 <div class="hm-m"><p>図の名前を押すと、その機器のページへ移動します。</p>
 <div class="hm-f"><svg viewBox="0 0 820 620" aria-hidden="true">
@@ -676,11 +676,13 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 {const en=LANG==='en',both=['lib','kit3d','vaneflow','relief'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
 const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui vf3d gd pt bg bq cr pl explode stator winding rotor rwind inertia bh rd exciter brushless systems seq devno fault hammer relief tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
+<script>// 日付と時刻。ホームのボタンの下に、スマホでも出す
+{const wd=LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','月','火','水','木','金','土'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const c=()=>{let e=document.getElementById('hm-ck');if(!e){const a=document.querySelector('#p-home .hm-b');if(!a)return;e=document.createElement('p');e.id='hm-ck';a.after(e)}const d=new Date(),t=d.toTimeString().slice(0,8),x=LANG==='en'?`${wd[d.getDay()]}, ${mo[d.getMonth()]} ${d.getDate()}  ${t}`:`${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}） ${t}`;if(e.textContent!==x)e.textContent=x};c();setInterval(c,1000)}</script>
 <script>{const t=()=>{let e=document.getElementById('cr-st');if(!e){const h=document.querySelector('header.top .snd');if(!h)return;e=document.createElement('div');e.id='cr-st';e.setAttribute('aria-hidden','true');e.innerHTML='G1 <b>50.00</b>Hz <i>●</i> <span></span>';h.after(e)}const d=new Date();e.querySelector('span').textContent=d.toTimeString().slice(0,8);e.querySelector('b').textContent=(50+Math.sin(d/2300)*.012+Math.sin(d/700)*.004).toFixed(2)};t();setInterval(t,1000);
 // 来訪者番号(GitHub Pagesのときだけ)。外部の無料カウンターで、ブラウザごとに1回だけ数える
 if(/\.github\.io$/.test(location.hostname)){const K='syncgen-visitor',U='https://abacus.jasoncameron.dev/hit/shimoiruca-synchronous-generator/visitors';let N=0;
 // 時計の欄(広い画面)と、ホームのボタンの下(どの画面幅でも)に出す。見出しが作り直されても、毎秒付け直す
-const paint=()=>{if(!(N>0))return;const x='You are visitor No. '+N.toLocaleString('en-US'),e=document.getElementById('cr-st');if(e){let v=e.querySelector('em');if(!v){v=document.createElement('em');e.append(v)}if(v.textContent!==x)v.textContent=x}let h=document.getElementById('vis-no');if(!h){const a=document.querySelector('#p-home .hm-b');if(a){h=document.createElement('p');h.id='vis-no';a.after(h)}}if(h&&h.textContent!==x)h.textContent=x};
+const paint=()=>{if(!(N>0))return;const x='You are visitor No. '+N.toLocaleString('en-US'),e=document.getElementById('cr-st');if(e){let v=e.querySelector('em');if(!v){v=document.createElement('em');e.append(v)}if(v.textContent!==x)v.textContent=x}let h=document.getElementById('vis-no');if(!h){const a=document.getElementById('hm-ck')||document.querySelector('#p-home .hm-b');if(a){h=document.createElement('p');h.id='vis-no';a.after(h)}}if(h&&h.textContent!==x)h.textContent=x};
 try{N=+localStorage.getItem(K)||0}catch{}
 // 取得に失敗したら、間をあけて3回までやり直す
 const get=(k=0)=>fetch(U,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const v=j&&+j.value;if(!(v>0))throw 0;N=v;try{localStorage.setItem(K,v)}catch{}paint()}).catch(()=>{if(k<3)setTimeout(()=>get(k+1),3000*(k+1))});

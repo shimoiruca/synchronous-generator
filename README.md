@@ -51,6 +51,10 @@ python3 -m http.server 8000
 - [KaTeX](https://katex.org/) 0.16.11(MIT)
 - Google Fonts:BIZ UDPGothic、Zen Kaku Gothic New(SIL Open Font License)
 
+## 関連サイト
+
+- [保護リレー学習サイト](https://shimoiruca.github.io/protection-relay/)
+
 ## 利用について
 
 サイトは自由に閲覧できます。ライセンスは設定していないため、無断での再配布や改変はご遠慮ください。

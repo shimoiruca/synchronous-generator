@@ -676,5 +676,11 @@ const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab go
 </script>
 <script>{const t=()=>{let e=document.getElementById('cr-st');if(!e){const h=document.querySelector('header.top .snd');if(!h)return;e=document.createElement('div');e.id='cr-st';e.setAttribute('aria-hidden','true');e.innerHTML='G1 <b>50.00</b>Hz <i>●</i> <span></span>';h.after(e)}const d=new Date();e.querySelector('span').textContent=d.toTimeString().slice(0,8);e.querySelector('b').textContent=(50+Math.sin(d/2300)*.012+Math.sin(d/700)*.004).toFixed(2)};t();setInterval(t,1000);
 // 来訪者番号(GitHub Pagesのときだけ)。外部の無料カウンターで、ブラウザごとに1回だけ数える
-if(/\.github\.io$/.test(location.hostname)){const K='syncgen-visitor',show=n=>{const e=document.getElementById('cr-st');if(!e||!(n>0))return;let v=e.querySelector('em');if(!v){v=document.createElement('em');e.append(v)}v.textContent='You are visitor No. '+Number(n).toLocaleString('en-US')};let n=0;try{n=+localStorage.getItem(K)||0}catch{}if(n)show(n);else fetch('https://abacus.jasoncameron.dev/hit/shimoiruca-synchronous-generator/visitors').then(r=>r.ok?r.json():null).then(j=>{const v=j&&+j.value;if(v>0){try{localStorage.setItem(K,v)}catch{}show(v)}}).catch(()=>{})}}</script>
+if(/\.github\.io$/.test(location.hostname)){const K='syncgen-visitor',U='https://abacus.jasoncameron.dev/hit/shimoiruca-synchronous-generator/visitors';let N=0;
+// 時計の欄(広い画面)と、ホームのボタンの下(どの画面幅でも)に出す。見出しが作り直されても、毎秒付け直す
+const paint=()=>{if(!(N>0))return;const x='You are visitor No. '+N.toLocaleString('en-US'),e=document.getElementById('cr-st');if(e){let v=e.querySelector('em');if(!v){v=document.createElement('em');e.append(v)}if(v.textContent!==x)v.textContent=x}let h=document.getElementById('vis-no');if(!h){const a=document.querySelector('#p-home .hm-b');if(a){h=document.createElement('p');h.id='vis-no';a.after(h)}}if(h&&h.textContent!==x)h.textContent=x};
+try{N=+localStorage.getItem(K)||0}catch{}
+// 取得に失敗したら、間をあけて3回までやり直す
+const get=(k=0)=>fetch(U,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const v=j&&+j.value;if(!(v>0))throw 0;N=v;try{localStorage.setItem(K,v)}catch{}paint()}).catch(()=>{if(k<3)setTimeout(()=>get(k+1),3000*(k+1))});
+if(!N)get();paint();setInterval(paint,1000)}}</script>
 </body></html>

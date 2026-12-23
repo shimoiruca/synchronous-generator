@@ -663,7 +663,8 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <p class="note" style="grid-column:1/-1;max-width:none">寸法と行程は見やすいように変えた模式図です。油の送り方、サーボモータの位置、管の本数は、機種によって異なります。効率とカム曲線は概念的な値です。参考資料:<a href="https://www.jsme.or.jp/jsme-medwiki/09:1002292">カプラン水車(日本機械学会)</a>、<a href="https://patents.google.com/patent/US2701313A">同心管による圧油の供給(US2701313A)</a>、<a href="https://patents.google.com/patent/US3229771A/enExample">ピストンとクロスヘッド(US3229771A)</a></p></div></div>
 </section>
 <section class="page" id="p-pump" hidden><div class="band" id="pt-top"><div class="in" id="pt-in"></div></div></section>
-<section class="page" id="p-bearing" hidden><div class="band" id="bg-top"><div class="in" id="bg-in"></div></div></section>
+<section class="page" id="p-bearing" hidden><div class="band" id="bg-top"><div class="in" id="bg-in"></div></div>
+<div class="band" id="bq-top"><div class="in" id="bq-in"></div></div></section>
 </main>
 <footer class="band"><div class="in"><p>同期発電機（水力発電）の学習サイトは学習用の教材です。3Dモデルと計算は簡略化しています。試験の原文・解答は、一般財団法人電気技術者試験センターの公表資料を優先してください。</p></div></footer>
 
@@ -673,7 +674,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
 {const en=LANG==='en',both=['lib','kit3d','vaneflow','relief'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui vf3d gd pt bg cr pl explode stator winding rotor rwind inertia bh rd exciter brushless systems seq devno fault hammer relief tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui vf3d gd pt bg bq cr pl explode stator winding rotor rwind inertia bh rd exciter brushless systems seq devno fault hammer relief tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 <script>{const t=()=>{let e=document.getElementById('cr-st');if(!e){const h=document.querySelector('header.top .snd');if(!h)return;e=document.createElement('div');e.id='cr-st';e.setAttribute('aria-hidden','true');e.innerHTML='G1 <b>50.00</b>Hz <i>●</i> <span></span>';h.after(e)}const d=new Date();e.querySelector('span').textContent=d.toTimeString().slice(0,8);e.querySelector('b').textContent=(50+Math.sin(d/2300)*.012+Math.sin(d/700)*.004).toFixed(2)};t();setInterval(t,1000);
 // 来訪者番号(GitHub Pagesのときだけ)。外部の無料カウンターで、ブラウザごとに1回だけ数える

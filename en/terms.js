@@ -175,6 +175,14 @@ Shaft seal|shaft seal|bg-top|Stops water where the shaft passes the head cover
 Brakes (generator)|brake brakes|bg-top|Pressed on the brake ring from about 30% speed
 Jacks|jack jacking|bg-top|Lift the rotor
 Shaft runout|shaft runout vibration orbit|bg-top|Seen from displacement sensor orbits
+Pivot support|pivoted pad thrust bearing|bq-top|Each pad on a single pivot
+Equalizing links|leveling links equalizing thrust bearing|bq-top|Seesaws that equalize pad loads
+Spring bed|spring-supported spring mattress thrust bearing|bq-top|Pads resting on many springs
+Water-lubricated bearing|water lubricated guide bearing|bq-top|Lubricated by water instead of oil
+Carbon ring seal|segmented carbon ring shaft seal|bq-top|Pulled onto the shaft by garter springs
+Face seal|axial face mechanical seal|bq-top|Seals on a face across the shaft axis
+Gland packing|compression packing stuffing box|bq-top|Run with a small leak
+Electrical braking|electric brake short circuit|bq-top|Stops by copper loss in a shorted winding
 Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
 Main transformer|main transformer step-up|mc-top|Raises generator voltage to transmission voltage
 Phase-reversing disconnector|phase reversing disconnector|mc-top|Swaps phase sequence for pumping

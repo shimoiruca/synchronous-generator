@@ -331,3 +331,5 @@ html .tag.core b{color:#d2b8ff;text-shadow:0 0 6px #c9a6ff77}
 .rd-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0}.rd-leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .dk[data-p=runner][data-gi="2"] #fb{display:none!important}
 #vz-st{position:absolute;inset:0}#vz-st[hidden]{display:none}.vz-sw{margin-bottom:8px}.vz-lg{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}.vz-lg i{width:150px;height:10px;border-radius:3px;background:linear-gradient(90deg,#2f6bd8,#52e0c8,#fff25a,#ff5a2a)}.vz-lg span:first-child{font-weight:700}
+
+.rd-maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0 4px}.rd-maps figure{margin:0}.rd-maps figcaption{font-size:13.5px;font-weight:700;margin-bottom:2px}

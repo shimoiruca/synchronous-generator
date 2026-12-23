@@ -149,7 +149,7 @@ V曲線|ぶいきょくせん|t-vcurve|励磁と電機子電流
 零相電圧|れいそうでんあつ|fault|器具番号64
 ロータリ弁|ろーたりべん|valve|高落差向け
 ロックアウト|ろっくあうと|fault|器具番号86`.split('\n').map(l=>{const[n,r,h,t]=l.split('|');return{n:n.replace('グランド(GV)開度','GV開度'),r,h,t}}).sort((a,b)=>a.r.localeCompare(b.r,'ja'));
-const PN={model:'3Dモデル',stator:'固定子',rotor:'回転子',exciter:'励磁装置',theory:'理論と特性',simulator:'励磁・GOV',sequence:'運転',oilunit:'圧油装置',fault:'事故・保護',runner:'ランナ形状',gate:'ガイドベーン',valve:'入口弁',kaplan:'可変翼',exam:'電験問題'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
+const PN={model:'3Dモデル',stator:'固定子',rotor:'回転子',exciter:'励磁装置',theory:'理論と特性',simulator:'励磁・GOV',sequence:'運転',oilunit:'圧油装置',fault:'事故・保護',runner:'ランナ形状',gate:'ガイドベーン',valve:'入口弁',kaplan:'可変翼',pump:'揚水発電',exam:'電験問題'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
 const kana=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function draw(){const q=kana($('ix-i').value.trim()),L=T.filter(t=>!q||kana(t.n+t.r+t.t).includes(q));$('ix-l').innerHTML=L.map(t=>`<a href="#${t.h}"><b>${t.n}</b><span>${t.t}</span><small>${pg(t.h)}</small></a>`).join('')||'<p>当てはまる用語がありません。短い言葉で試してください。</p>'}
 $('ix-b').onclick=()=>{$('ix-i').value='';draw();dl.showModal();$('ix-i').focus()};$('ix-i').oninput=draw;$('ix-x').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close();const a=e.target.closest('a');if(a){dl.close();if(a.hash===location.hash)route()}};

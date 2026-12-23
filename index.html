@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header class="top"><div class="in"><a class="hb" href="#home"><b>同期発電機<i>（水力発電）</i><span>の学習室</span></b></a><button id="lang" class="ixb" lang="en">English</button><button id="ix-b" class="ixb">索引</button><span class="snd"><button id="snd" aria-pressed="false" aria-label="効果音">音 切</button><input type="range" id="snd-vol" min="5" max="100" aria-label="音量" hidden></span><nav aria-label="ページ">
-<a href="#home">ホーム</a><a href="#model">3Dモデル</a><a href="#stator">固定子</a><a href="#rotor">回転子</a><a href="#exciter">励磁装置</a><a href="#theory">理論<span>と特性</span></a><a href="#simulator"><span>励磁・GOV</span><em>制御</em></a><a href="#sequence">運転</a><a href="#oilunit">圧油装置</a><a href="#fault">事故<span>・保護</span></a><a href="#runner">ランナ</a><a href="#gate">案内羽根</a><a href="#valve">入口弁</a><a href="#kaplan">可変翼</a><a href="#exam">電験<span>問題</span></a></nav></div></header>
+<a href="#home">ホーム</a><a href="#model">3Dモデル</a><a href="#stator">固定子</a><a href="#rotor">回転子</a><a href="#exciter">励磁装置</a><a href="#theory">理論<span>と特性</span></a><a href="#simulator"><span>励磁・GOV</span><em>制御</em></a><a href="#sequence">運転</a><a href="#oilunit">圧油装置</a><a href="#fault">事故<span>・保護</span></a><a href="#runner">ランナ</a><a href="#gate">案内羽根</a><a href="#valve">入口弁</a><a href="#kaplan">可変翼</a><a href="#pump">揚水</a><a href="#exam">電験<span>問題</span></a></nav></div></header>
 
 <dialog id="ix" aria-label="用語の索引"><div class="ixh"><input type="text" id="ix-i" placeholder="用語を入力(ひらがなも可)" aria-label="用語を探す" autocomplete="off"><button id="ix-x">閉じる</button></div><div id="ix-l"></div></dialog>
 <main>
@@ -662,6 +662,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div><h2>保守と異常時の要点</h2><table><tbody><tr><th>羽根軸のシール</th><td>ハブ内の油が川へ漏れるのを防ぎ、水の浸入も防ぐ。油に水が混じると白く濁る(混入検出は68)</td></tr><tr><th>ハブ内の油圧</th><td>潤滑油を外の水圧より少し高く保ち、水が入りにくくする方式がある</td></tr><tr><th>油を使わない方式</th><td>水潤滑の軸受や電動の操作機構を使い、油の流出をなくす方式もある</td></tr><tr><th>すき間の漏れ</th><td>ブッシュが摩耗すると漏れが増え、動きが遅くなる。圧油ポンプの補給回数が増えるのが目安になる</td></tr><tr><th>協調のずれ</th><td>効率が下がり、振動やキャビテーションが増える。羽根が開いたままガイドベーンだけ閉じると、水の力の向きが変わることにも注意する</td></tr></tbody></table></div>
 <p class="note" style="grid-column:1/-1;max-width:none">寸法と行程は見やすいように変えた模式図です。油の送り方、サーボモータの位置、管の本数は、機種によって異なります。効率とカム曲線は概念的な値です。参考資料:<a href="https://www.jsme.or.jp/jsme-medwiki/09:1002292">カプラン水車(日本機械学会)</a>、<a href="https://patents.google.com/patent/US2701313A">同心管による圧油の供給(US2701313A)</a>、<a href="https://patents.google.com/patent/US3229771A/enExample">ピストンとクロスヘッド(US3229771A)</a></p></div></div>
 </section>
+<section class="page" id="p-pump" hidden><div class="band" id="pt-top"><div class="in" id="pt-in"></div></div></section>
 </main>
 <footer class="band"><div class="in"><p>同期発電機（水力発電）の学習室は学習用の教材です。3Dモデルと計算は簡略化しています。試験の原文・解答は、一般財団法人電気技術者試験センターの公表資料を優先してください。</p></div></footer>
 
@@ -671,7 +672,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
 {const en=LANG==='en',both=['lib','kit3d','vaneflow','relief'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui vf3d gd explode stator winding rotor rwind inertia bh rd exciter brushless systems seq devno fault hammer relief tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gov3d react valve valve3d kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui vf3d gd pt explode stator winding rotor rwind inertia bh rd exciter brushless systems seq devno fault hammer relief tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 <script>{const t=()=>{let e=document.getElementById('cr-st');if(!e){const h=document.querySelector('header.top .snd');if(!h)return;e=document.createElement('div');e.id='cr-st';e.setAttribute('aria-hidden','true');e.innerHTML='G1 <b>50.00</b>Hz <i>●</i> <span></span>';h.after(e)}const d=new Date();e.querySelector('span').textContent=d.toTimeString().slice(0,8);e.querySelector('b').textContent=(50+Math.sin(d/2300)*.012+Math.sin(d/700)*.004).toFixed(2)};t();setInterval(t,1000);
 // 来訪者番号(GitHub Pagesのときだけ)。外部の無料カウンターで、ブラウザごとに1回だけ数える

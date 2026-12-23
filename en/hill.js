@@ -19,6 +19,7 @@ function chart(sv,T,o){const w=Math.max(230,sv.clientWidth),h=window.plotH?.(sv)
 function draw(){const h=+$('h-h').value/100,q=+$('h-q').value/100,hs=+$('h-s').value,T=TY[ty],n=1/Math.sqrt(h),H=T.H*h,sg=(10.33-.24-hs)/H,sc=T.s(q),Z=(ty==='f'?ZF:ZK),on=Z.filter(z=>z[0]!=='Blade tip gap'&&z[4](n,q));
  $('h-h-v').textContent=(h*100).toFixed(0)+'% ('+H.toFixed(0)+' m)';$('h-q-v').textContent=(q*100).toFixed(0)+'%';$('h-s-v').textContent=(hs<0?'−':'')+Math.abs(hs).toFixed(1)+' m';
  $('h-pick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ty));$('h-x').innerHTML=`<b>${T.n}</b>: ${T.x}`;
+ if(PD.open)pop(n,q);
  if(cur!=='model'||!$('h-big').clientWidth)return;
  for(const k in TY){chart($('h-'+k),TY[k],{h:190,n,q});$('he-'+k).textContent=eta(TY[k],n,q)>40?eta(TY[k],n,q).toFixed(0)+'%':'Drops sharply'}
  chart($('h-big'),T,{h:400,n,q,big:1});const top=ty==='f'?.16:1.2;
@@ -26,4 +27,9 @@ function draw(){const h=+$('h-h').value/100,q=+$('h-q').value/100,hs=+$('h-s').v
  $('h-r').innerHTML=[['Plant σ',sg.toFixed(3)],['Critical σc',sc.toFixed(3)],['Result',sg>sc*1.15?'Unlikely':sg>sc?'Little margin':'Likely'],['Efficiency (concept)',eta(T,n,q).toFixed(0)+'%']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
  $('h-say').textContent=on.length?'Operating point now: '+on.map(z=>`${z[0]} (${z[3]})`).join(', '):'The operating point is outside the characteristic cavitation regions.'}
 $('h-pick').onclick=e=>{const b=e.target.closest('button');if(b){ty=b.dataset.k;$('h-s').value=TY[ty].hs;draw()}};['h-h','h-q','h-s'].forEach(i=>$(i).oninput=draw);addEventListener('resize',draw);document.fonts?.ready.then(draw);
-window.__h={ty:k=>{ty=k;$('h-s').value=TY[k].hs;draw()}}}
+const mk=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild},PD=mk('<dialog id="h-pd" aria-label="Show the hill chart large"><div class="one-h"><b></b><button type="button">Close</button></div><div class="h-pw"><svg id="h-pop" role="img" aria-label="Iso-efficiency curves and cavitation regions"></svg></div><p class="h-pn">Vertical: flow [%]  Horizontal: unit speed n₁₁  Red dot: current operating point</p></dialog>');document.body.append(PD);
+function pop(n,q){const T=TY[ty],sv=$('h-pop'),w=sv.parentElement.clientWidth;PD.querySelector('b').textContent='Hill chart ('+T.n+')';sv.style.width=w+'px';chart(sv,T,{h:Math.round(Math.max(260,w<600?Math.min(w*1.05,innerHeight*.78-110):Math.min(w*.7,innerHeight*.86-110))),n,q,big:1})}
+const open=()=>{if(PD.open)return;PD.showModal();draw()};PD.querySelector('button').onclick=()=>PD.close();PD.onclick=e=>{if(e.target===PD)PD.close()};
+{const sv=$('h-big');sv.setAttribute('tabindex','0');sv.style.cursor='zoom-in';sv.setAttribute('aria-label','Efficiency hill chart and cavitation zones (press to enlarge)');sv.onclick=open;sv.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ const b=mk('<button type="button" class="h-zb" aria-label="Show the hill chart large">⤢ Enlarge</button>');b.onclick=open;const put=()=>{const p=sv.parentElement;if(p&&b.parentElement!==p){p.style.position=p.style.position||'relative';p.append(b)}};put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true})}
+window.__h={ty:k=>{ty=k;$('h-s').value=TY[k].hs;draw()},open}}

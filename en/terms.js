@@ -11,6 +11,10 @@ Chain winding|chain winding|wd-top|Equal coils in every other slot
 Short-pitch winding|short pitch winding|wd-top|Narrower coils reduce harmonics
 Pole connection|pole connection|wd-top|Links the coil groups of the poles
 Developed view|developed view|wd-top|The winding laid out flat
+Sediment erosion|sediment erosion silt|rd-top|Sand in the flow wearing metal
+Cavitation erosion|cavitation erosion pitting|rd-top|Pits from collapsing bubbles
+Suction height|suction height hs draft head|rd-top|Runner height above tailwater
+Sprayed coating (HVOF)|hvof coating|rd-top|Hard powder sprayed at high speed
 Balance holes|balance holes|bh-top|Holes releasing water above the runner to the outlet
 Balance pipe|balance pipe|bh-top|Pipe from head cover to draft tube
 Hydraulic thrust|hydraulic thrust|bh-top|Axial water force on the runner

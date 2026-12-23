@@ -328,3 +328,5 @@ html .tag.core b{color:#d2b8ff;text-shadow:0 0 6px #c9a6ff77}
 @media(max-width:600px) and (prefers-reduced-motion:reduce){#one-l,#one-t{transition:none}}
 .bh-bar{display:grid;gap:6px;margin:10px 0}.bh-bar div{display:grid;grid-template-columns:7.5em 1fr;align-items:center;gap:8px;font-size:13.5px}.bh-bar i{display:block;height:16px;border-radius:3px;background:#7c8f98;position:relative;transition:width .3s}.bh-bar div+div i{background:var(--red)}.bh-bar i::after{content:attr(data-v);position:absolute;left:calc(100% + 6px);top:-2px;white-space:nowrap;font-style:normal;font-size:13px;color:var(--ink)}
 .dk[data-p=runner][data-gi="1"] #fb{display:none!important}
+.rd-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0}.rd-leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.dk[data-p=runner][data-gi="2"] #fb{display:none!important}

@@ -10,7 +10,7 @@ $('vz-3').onclick=()=>{on3=true;show()};$('vz-2').onclick=()=>{on3=false;show()}
 const ang=(x,y)=>Math.atan2(y,x);
 function make(){if(k||!window.__vf?.S||box.clientWidth<50||box.clientHeight<50)return;
  const V=[['全体',[0,0,0],10.5,[-.25,.75,1],1.05],['上から',[0,0,0],9.6,[0,1,.05],1.02],['羽根の間',[2.1,0,-1.6],4.4,[.35,.5,1],1.1],['横から',[0,0,0],9,[-.15,.12,1],1.05]];
- const LB=[['ステーベーン(固定)',()=>pos('s'),[0,1,2,3],()=>''],['ガイドベーン(可動)',()=>pos('g'),[0,1,2,3],()=>'開度 '+Math.round(window.__vf.gv*100)+'%'],['ガイドベーンの軸',()=>pos('a'),[0,2,3],()=>''],['上のリング',()=>[-2.6,.62,1.9],[0,3],()=>''],['下のリング',()=>[-3.3,-.6,.8],[0,3],()=>''],['ランナ',()=>[0,.2,1.2],[0,1,3],()=>''],['渦巻ケーシングから',()=>[3.9,0,1.6],[0,1],()=>''],['ランナへ',()=>[1.2,-.1,-1.2],[1,2],()=>'']];
+ const LB=[['ステーベーン(固定)',()=>pos('s'),[0,1,2,3],()=>''],['ガイドベーン(可動)',()=>pos('g'),[0,1,2,3],()=>'開度 '+Math.round(window.__vf.gv*100)+'%'],['ガイドベーンの軸',()=>pos('a'),[0,2,3],()=>''],['上のリング',()=>[-2.6,.62,1.9],[0,3],()=>''],['下のリング',()=>[-3.3,-.6,.8],[0,3],()=>''],['ランナ',()=>[0,.2,1.2],[0,1,3],()=>Math.round(window.__vf.n*250)+' min⁻¹'],['渦巻ケーシングから',()=>[3.9,0,1.6],[0,1],()=>''],['ランナへ',()=>[1.2,-.1,-1.2],[1,2],()=>'']];
  k=K3('vz','gate',V,LB);if(!k)return;const{T,mt,mesh,lat,grp,lin}=k;
  const HB=.42,ring=mt(0x3f5560,.4,.55),top=mt(0x7d97a0,.45,.45,{transparent:true,opacity:.12,depthWrite:false,side:T.DoubleSide}),sv=mt(0x9aa6a8,.55,.35),gv=mt(0xe2902f,.4,.4),sh=mt(0xcfd8d8,.65,.28),rn=mt(0x8a6a2a,.5,.45);
  lat([[1.75,-HB],[4.1,-HB],[4.1,-HB-.16],[1.75,-HB-.16]],ring,k.scene);lat([[1.75,HB],[4.1,HB],[4.1,HB+.16],[1.75,HB+.16]],top,k.scene,null,60,240);
@@ -30,9 +30,11 @@ function make(){if(k||!window.__vf?.S||box.clientWidth<50||box.clientHeight<50)r
  const NP=1800,pts=k.pts(NP,.16),PR=new Float32Array(NP*3),o=[0,0],c0=new T.Color(0x2f6bd8),c1=new T.Color(0x52e0c8),c2=new T.Color(0xfff25a),c3=new T.Color(0xff5a2a),cc=new T.Color();
  const seed=i=>{PR[i*3]=3.75+Math.random()*.04;PR[i*3+1]=Math.random()*Math.PI*2;PR[i*3+2]=(Math.random()*2-1)*HB*.85};for(let i=0;i<NP;i++){seed(i);PR[i*3]=1.78+Math.random()*1.97}
  const col=v=>{const t=Math.max(0,Math.min(1,v));return t<.33?cc.copy(c0).lerp(c1,t/.33):t<.66?cc.copy(c1).lerp(c2,(t-.33)/.33):cc.copy(c2).lerp(c3,(t-.66)/.34)};
- const upd=dt=>{const f=window.__vf;if(!f?.F)return;if(f.S!==ver)rebuild();R.rotation.y-=dt*.6;const h=Math.min(dt,.05)*.55;for(let i=0;i<NP;i++){let r=PR[i*3],a=PR[i*3+1];f.smp(r,a,o);const cr=o[0]/r,ct=o[1]/r;r+=h*cr;a+=h*ct/r;if(r<1.76||!isFinite(r)){seed(i);continue}PR[i*3]=r;PR[i*3+1]=a;const sp=Math.hypot(cr,ct);pts.put(i,r*Math.cos(a),PR[i*3+2],-r*Math.sin(a),col((sp-.25)/1.1))}pts.up()};
+ const upd=dt=>{const f=window.__vf;if(!f?.F)return;if(f.S!==ver)rebuild();f.spin();R.rotation.y-=dt*.6*f.n;const fq=f.qf,h=Math.min(dt,.05)*.55*fq;for(let i=0;i<NP;i++){let r=PR[i*3],a=PR[i*3+1];f.smp(r,a,o);const cr=o[0]/r,ct=o[1]/r;r+=h*cr;a+=h*ct/r;if(r<1.76||!isFinite(r)){seed(i);continue}PR[i*3]=r;PR[i*3+1]=a;const sp=Math.hypot(cr,ct)*fq;pts.put(i,r*Math.cos(a),PR[i*3+2],-r*Math.sin(a),col((sp-.25)/1.1))}pts.up()};
  const SR=[[3.36,3.8],[2.64,3.36],[2.46,2.72],[1.99,2.5],[1.8,2.02],[1.74,1.9]],hm=new T.MeshBasicMaterial({color:0xff6a3a,transparent:true,opacity:.45,side:T.DoubleSide,depthWrite:false,toneMapped:false});let hl=null,hs=-2;
  const hlu=()=>{const s=window.__vf.q?.().st??-1;if(s===hs)return;hs=s;if(hl){hl.geometry.dispose();k.scene.remove(hl);hl=null}if(s>=0&&SR[s]){const[a,b]=SR[s];hl=mesh(new T.RingGeometry(a,b,96),hm,k.scene);hl.rotation.x=-Math.PI/2;hl.position.y=-HB+.01}if(still)k.snap()};
  rebuild();k.start(dt=>{upd(dt);hlu()});window.__vz={k}}
 // 案内羽根のページが開いたら、3Dを作る
-const o=onShow.gate;onShow.gate=()=>{o?.();if(on3){setTimeout(()=>{make();k?.run()},50)}};new ResizeObserver(()=>{if(cur==='gate'&&on3&&!k)make()}).observe(box);show()}
+const o=onShow.gate;onShow.gate=()=>{o?.();if(on3){setTimeout(()=>{make();k?.run()},50)}};new ResizeObserver(()=>{if(cur==='gate'&&on3&&!k){make();k?.run()}}).observe(box);
+// 動きを減らす設定では毎コマの更新がないので、操作のたびに描き直す
+if(still)$('p-gate').addEventListener('input',()=>setTimeout(()=>{if(k&&on3)k.snap()},260));show()}

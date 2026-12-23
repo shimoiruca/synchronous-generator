@@ -148,8 +148,45 @@ V曲線|ぶいきょくせん|t-vcurve|励磁と電機子電流
 励磁用変圧器|れいじようへんあつき|exciter|整流器に合う電圧へ下げる
 零相電圧|れいそうでんあつ|fault|器具番号64
 ロータリ弁|ろーたりべん|valve|高落差向け
+サイドギャップ|さいどぎゃっぷ|gd-top|羽根の上下の端面のすき間
+端面すき間|たんめんすきま|gd-top|サイドギャップ
+調整ナット(ガイドベーン)|ちょうせいなっと|gd-top|羽根を吊って高さを決める
+調整シム|ちょうせいしむ|gd-top|つばの下に重ねて高さを決める
+立ち合いすき間|たちあいすきま|gd-top|閉じたときの羽根どうし
+摩耗板|まもうばん|gd-top|フェーシングプレート
+締め込み|しめこみ|gd-top|全閉後にサーボモータで押し付ける
+翼間渦|よくかんうず|rd-top|部分負荷で羽根の間に立つ渦
+バランスホール出口の壊食|ばらんすほーるでぐちのかいしょく|rd-top|クラウン下面の穴の周り
+揚水発電|ようすいはつでん|pt-top|上下の池で電気をためる
+ポンプ水車|ぽんぷすいしゃ|pt-top|水車にもポンプにもなる
+発電電動機|はつでんでんどうき|pt-top|発電機にも電動機にもなる
+水面押し下げ|すいめんおしさげ|pt-top|圧縮空気でランナ室の水を下げる
+調相運転|ちょうそううんてん|pt-top|空気の中で回り無効電力を調整
+サイリスタ始動|さいりすたしどう|pt-top|周波数を上げながら加速する
+同期始動|どうきしどう|pt-top|別の発電機と一緒に加速する
+可変速揚水|かへんそくようすい|pt-top|揚水中も入力を調整できる
+二次励磁|にじれいじ|pt-top|回転子に低周波の交流を流す
+総合効率(揚水)|そうごうこうりつ|pt-top|くみ上げてから発電するまで
+圧縮空気槽|あっしゅくくうきそう|pt-top|押し下げ用の空気をためる
+スラスト軸受|すらすとじくうけ|bg-top|重さと水圧スラストを受ける
+ガイド軸受|がいどじくうけ|bg-top|軸の横の振れを抑える
+パッド(軸受)|ぱっど|bg-top|傾いて油膜を作る
+高圧給油|こうあつきゅうゆ|bg-top|起動のときにカラーを浮かせる
+主軸封水装置|しゅじくふうすいそうち|bg-top|主軸が上カバーを貫く所の水止め
+ブレーキ(発電機)|ぶれーき|bg-top|定格の約3割から制動環に押し当てる
+ジャッキ|じゃっき|bg-top|回転子を持ち上げる
+軸振れ|じくぶれ|bg-top|変位センサの軌跡で見る
+単線結線図|たんせんけっせんず|mc-top|主回路を1本の線で表す
+主変圧器|しゅへんあつき|mc-top|発電機の電圧を送電の電圧へ上げる
+相反転断路器|そうはんてんだんろき|mc-top|揚水のために相の順を入れ替える
+差動保護|さどうほご|mc-top|範囲の両端の電流を比べる
+ペルトン水車|ぺるとんすいしゃ|pw-top|噴流でバケットを打つ高落差用
+衝動水車|しょうどうすいしゃ|pw-top|噴流の速さだけを使う
+ニードル弁|にーどるべん|pw-top|噴流の太さを変える
+デフレクタ|でふれくた|pw-top|負荷遮断で噴流をそらす
+バケット|ばけっと|pw-top|噴流を2つに分けて折り返す
 ロックアウト|ろっくあうと|fault|器具番号86`.split('\n').map(l=>{const[n,r,h,t]=l.split('|');return{n:n.replace('グランド(GV)開度','GV開度'),r,h,t}}).sort((a,b)=>a.r.localeCompare(b.r,'ja'));
-const PN={model:'3Dモデル',stator:'固定子',rotor:'回転子',exciter:'励磁装置',theory:'理論と特性',simulator:'励磁・GOV',sequence:'運転',oilunit:'圧油装置',fault:'事故・保護',runner:'ランナ形状',gate:'ガイドベーン',valve:'入口弁',kaplan:'可変翼',pump:'揚水発電',exam:'電験問題'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
+const PN={model:'3Dモデル',stator:'固定子',rotor:'回転子',exciter:'励磁装置',theory:'理論と特性',simulator:'励磁・GOV',sequence:'運転',oilunit:'圧油装置',fault:'事故・保護',runner:'ランナ形状',gate:'ガイドベーン',valve:'入口弁',kaplan:'可変翼',pump:'揚水発電',bearing:'軸受',exam:'電験問題'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
 const kana=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function draw(){const q=kana($('ix-i').value.trim()),L=T.filter(t=>!q||kana(t.n+t.r+t.t).includes(q));$('ix-l').innerHTML=L.map(t=>`<a href="#${t.h}"><b>${t.n}</b><span>${t.t}</span><small>${pg(t.h)}</small></a>`).join('')||'<p>当てはまる用語がありません。短い言葉で試してください。</p>'}
 $('ix-b').onclick=()=>{$('ix-i').value='';draw();dl.showModal();$('ix-i').focus()};$('ix-i').oninput=draw;$('ix-x').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close();const a=e.target.closest('a');if(a){dl.close();if(a.hash===location.hash)route()}};

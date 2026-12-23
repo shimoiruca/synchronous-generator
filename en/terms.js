@@ -147,8 +147,45 @@ Exciter|exciter|exciter|Makes DC and sends it to the field
 Excitation transformer|excitation transformer|exciter|Lowers voltage for the rectifier
 Zero-sequence voltage|zero-sequence voltage|fault|Device number 64
 Rotary valve|rotary valve|valve|For high head
+Side gap|side gap end clearance|gd-top|Gap at the top and bottom vane ends
+End clearance|end clearance side gap|gd-top|Side gap
+Adjusting nut (guide vane)|adjusting nut vane height|gd-top|Hangs the vane and sets its height
+Adjusting shims|adjusting shims collar|gd-top|Stacked under a collar to set the height
+Contact gap|contact gap vane closing|gd-top|Between vanes when closed
+Facing plate|facing plate wear plate|gd-top|Plate facing the vane ends
+Squeeze|squeeze servomotor closing|gd-top|Servomotor pushes on after full closing
+Inter-blade vortex|inter-blade vortex part load|rd-top|Vortex between blades at part load
+Balance hole outlet erosion|balance hole outlet cavitation erosion|rd-top|Around the holes under the crown
+Pumped storage|pumped storage hydro|pt-top|Stores power between two ponds
+Pump-turbine|pump-turbine reversible|pt-top|Works as turbine and pump
+Generator-motor|generator-motor motor generator|pt-top|Works as generator and motor
+Water level depression|water level depression compressed air|pt-top|Compressed air lowers the water in the runner chamber
+Synchronous condenser mode|synchronous condenser mode|pt-top|Spins in air to adjust reactive power
+Thyristor starting|thyristor starting static frequency converter SFC|pt-top|Accelerates while raising frequency
+Back-to-back starting|back-to-back starting|pt-top|Accelerated together with another generator
+Variable-speed pumped storage|variable speed pumped storage|pt-top|Input adjustable while pumping
+Doubly fed (secondary excitation)|doubly fed secondary excitation|pt-top|Low-frequency AC fed to the rotor
+Overall efficiency (pumped storage)|overall efficiency pumped storage|pt-top|From pumping up to generating
+Compressed air receiver|compressed air receiver tank|pt-top|Stores air for depression
+Thrust bearing|thrust bearing|bg-top|Carries weight and hydraulic thrust
+Guide bearing|guide bearing|bg-top|Limits sideways shaft movement
+Pad (bearing)|pad tilting pad|bg-top|Tilts to form an oil film
+High-pressure oil lift|high pressure oil lift lifter|bg-top|Floats the collar when starting
+Shaft seal|shaft seal|bg-top|Stops water where the shaft passes the head cover
+Brakes (generator)|brake brakes|bg-top|Pressed on the brake ring from about 30% speed
+Jacks|jack jacking|bg-top|Lift the rotor
+Shaft runout|shaft runout vibration orbit|bg-top|Seen from displacement sensor orbits
+Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
+Main transformer|main transformer step-up|mc-top|Raises generator voltage to transmission voltage
+Phase-reversing disconnector|phase reversing disconnector|mc-top|Swaps phase sequence for pumping
+Differential protection|differential protection 87|mc-top|Compares currents at both ends of a zone
+Pelton turbine|pelton turbine|pw-top|High-head turbine with jets on buckets
+Impulse turbine|impulse turbine|pw-top|Uses only jet speed
+Needle valve|needle valve spear|pw-top|Changes the jet diameter
+Deflector|deflector jet|pw-top|Diverts the jet on load rejection
+Bucket|bucket pelton|pw-top|Splits and turns back the jet
 Lockout|lockout|fault|Device number 86`.split('\n').map(l=>{const[n,r,h,t]=l.split('|');return{n:n.replace('Guide vane (GV) opening','GV opening'),r,h,t}}).sort((a,b)=>a.r.localeCompare(b.r,'ja'));
-const PN={model:'3D model',stator:'Stator',rotor:'Rotor',exciter:'Exciter',theory:'Theory and characteristics',simulator:'Excitation, GOV',sequence:'Operation',oilunit:'Oil pressure unit',fault:'Faults and protection',runner:'Runner shape',gate:'Guide vanes',valve:'Inlet valve',kaplan:'Adjustable blades',pump:'Pumped storage',exam:'Exam practice'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
+const PN={model:'3D model',stator:'Stator',rotor:'Rotor',exciter:'Exciter',theory:'Theory and characteristics',simulator:'Excitation, GOV',sequence:'Operation',oilunit:'Oil pressure unit',fault:'Faults and protection',runner:'Runner shape',gate:'Guide vanes',valve:'Inlet valve',kaplan:'Adjustable blades',pump:'Pumped storage',bearing:'Bearing',exam:'Exam practice'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
 const kana=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function draw(){const q=kana($('ix-i').value.trim()),L=T.filter(t=>!q||kana(t.n+t.r+t.t).includes(q));$('ix-l').innerHTML=L.map(t=>`<a href="#${t.h}"><b>${t.n}</b><span>${t.t}</span><small>${pg(t.h)}</small></a>`).join('')||'<p>No matching term. Try a shorter word.</p>'}
 $('ix-b').onclick=()=>{$('ix-i').value='';draw();dl.showModal();$('ix-i').focus()};$('ix-i').oninput=draw;$('ix-x').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close();const a=e.target.closest('a');if(a){dl.close();if(a.hash===location.hash)route()}};

@@ -183,6 +183,16 @@ Carbon ring seal|segmented carbon ring shaft seal|bq-top|Pulled onto the shaft b
 Face seal|axial face mechanical seal|bq-top|Seals on a face across the shaft axis
 Gland packing|compression packing stuffing box|bq-top|Run with a small leak
 Electrical braking|electric brake short circuit|bq-top|Stops by copper loss in a shorted winding
+Thermal class|insulation thermal class B F|cl-top|Classes of maximum insulation temperature (B, F)
+Insulation resistance|IR megger|di-top|Winding-to-ground resistance measured with DC
+Polarization index|PI|di-top|Ratio of 10-minute to 1-minute insulation resistance
+Dissipation factor|tan delta tip-up|di-top|tanδ, the fraction of loss in the insulation
+Partial discharge|PD|di-top|Small discharges in gaps in the insulation
+Bulb turbine|horizontal low head|bu-top|Horizontal turbine with the generator in a bulb in the passage
+Pit turbine|gearbox low head|bu-top|Horizontal low-head turbine with a speed-raising gearbox
+Turbine selection|choosing turbine type head flow|ts-a|Choosing the type from head, flow and specific speed
+Patrol|daily inspection checklist|ck-top|Walk-round checks during operation
+Alarm response|alarm practice|al-top|Practice in checking after an alarm
 Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
 Main transformer|main transformer step-up|mc-top|Raises generator voltage to transmission voltage
 Phase-reversing disconnector|phase reversing disconnector|mc-top|Swaps phase sequence for pumping

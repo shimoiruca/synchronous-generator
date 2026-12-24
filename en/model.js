@@ -23,8 +23,8 @@ const LEVELS=[
 
 $('path').innerHTML=[
  ['Penstock','Water from a height arrives with pressure and velocity. $P=9.8QH\\eta$ [kW]','M2 12H198M2 46H198M24 29H74l-9-6m9 6l-9 6M110 29h50l-9-6m9 6l-9 6'],
- ['Turbine','The blades turn the water, and the reaction turns the shaft. $T=P/\\omega$','M100 29m-25 0a25 25 0 1 0 50 0a25 25 0 1 0-50 0M100 29q4-16 18-18M100 29q16 4 18 18M100 29q-4 16-18 18M100 29q-16-4-18-18'],
- ['Rotor','The DC-excited poles turn and make a rotating field. $N_s=120f/p$','M100 29m-25 0a25 25 0 1 0 50 0a25 25 0 1 0-50 0M94 4h12v12H94zM94 42h12v12H94zM75 23h12v12H75zM113 23h12v12h-12z'],
+ ['Turbine','The blades turn the water, and the reaction turns the shaft. $T=\\dfrac{P}{\\omega}$','M100 29m-25 0a25 25 0 1 0 50 0a25 25 0 1 0-50 0M100 29q4-16 18-18M100 29q16 4 18 18M100 29q-4 16-18 18M100 29q-16-4-18-18'],
+ ['Rotor','The DC-excited poles turn and make a rotating field. $N_s=\\dfrac{120f}{p}$','M100 29m-25 0a25 25 0 1 0 50 0a25 25 0 1 0-50 0M94 4h12v12H94zM94 42h12v12H94zM75 23h12v12H75zM113 23h12v12h-12z'],
  ['Stator','Three-phase voltages 120° apart appear in the winding. $E_0=4.44k_wfn\\phi$',['0','120','240'].map(p=>'M'+range(4,196,48,x=>x.toFixed(0)+' '+(29-22*Math.sin(x/96*2*Math.PI-p*RAD)).toFixed(1)).join('L')).join('')]
 ].map(([n,t,d])=>`<div><svg viewBox="0 0 200 58" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--cu)" stroke-width="2.5"/></svg><b>${n}</b><p>${tex(t)}</p></div>`).join('');
 

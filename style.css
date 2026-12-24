@@ -340,3 +340,4 @@ html .tag.core b{color:#d2b8ff;text-shadow:0 0 6px #c9a6ff77}
 #hm-ck{margin:10px 0 0;font:500 14px/1.4 var(--mono);color:var(--sub);font-variant-numeric:tabular-nums}#hm-ck+#vis-no{margin-top:2px}
 
 #h-pd{width:min(900px,96vw);max-width:none;max-height:94dvh;border:1px solid #2a4258;border-radius:10px;padding:0;background:var(--pane);color:var(--ink);box-shadow:0 20px 60px #000c}#h-pd::backdrop{background:#000a}#h-pd .h-pw{padding:4px 12px 0}#h-pd svg{display:block}#h-pd .h-pn{margin:2px 14px 12px;font-size:13px;color:var(--sub)}.h-zb{position:absolute;top:4px;right:6px;z-index:2;min-height:30px;padding:2px 9px;font-size:12.5px;border-radius:6px;background:var(--pane);color:var(--ink);border:1px solid var(--line);opacity:.92}
+ul.ck{list-style:none;padding:0;margin:6px 0}ul.ck li{padding:6px 0;border-bottom:1px solid var(--line)}ul.ck input{width:18px;height:18px;vertical-align:-3px;margin-right:6px}

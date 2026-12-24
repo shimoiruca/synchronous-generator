@@ -207,6 +207,19 @@ Load rejection test|load rejection|lr-top|Cutting load to check speed and pressu
 Third harmonic|third harmonic|gf-top|Used to detect ground faults near the neutral
 100% ground fault protection|100% stator ground fault|gf-top|Protecting the whole winding with fundamental and third harmonic
 Drying out|drying run|kd-top|Warming a damp winding to restore insulation resistance
+Overexcitation limiter|OEL|xl-top|Limiter that keeps field current from getting too large
+Underexcitation limiter|UEL MEL|xl-top|Limiter that keeps the machine from absorbing too much leading reactive power
+V/Hz limiter|volts per hertz|xl-top|Keeps the voltage-to-frequency ratio and prevents core saturation
+Load frequency control|LFC AGC|fc-top|LFC; the dispatch center computes and corrects frequency error
+Economic load dispatch|EDC|fc-top|EDC; allocates output to follow the demand forecast
+Black start|black start|bs-top|Starting without outside power to restore the grid
+Ferranti effect|Ferranti|bs-top|Receiving-end voltage rise on a long unloaded line
+Buchholz relay|gas relay|tr-top|Detects transformer faults from gas and oil flow
+Dissolved gas analysis|DGA|tr-top|Finds transformer problems from gases dissolved in oil
+Trash rake|trash rack cleaner|is-top|Machine that rakes debris off the trash rack
+Discharge warning|dam release warning|ds-top|Sirens and announcements downstream before a release
+Hydro control center|remote control|rc-top|Center that monitors and operates distant plants and dams
+Weld overlay|weld repair|rm-top|Repairing eroded areas by building up with weld metal
 Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
 Main transformer|main transformer step-up|mc-top|Raises generator voltage to transmission voltage
 Phase-reversing disconnector|phase reversing disconnector|mc-top|Swaps phase sequence for pumping

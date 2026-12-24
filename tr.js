@@ -1,0 +1,24 @@
+// 事故・保護のページ: 主変圧器。ブッフホルツ継電器のしくみ、冷却方式、油中ガス分析
+// 図は模式。ガスの名前と原因の対応は、代表的な目安
+{let s=0,t=0;const SS=[['正常','油はコンサベータ(油を補う上のタンク)と本体の間を満たしていて、2つの浮きはどちらも浮いています。'],['ガスがゆっくりたまる','小さな放電や局部の過熱で油が分解し、出たガスが上へ上がって継電器の上部にたまります。油面が下がって上の浮きが下がり、<b>警報</b>を出します。'],['油が急に流れる','巻線の短絡などの大きな事故で、ガスが一度に出て油がコンサベータへ急に押し出されます。その流れで下の板(浮き)が倒れ、すぐに<b>遮断器を引きはずし</b>ます。'],['油が減る','漏れで油面が継電器より下がると、まず上の浮きが警報を出し、さらに下がると下の浮きが引きはずしをします。']];
+$('tr-in').innerHTML=tex(`<p>発電機の電圧を送電の電圧に上げる<b>主変圧器</b>は、油の中に巻線と鉄心を入れ、油で絶縁と冷却をしています。中で起きた事故は、電気の保護(比率差動)のほかに、<b>油とガスの変化</b>でも見つけます。</p>
+<div id="tr-a"><div class="exm" role="group" aria-label="状態" id="tr-s">${SS.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('')}</div><div><svg id="tr-g" viewBox="0 0 640 300" style="width:100%;display:block" role="img" aria-label="ブッフホルツ継電器"></svg></div><div id="tr-r" class="read"></div><p id="tr-w" class="say" role="status"></p></div>
+<div id="tr-b"><h2>冷却方式</h2><table><thead><tr><th>記号</th><th>方式</th><th>しくみ</th></tr></thead><tbody><tr><th>ONAN</th><td>油入自冷式</td><td>油が温度の差で自然に回り、放熱器から空気へ熱を逃がす</td></tr><tr><th>ONAF</th><td>油入風冷式</td><td>放熱器にファンで風を当てる。温度が上がるとファンを段階的に回す</td></tr><tr><th>OFAF</th><td>送油風冷式</td><td>ポンプで油を冷却器へ送り、ファンで冷やす。大容量向き</td></tr><tr><th>OFWF</th><td>送油水冷式</td><td>油を水冷却器で冷やす。地下発電所など、空気で冷やしにくい所に向く</td></tr></tbody></table><p>記号の1文字目は中の冷媒(O=油)、2文字目はその回し方(N=自然、F=ポンプ)、3文字目は外の冷媒(A=空気、W=水)、4文字目はその回し方です。油温計と巻線温度計は、温度に応じてファンを回し、警報・引きはずしも出します。</p></div>
+<div id="tr-c"><h2>油中ガス分析</h2><p>定期的に油を採って、溶けているガスの種類と量を調べます。ブッフホルツ継電器が働く前の、小さな異常の始まりを見つけられます。</p><table><thead><tr><th>主に増えるガス</th><th>考えられる原因</th></tr></thead><tbody><tr><th>水素(H₂)</th><td>部分放電(油の中の小さな放電)</td></tr><tr><th>アセチレン(C₂H₂)</th><td>アーク放電(温度の非常に高い放電)。少しでも出たら要注意</td></tr><tr><th>エチレン(C₂H₄)・メタン(CH₄)</th><td>油の過熱(接続部のゆるみ、鉄心の局部の発熱)</td></tr><tr><th>一酸化炭素(CO)・二酸化炭素(CO₂)</th><td>紙(固体の絶縁)の過熱や劣化</td></tr></tbody></table><p>量そのものより、<b>増え方</b>と、ガスどうしの比を見て判断します。</p></div>
+<div id="tr-e"><h2>参考資料</h2><p class="note">図とガスの対応は代表的な目安です。<br><a href="https://en.wikipedia.org/wiki/Buchholz_relay">ブッフホルツ継電器(Wikipedia)</a>、<a href="https://www.se.com/ae/en/faqs/FA335909">ブッフホルツ継電器の警報と引きはずし(Schneider Electric)</a>、<a href="https://electrical-engineering-portal.com/troubleshooting-buchholz-relay">ブッフホルツ継電器が働く原因と対応(EEP)</a>、<a href="https://hrcak.srce.hr/file/501125">運転中の油中ガス分析の警報の考え方</a></p></div>`);
+function draw(){[...$('tr-s').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===s));const gas=s===1?Math.min(1,t/3):s===3?Math.min(1,t/3):0,surge=s===2,lowOil=s===3&&t>4,ph=(t*80)%30;
+ const upF=s===1||s===3?118+gas*24:118,loF=surge||lowOil?'rotate(-55 345 182)':'',alarm=(s===1&&gas>.6)||s===3&&gas>.6,trip=surge||lowOil;
+ $('tr-g').innerHTML=`<rect x="40" y="140" width="200" height="140" rx="8" fill="#5a4a2a" opacity=".8"/><text x="140" y="215" text-anchor="middle" font-size="14" fill="#fff">変圧器の本体(油)</text>
+ <rect x="460" y="40" width="150" height="70" rx="30" fill="#5a4a2a" opacity=".8"/><text x="535" y="80" text-anchor="middle" font-size="13" fill="#fff">コンサベータ</text>
+ <path d="M240 160H300M390 160H500V110" stroke="#8a7a5a" stroke-width="18" fill="none"/>
+ <rect x="300" y="110" width="90" height="90" rx="6" fill="#5a4a2a" opacity=".85" stroke="#cfd8d8" stroke-width="2"/><text x="345" y="226" text-anchor="middle" font-size="13">ブッフホルツ継電器</text>
+ ${gas>0?`<rect x="302" y="112" width="86" height="${gas*36}" fill="#e8f4f8" opacity=".9"/><text x="345" y="104" text-anchor="middle" font-size="12" fill="#56bccb">ガス</text>`:''}
+ <circle cx="330" cy="${upF}" r="10" fill="${alarm?'#e2a23b':'#9aa3aa'}"/><text x="270" y="${upF+4}" text-anchor="end" font-size="12">上の浮き(警報)</text>
+ <g transform="${loF}"><rect x="342" y="158" width="6" height="34" fill="${trip?'var(--red)':'#9aa3aa'}"/></g><text x="400" y="250" font-size="12">下の板(引きはずし)</text>
+ ${surge?`<path d="M250 160H560" stroke="#ffb35c" stroke-width="6" stroke-dasharray="14 16" stroke-dashoffset="${-ph}"/>`:''}
+ ${s===1?[0,1,2].map(i=>`<circle cx="${120+i*40}" cy="${260-((t*40+i*30)%110)}" r="4" fill="#e8f4f8"/>`).join(''):''}
+ ${alarm?'<text x="345" y="290" text-anchor="middle" font-size="14" fill="#e2a23b">警報</text>':''}${trip?'<text x="345" y="290" text-anchor="middle" font-size="14" fill="var(--red)">遮断器を引きはずし</text>':''}`;
+ $('tr-r').innerHTML=[['警報(ガスの集まり)',alarm?'出ている':'なし'],['引きはずし(油の流れ)',trip?'働いた':'なし']].map(([p,q])=>`<div>${p}<b>${q}</b></div>`).join('');
+ $('tr-w').innerHTML=`<b>${SS[s][0]}</b>:${SS[s][1]}`+(s===1?' 警報が出たら、たまったガスを採って色や燃え方を調べ、油中ガス分析で原因をしぼります。':'')}
+$('tr-s').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;s=+i;t=still?5:0;draw()};
+let last=0;const loop=ts=>{if(cur==='fault'&&$('tr-g').getBoundingClientRect().width&&!still){t+=Math.min(.05,(ts-last)/1000);if(s)draw()}last=ts;requestAnimationFrame(loop)};draw();requestAnimationFrame(loop);window.__tr={set(i,tt){s=i;t=tt||5;draw()}}}

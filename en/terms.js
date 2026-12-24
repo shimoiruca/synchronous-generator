@@ -193,6 +193,20 @@ Pit turbine|gearbox low head|bu-top|Horizontal low-head turbine with a speed-rai
 Turbine selection|choosing turbine type head flow|ts-a|Choosing the type from head, flow and specific speed
 Patrol|daily inspection checklist|ck-top|Walk-round checks during operation
 Alarm response|alarm practice|al-top|Practice in checking after an alarm
+Shaft voltage|shaft voltage|sv-top|Voltage between the shaft ends caused by magnetic asymmetry
+Grounding brush|shaft grounding brush|sv-top|Brush that holds the shaft at ground potential
+Air gap sensor|air gap monitoring|ag-top|Sensor measuring the gap between stator and rotor
+Eccentricity|rotor eccentricity|ag-top|Rotor center offset from the stator center
+Efficiency test|field acceptance test|et-top|Field test to confirm turbine efficiency
+Index method|Winter-Kennedy index test|et-top|Relative flow from the casing differential pressure
+Gibson method|pressure-time method|et-top|Flow from the pressure difference during closing
+Thermodynamic method|thermodynamic efficiency|et-top|Efficiency directly from tiny water temperature differences
+Pressure pulsation|draft tube pulsation|dp-top|Draft tube pressure swings from the part-load vortex
+Vortex rope|draft tube vortex|dp-top|Helical vortex in the center of the draft tube
+Load rejection test|load rejection|lr-top|Cutting load to check speed and pressure rise
+Third harmonic|third harmonic|gf-top|Used to detect ground faults near the neutral
+100% ground fault protection|100% stator ground fault|gf-top|Protecting the whole winding with fundamental and third harmonic
+Drying out|drying run|kd-top|Warming a damp winding to restore insulation resistance
 Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
 Main transformer|main transformer step-up|mc-top|Raises generator voltage to transmission voltage
 Phase-reversing disconnector|phase reversing disconnector|mc-top|Swaps phase sequence for pumping

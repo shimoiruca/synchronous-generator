@@ -2,7 +2,7 @@
 // 1台の水車発電機が大きな系統につながっている模式。出力は開度に比例すると簡単にしている
 // 調速機が求める開度 g = 負荷設定(65P) + 周波数のずれ/調定率、指令 = min(g, 負荷制限(77))
 {let P65=.7,L=1,R=.05,ft=50,f=50,y=.7,T=[],acc=0,jump=0,note='';
-$('gl-in').innerHTML=tex(`<p>運転中の調速機は、<b>負荷設定(65P)</b>と周波数のずれから「求める開度」を計算します。<b>負荷制限(77)</b>はその上限で、2つのうち<b>低いほう</b>がガイドベーンへの指令になります(低値選択)。負荷制限を上限にして周波数に応じて出力が変わる運転を<b>ガバナフリー運転</b>、負荷制限で開度を押さえて出力を一定にする運転を<b>負荷制限運転</b>といいます。</p>
+$('gl-in').innerHTML=tex(`<p>運転中の調速機は、<b>負荷設定(65P)</b>と周波数のずれから「求める開度」を計算します。<b>負荷制限(77)</b>はその上限で、2つのうち<b>低いほう</b>がガイドベーンへの指令になります(低値選択)。負荷制限を上限にして周波数に応じて出力が変わる運転を<b>ガバナフリー運転</b>、負荷制限で開度を押さえて出力を一定にする運転を<b>負荷制限運転</b>といいます。系統全体で周波数を戻す分担は<a href="#fc-top">「系統の周波数制御」</a>で見られます。</p>
 <div id="gl-a"><div class="ctl"><label>負荷設定(65P) <output></output><input type="range" id="gl-p" min="0" max="100" value="70" step="1"></label><label>負荷制限(77) <output></output><input type="range" id="gl-l" min="0" max="100" value="100" step="1"></label></div>
 <div style="display:flex;flex-wrap:wrap;gap:0 14px"><div class="exm" role="group" aria-label="運転の切り替え" id="gl-m"><button data-m="gf">ガバナフリー運転にする</button><button data-m="ll">負荷制限運転にする</button></div>
 <div class="exm" role="group" aria-label="系統の周波数" id="gl-f"><button data-f="49.8">49.8 Hz</button><button data-f="50">50.0 Hz</button><button data-f="50.2">50.2 Hz</button><button data-f="51">51.0 Hz</button></div>

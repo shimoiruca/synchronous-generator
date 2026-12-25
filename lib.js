@@ -73,6 +73,11 @@ $('lang').onclick=()=>{const l=LANG==='en'?'ja':'en';try{localStorage.setItem('s
 // 上のメニューの高さを、固定する操作欄の位置に使う
 {const h=document.querySelector('header.top'),f=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');f();new ResizeObserver(f).observe(h)}
 // 3Dの拡大・縮小: ホイール、2本指、ボタン。動かした後は、画面の大きさが変わっても見ている所を保つ
+// 3Dの描画は、サイト全体で1つのWebGLの枠を使い回す。ブラウザは同時に持てる枠の数に上限があり、
+// 画面ごとに作ると、先に開いた3Dが消えることがある。各画面は2Dのキャンバスを持ち、描いた絵を写し取る
+const GLV=T=>{const G=GLV.g||(GLV.g=new T.WebGLRenderer({antialias:true,alpha:true})),cv=document.createElement('canvas'),cx=cv.getContext('2d');let pr=1,w=2,h=2;
+ const o={domElement:cv,outputEncoding:T.sRGBEncoding,toneMapping:T.ACESFilmicToneMapping,toneMappingExposure:1,setPixelRatio(v){pr=v},setSize(a,b){w=Math.max(1,Math.floor(a));h=Math.max(1,Math.floor(b));const W=Math.floor(w*pr),H=Math.floor(h*pr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}},
+  render(sc,cam){if(GLV.w!==w||GLV.h!==h||GLV.p!==pr){G.setPixelRatio(pr);G.setSize(w,h,false);GLV.w=w;GLV.h=h;GLV.p=pr}G.outputEncoding=o.outputEncoding;G.toneMapping=o.toneMapping;G.toneMappingExposure=o.toneMappingExposure;G.render(sc,cam);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(G.domElement,0,0)}};return o};
 const zoom3d=(box,cam,ctl,home)=>{ctl.enableZoom=ctl.enablePan=true;ctl.zoomSpeed=1.1;let d0=10;const o={moved:false,base(d){d0=d;ctl.minDistance=d*.08;ctl.maxDistance=d*3},fit(){const d=cam.position.distanceTo(ctl.target);if(d>ctl.maxDistance)ctl.maxDistance=d}};
   ctl.addEventListener('start',()=>o.moved=true);const b=document.createElement('div');b.className='z3';b.setAttribute('role','group');b.setAttribute('aria-label',LANG==='en'?'3D zoom':'3Dの拡大と縮小');b.innerHTML=(LANG==='en'?['Zoom in','Zoom out','Reset']:['拡大','縮小','標準']).map((n,i)=>`<button type="button" data-z="${[1,-1,0][i]}" aria-label="${n}">${['＋','−',n][i]}</button>`).join('');box.append(b);
   b.onclick=e=>{const z=e.target.dataset.z;if(z===undefined)return;if(z==='0'){o.moved=false;home();return}o.moved=true;ctl.dispatchEvent({type:'start'});const v=cam.position.clone().sub(ctl.target),l=v.length(),n=clamp(l*(z==='1'?.8:1.25),ctl.minDistance,ctl.maxDistance);cam.position.copy(ctl.target).add(v.multiplyScalar(n/l));cam.updateProjectionMatrix();o.draw?.()};return o};

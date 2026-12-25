@@ -30,7 +30,7 @@ const VW=[['Overall',.7,.1,17.6,[-.12,.16,1]],['Converter and pilot valve',-4.2,
 $('go-vw').innerHTML=VW.map((v,i)=>`<button data-i="${i}">${v[0]}</button>`).join('');const press=()=>[...$('go-vw').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===view));
 $('go-vw').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){view=+i;lock=true;press();aim()}};let lock=false;
 function ui(){const M=MD[mode];$('go-m').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mode));$('go-steps').innerHTML=M.s.map((s,i)=>`<button data-i="${i}" aria-pressed="${!free&&i===st}" class="${free?'':i<st?'done':i===st&&play?'go':''}">${s[0]}</button>`).join('');const s=M.s[st];
- $('go-say').innerHTML=free?'<b>Move freely</b>Move the opening command and the converter, pilot valve, main valve and servomotor move in turn. At the target they return to neutral.':`<b>${s[0]}</b>${s[1]||tail()}`;$('go-play').textContent=play?'Pause':'Play in order';$('go-o1').hidden=!mode;$('go-o0').hidden=!!mode}
+ $('go-say').innerHTML=free?' <b>Move freely</b> Move the opening command and the converter, pilot valve, main valve and servomotor move in turn. At the target they return to neutral.':`<b>${s[0]}</b>${s[1]||tail()}`;$('go-play').textContent=play?'Pause':'Play in order';$('go-o1').hidden=!mode;$('go-o0').hidden=!!mode}
 function setStep(i,k){free=false;seek(i);if(!lock){view=MD[mode].s[i][4];press();aim()}ui();if(!k)still?snap():0}
 function snap(){let n=0;const c=MD[mode].s[st][3];while(!c(S)&&n++<60000){sim(S,.002);if(n%25===0)rec()}S._r=1;aim();read()}
 $('go-m').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;mode=+m;play=!still;lock=false;setStep(0)};
@@ -44,7 +44,7 @@ function read(){const a=S.xm>.02?'Opening side':S.xm<-.02?'Closing side':'Neutra
  const sv=$('go-c'),W=sv.clientWidth;if(!W||hist.length<2)return;const h=210,L=44,t1=Math.max(8,hist[hist.length-1][0]),t0=Math.max(hist[0][0],t1-40),X=t=>L+(t-t0)/(t1-t0)*(W-L-14),Y=v=>h-26-v/1.6*(h-40);sv.setAttribute('viewBox',`0 0 ${W} ${h}`);sv.style.height=h+'px';
  sv.innerHTML=[0,.5,1,1.5].map(v=>`<path d="M${L} ${Y(v)}H${W-14}" stroke="var(--${v?'grid':'sub'})"/><text class="s" x="${L-6}" y="${Y(v)+4}" font-size="13" text-anchor="end">${v*100}</text>`).join('')+[[1,'--c3'],[2,'--c1'],[3,'--red']].map(([k,c])=>`<path d="M${hist.filter(p=>p[0]>=t0).map(p=>X(p[0]).toFixed(1)+' '+Y(p[k]).toFixed(1)).join('L')}" fill="none" stroke="var(${c})" stroke-width="2.6"/>`).join('')+`<text class="s" x="${W-14}" y="${h-6}" font-size="13" text-anchor="end">${t1.toFixed(1)} s</text>`}
 function build(){
- try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{$('go-no').hidden=false;return false}
+ try{R=GLV(T)}catch{$('go-no').hidden=false;return false}
  box.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,120),ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;
  scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.1));const a=new T.DirectionalLight(0xfff3e2,1.9);a.position.set(-5,8,10);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,.8);b.position.set(7,3,-6);scene.add(b);

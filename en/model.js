@@ -36,9 +36,8 @@ function setLevel(i){level=i;$('m-air').hidden=i!==6;$('m-airb').hidden=i===6;[.
 lift.onclick=e=>{const b=e.target.closest('button');if(b)setLevel(+b.dataset.i)};
 
 const T=window.THREE;let R=null;
-if(T)try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{}
-if(!R){$('nogl').hidden=false}
-else{
+function init3(){if(T)try{R=GLV(T)}catch{}
+if(!R){$('nogl').hidden=false;return}
 const stage=$('stage'),scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,120);
 stage.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.05));
@@ -267,7 +266,7 @@ function vectors(h){const a=222*RAD,k=.05,o=new T.Vector3(...at(1.02,a,-1.12)),t
 function vlabels(w,h){vtx.forEach((e,i)=>{const p=VP[i];if(!vec.visible||!p){e.hidden=true;return}const f=[.8,.5,.55][i%3],d=[[4,-22],[6,-8],[-26,2]][i%3];v3.copy(p[0]).lerp(p[1],f).project(cam);e.hidden=false;e.style.transform=`translate(${(v3.x+1)*w/2+d[0]}px,${(1-v3.y)*h/2+d[1]}px)`})}
 let par=true,tri=true,hk='';
 function value(k,h,g){if(k==='air'||k==='valve'){const a=airOf(g);return k==='air'?`<b>Air ${a.qa.toFixed(1)}%</b>`:`<b>Open ${(a.val*100).toFixed(0)}%</b>`}const u=(p,v)=>`<b>${g<.3&&k!=='out'?'':p.toFixed(0).replace('-','−')+' kPa / '}${v.toFixed(1)} m/s</b>`;
-  return k==='in'?u(h.p0*9.81,h.v0):k==='r1'?u(h.p1*9.81,h.c1):k==='r2'?u(h.p2*9.81,h.c2):k==='out'?u(29.4,h.v3):h.rc?`<b>Velocity almost 0 / about ${(h.rc*100).toFixed(0)}% of the pipe diameter</b>`:'<b>None</b>'}
+  return k==='in'?u(h.p0*9.81,h.v0):k==='r1'?u(h.p1*9.81,h.c1):k==='r2'?u(h.p2*9.81,h.c2):k==='out'?u(29.4,h.v3):h.rc?`<b>Velocity almost 0 / about ${(h.rc*100).toFixed(0)}% of the pipe diameter</b>`:' <b>None</b>'}
 function readout(){const g=$('m-gate').value/100,h=hydro(g),key=[g,HY.H,HY.Hs,level,par,tri,water.visible,AIR.t,AIR.m,AIR.v,AIR.f,velTab()].join();if(key===hk)return;hk=key;
   LEVELS[level].p.forEach(([n,,,,k,off],i)=>{if(tagEls[i]){const ai=k==='air'||k==='valve';tagEls[i].hidden=ai?!AIR.t||!!off:!!k&&(!par||velTab()&&k!=='core');tagEls[i].innerHTML=n+(k?value(k,h,g):'');tagEls[i].classList.toggle('core',k==='core')}});
   const t=tri&&level>4;vec.visible=t;vectors(h);$('ov-tri').hidden=!t||velTab();$('ov-key').hidden=!(water.visible&&(seen()||level===5));$('ov-sw').hidden=!seen();$('ov-air').hidden=!AIR.t;
@@ -306,5 +305,5 @@ onShow.model=()=>{size();rel();dispatchEvent(new Event('resize'));requestAnimati
 cam.position.set(-7,9,13);flow(0,.8);swirl(0,.8);
 airPipe();window.__m={rot(x){run=false},cam,ctl,goal,draw(i){setLevel(i);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;flow(0,$('m-gate').value/100);swirl(0,$('m-gate').value/100);if(!seen())fl.visible=vr.visible=dc.visible=ab.visible=false;readout();ctl.update();R.render(scene,cam);labels()}};
 }
-onShow.model??=rel;
+{let h=null;onShow.model=()=>{if(!h){const prev=onShow.model;init3();h=onShow.model!==prev?onShow.model:rel;onShow.model=prev}h()}}
 setLevel(0)}

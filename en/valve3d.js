@@ -4,7 +4,7 @@ $('v3-vw').innerHTML=VW.map(([n],i)=>`<button data-i="${i}">${n}</button>`).join
 const press=()=>[...$('v3-vw').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===view));press();
 $('v3-vw').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){view=+i;press();set?.()}};
 function build(){
- try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{$('v3-no').hidden=false;return}
+ try{R=GLV(T)}catch{$('v3-no').hidden=false;return}
  box.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,80),ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=2;
  scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.05));const a=new T.DirectionalLight(0xfff3e2,2);a.position.set(-5,9,8);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,1.1);b.position.set(6,5,-8);scene.add(b);

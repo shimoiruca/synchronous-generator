@@ -36,10 +36,10 @@ function setLevel(i){level=i;$('m-air').hidden=i!==6;$('m-airb').hidden=i===6;[.
   info.innerHTML=`<h2>${l.t}</h2><p>${l.x}</p><ul>${l.li.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><a href="${l.go[0]}">${l.go[1]}</a>`;view?.(i)}
 lift.onclick=e=>{const b=e.target.closest('button');if(b)setLevel(+b.dataset.i)};
 
+// 3Dの組み立ては重いので、このページを初めて開いたときに行う(ほかのページの表示を待たせない)
 const T=window.THREE;let R=null;
-if(T)try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{}
-if(!R){$('nogl').hidden=false}
-else{
+function init3(){if(T)try{R=GLV(T)}catch{}
+if(!R){$('nogl').hidden=false;return}
 const stage=$('stage'),scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,120);
 stage.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.05));
@@ -354,5 +354,5 @@ onShow.model=()=>{size();rel();dispatchEvent(new Event('resize'));requestAnimati
 cam.position.set(-7,9,13);flow(0,.8);swirl(0,.8);
 airPipe();window.__m={rot(x){run=false},cam,ctl,goal,draw(i){setLevel(i);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;flow(0,$('m-gate').value/100);swirl(0,$('m-gate').value/100);if(!seen())fl.visible=vr.visible=dc.visible=ab.visible=false;readout();ctl.update();R.render(scene,cam);labels()}};
 }
-onShow.model??=rel;
+{let h=null;onShow.model=()=>{if(!h){const prev=onShow.model;init3();h=onShow.model!==prev?onShow.model:rel;onShow.model=prev}h()}}
 setLevel(0)}

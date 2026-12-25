@@ -22,7 +22,7 @@ function plots(){if(cur!=='kaplan')return;const g=+$('k-g').value/100,h=+$('k-h'
  const d=ef(g,camB(g,h),h)-ef(g,b,h);$('k-r').innerHTML=[['協調の目標',(camB(g,h)*100).toFixed(0)+'%'],['いまの羽根',(b*100).toFixed(0)+'%'],['協調からのずれによる効率低下',d<.3?'ほぼなし':d>40?'40%以上':d.toFixed(0)+'%']].map(([a,c])=>`<div>${a}<b>${c}</b></div>`).join('')}
 addEventListener('resize',plots);document.fonts?.ready.then(plots);
 function build(){
- try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{$('k-no').hidden=false;return}
+ try{R=GLV(T)}catch{$('k-no').hidden=false;return}
  box.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,90),ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;
  scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.1));const a=new T.DirectionalLight(0xfff3e2,2);a.position.set(-5,9,8);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,1);b.position.set(6,4,-8);scene.add(b);

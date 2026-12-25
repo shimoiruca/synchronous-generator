@@ -1,5 +1,5 @@
 // 3Dページの共通部品: 描画、断面つき回転体、名札、視点、粒
-function K3(id,page,VW,LB){const T=window.THREE,box=$(id+'-st'),no=()=>{$(id+'-no').hidden=false;return null};if(!T)return no();let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{return no()}
+function K3(id,page,VW,LB){const T=window.THREE,box=$(id+'-st'),no=()=>{$(id+'-no').hidden=false;return null};if(!T)return no();let R;try{R=GLV(T)}catch{return no()}
  box.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,120),ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.1));const a=new T.DirectionalLight(0xfff3e2,1.9);a.position.set(-5,9,8);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,.9);b.position.set(6,4,-8);scene.add(b);
  const H=Math.PI/2,k={T,R,scene,cam,ctl,H,view:0,lin:h=>new T.Color(h).convertSRGBToLinear()};

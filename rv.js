@@ -1,7 +1,7 @@
 // 圧油装置のページ: 安全弁のしくみを3Dの断面で。ばねの力と圧力の釣り合い、吹出しと吹止まり
 // 弁座の直径20 mm、吹下り5%の模式。油の弁は圧力に応じて開く逃し弁の性質もあるが、ここでは開閉の差が見えるようにしている
 {let p=2.3,ps=2.6,open=false,lift=0,auto=false,at=0,k=null;const D=20,A=Math.PI*D*D/4,BD=.05,pr=()=>ps*(1-BD);
-$('rv-in').innerHTML=tex(`<p>圧油装置の<b>安全弁</b>は、圧力が設定値を超えると自動で開き、油を集油槽へ逃がして、タンク・配管・ポンプを守ります。圧力継電器やアンローダが働かないとき(コイルの断線など)の、最後の守りです。断面の3Dで、ばねと圧力の釣り合いを見られます。</p>
+$('rv-in').innerHTML=tex(`<p>圧油装置の<b>安全弁</b>は、圧力が設定値を超えると自動で開き、油を集油槽へ逃がして、タンク・配管・ポンプを守ります。圧力継電器やアンローダが働かないとき(コイルの断線など)の、最後の守りです。断面の3Dで、ばねと圧力の釣り合いを見られます。コイルの断線で安全弁が働くまでの流れは、<a href="#oilunit">「圧油装置」</a>の「アンローダの動き」で断線を入れると見られます。</p>
 <div class="v3"><div><div id="rv-st" class="exs"><svg id="rv-ln" aria-hidden="true"></svg><p id="rv-no" hidden style="padding:20px;color:#fff">このブラウザでは3D表示(WebGL)を使えません。説明と図は見られます。</p></div><div id="rv-vw" class="exv" role="group" aria-label="視点"></div></div>
 <div><div class="ctl"><label>入口の圧力 <output></output><input type="range" id="rv-p" min="2.0" max="2.9" step=".01" value="2.3"></label><label>設定圧力(調整ねじ) <output></output><input type="range" id="rv-s" min="2.5" max="2.8" step=".01" value="2.6"></label></div>
 <div id="rv-md" class="exm" role="group" aria-label="操作"><button data-a="1">圧力を上げてから下げる</button><button data-a="0">止める</button></div>

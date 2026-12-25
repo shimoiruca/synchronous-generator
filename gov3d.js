@@ -47,7 +47,7 @@ function read(){const a=S.xm>.02?'開く側':S.xm<-.02?'閉じる側':'中立';$
  const sv=$('go-c'),W=sv.clientWidth;if(!W||hist.length<2)return;const h=210,L=44,t1=Math.max(8,hist[hist.length-1][0]),t0=Math.max(hist[0][0],t1-40),X=t=>L+(t-t0)/(t1-t0)*(W-L-14),Y=v=>h-26-v/1.6*(h-40);sv.setAttribute('viewBox',`0 0 ${W} ${h}`);sv.style.height=h+'px';
  sv.innerHTML=[0,.5,1,1.5].map(v=>`<path d="M${L} ${Y(v)}H${W-14}" stroke="var(--${v?'grid':'sub'})"/><text class="s" x="${L-6}" y="${Y(v)+4}" font-size="13" text-anchor="end">${v*100}</text>`).join('')+[[1,'--c3'],[2,'--c1'],[3,'--red']].map(([k,c])=>`<path d="M${hist.filter(p=>p[0]>=t0).map(p=>X(p[0]).toFixed(1)+' '+Y(p[k]).toFixed(1)).join('L')}" fill="none" stroke="var(${c})" stroke-width="2.6"/>`).join('')+`<text class="s" x="${W-14}" y="${h-6}" font-size="13" text-anchor="end">${t1.toFixed(1)} s</text>`}
 function build(){
- try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch{$('go-no').hidden=false;return false}
+ try{R=GLV(T)}catch{$('go-no').hidden=false;return false}
  box.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,120),ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;
  scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.1));const a=new T.DirectionalLight(0xfff3e2,1.9);a.position.set(-5,8,10);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,.8);b.position.set(7,3,-6);scene.add(b);

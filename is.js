@@ -1,6 +1,6 @@
 // 入口弁のページ: 取水口とスクリーン(除じん機)。ごみのつまりで増える損失落差と、失う出力
-// 有効落差40 m、流量60 m³/s、効率0.88、スクリーンの通過流速1.0 m/sの模式
-{let c=10,price=10;const H=40,Q=60,eta=.88,v=1.0,g=9.8;
+// 有効落差100 m、流量40 m³/s、効率0.88、スクリーンの通過流速1.0 m/sの模式
+{let c=10,price=10;const H=100,Q=40,eta=.88,v=1.0,g=9.8;
 $('is-in').innerHTML=tex(`<p>取水口には、流木や落ち葉、ごみが水車に入らないように<b>スクリーン</b>(格子)があります。ごみがたまると水が通りにくくなり、スクリーンの前後で落差を失って、そのぶん出力が下がります。</p>
 <div id="is-a"><div class="ctl"><label>スクリーンのつまり <output></output><input type="range" id="is-c" min="0" max="70" value="10" step="5"></label><label>電気の価値 <output></output><input type="range" id="is-y" min="5" max="25" value="10" step="1"></label></div><div class="exm" role="group"><button id="is-go">除じん機でごみをかき上げる</button></div><div><svg id="is-g" viewBox="0 0 640 230" style="width:100%;display:block" role="img" aria-label="取水口とスクリーン"></svg></div><div id="is-r" class="read"></div><p id="is-w" class="say" role="status"></p>
 <p>$$h_r=K\\dfrac{v^2}{2g},\\qquad \\Delta P=9.8\\,Q\\,h_r\\,\\eta$$</p><p>$K$ はスクリーンの損失係数で、つまるほど大きくなります(この教材では、きれいなとき約0.8、つまりの割合とともに急に増えるとしています)。</p></div>

@@ -1,23 +1,23 @@
 // 1ページ目: 立軸フランシス水車発電機の断面モデル。y軸が上、角度aは上から見て反時計回り
 const LEVELS=[
  {k:'全',n:'全体',y:2.1,d:23.5,t:'発電所の全体',x:'水は横から渦巻きケーシングに入り、ランナを回して下へ抜けます。ランナ、主軸、回転子は1本につながり、同じ速さで回ります。',
-  li:[['縦に並ぶ理由','発電機を水面より高く置け、据付面積も小さくできます。'],['推力','回転部の重さと水の押し下げる力を、推力軸受がまとめて支えます。']],go:['#theory','理論と特性を学ぶ'],
-  p:[['集電環・励磁盤',0,7.6,0],['固定子・回転子',-2.9,5.1,0],['下部軸受',-.6,3.8,.4],['ケーシング入口',2.9,.1,3.2,'in'],['ランナ入口',-.5,.1,1.6,'r1'],['ランナ出口',-.6,-1.05,.9,'r2'],['吸出し管出口',5.6,-4.9,0,'out']]},
+  li:[['縦に並ぶ理由','発電機を水面より高く置け、据付面積も小さくできます。'],['推力','回転部の重さと水の押し下げる力を、推力軸受がまとめて支えます。'],['天井クレーン','分解点検のときに、回転子や上部ブラケットを吊り上げます。']],go:['#theory','理論と特性を学ぶ'],
+  p:[['集電環・励磁盤',0,7.6,0],['固定子・回転子',-2.9,5.1,0],['下部軸受',-.6,3.8,.4],['ケーシング入口',2.9,.1,3.2,'in'],['ランナ入口',-.5,.1,1.6,'r1'],['ランナ出口',-.6,-1.05,.9,'r2'],['吸出し管出口',5.6,-4.9,0,'out'],['天井クレーン',2.2,10.9,-2]]},
  {k:'5',n:'発電機室',y:7.6,d:9.5,t:'発電機室:励磁と制御',x:'回転子の界磁巻線へ直流を送る階です。サイリスタ励磁盤の直流を、ブラシと集電環を通して回っている巻線へ渡します。',
   li:[['集電環とブラシ','正極と負極の2本の環に炭素ブラシを当てます。摩耗粉の清掃と片減りの点検が欠かせません。'],['サイリスタ励磁盤','励磁用変圧器の交流を整流し、AVRの指令で電圧を変えます。'],['速度検出歯車','歯の通過を数えて回転速度を調速機へ送ります。']],go:['#simulator','励磁とAVRを動かす'],
   p:[['集電環',0,7.55,.33],['ブラシ保持器',-.6,7.4,0],['速度検出歯車',0,8.25,.3],['サイリスタ励磁盤',3.4,8.1,-1.8],['AVR盤',4.5,8.1,-.2],['上部ブラケット',-2.2,6.35,0]]},
  {k:'4',n:'発電機',y:5.2,d:9.5,t:'発電機:固定子と回転子',x:'内側の磁極が回り、外側の固定子巻線に三相の電圧が生じます。低速機なので磁極が多く、直径の大きい突極形です。',
-  li:[['磁極と界磁巻線','24極。50 Hzなら250 min⁻¹で回ります。磁極面の制動巻線が乱調を抑えます。'],['固定子鉄心と巻線','薄いけい素鋼板を積み、溝に電機子巻線を収めます。'],['空気冷却器','回転子が送り出した風を冷やし、機内へ戻します。'],['推力軸受','回転部の重さと水圧を油膜で支えます。']],go:['#t-principle','起電力の式を見る'],
-  p:[['磁極(界磁)',-1.5,5,1.9],['固定子鉄心',-3,5,0],['固定子巻線端部',-2.95,5.95,0],['空気冷却器',3.3,5.2,1.9],['推力軸受',-.5,6.5,.5],['回転子スポーク',-.9,5,.5]]},
+  li:[['磁極と界磁巻線','24極。50 Hzなら250 min⁻¹で回ります。磁極面の制動巻線が乱調を抑えます。'],['固定子鉄心と巻線','薄いけい素鋼板を積み、溝に電機子巻線を2段に収めてくさびで押さえます。鉄心は締付板とボルトで締め、すき間の通風ダクトに冷却風を通します。'],['空気冷却器','回転子が送り出した風を冷やし、機内へ戻します。'],['推力軸受','回転部の重さと水圧を油膜で支えます。']],go:['#t-principle','起電力の式を見る'],
+  p:[['磁極(界磁)',-1.5,5,1.9],['固定子鉄心',-3,5,0],['固定子巻線端部',-2.95,5.95,0],['空気冷却器',3.3,5.2,1.9],['推力軸受',-.5,6.5,.5],['回転子スポーク',-.9,5,.5],['制動巻線',.63,5.3,2.37]]},
  {k:'3',n:'下部軸受',y:3.7,d:8,t:'下部軸受とブレーキ',x:'下部ブラケットに案内軸受を収め、主軸の横振れを抑えます。停止時は低速になってからブレーキをかけます。',
   li:[['案内軸受','軸を囲むセグメントで横方向の力を受けます。'],['ブレーキ','低速で長く回ると推力軸受の油膜が切れるため、回転子を下から押さえて早く止めます。'],['軸継手','発電機軸と水車軸をボルトで結びます。']],go:['#t-other','損失と現象を学ぶ'],
   p:[['下部案内軸受',-.55,3.8,.55],['下部ブラケット',-2.5,3.75,0],['ブレーキ',-1.9,4.08,0],['軸継手',0,2.6,.55]]},
  {k:'2',n:'水車室',y:1.9,d:12.5,tx:1.1,tz:.7,t:'水車室:ガイドベーン操作機構',x:'調速機の油圧でサーボモータが調速リングを回し、すべてのガイドベーンを同時に動かします。開度スライダーで動きを確かめられます。',
-  li:[['サーボモータ','2台の油圧シリンダが押し引きの対になって働きます。'],['調速リング','リンクを介して20枚のガイドベーンに動きを配ります。'],['調速機盤・圧油タンク','停電しても閉鎖できるよう、圧油を蓄えています。']],go:['#simulator','調速機を動かす'],
-  p:[['調速リング',-1.35,1.2,1.35],['サーボモータ',1.21,1.2,-1.53],['水車軸受',0,1.15,.6],['水車主軸',0,2.1,.3],['調速機盤',.87,2.1,3.75],['圧油タンク',1.9,2.4,3.1]]},
+  li:[['サーボモータ','2台の油圧シリンダが押し引きの対になって働きます。'],['調速リング','リンクを介して20枚のガイドベーンに動きを配ります。'],['リンクとシャーピン','調速リングの動きを、リンクで各ベーンのレバーへ伝えます。ベーンに異物が挟まると、レバーのシャーピンが折れてそのベーンだけを切り離し、ほかのベーンと機構を守ります。'],['調速機盤・圧油タンク','停電しても閉鎖できるよう、圧油を蓄えています。']],go:['#simulator','調速機を動かす'],
+  p:[['調速リング',-1.35,1.2,1.35],['サーボモータ',1.21,1.2,-1.53],['水車軸受',0,1.15,.6],['水車主軸',0,2.1,.3],['調速機盤',.87,2.1,3.75],['圧油タンク',1.9,2.4,3.1],['リンク',.3,1.25,1.48],['シャーピン',.97,1.28,1.38],['はしご',.8,2.5,-2.42]]},
  {k:'1',n:'水車',y:-.15,d:7.6,e:.13,t:'水車:ケーシングとランナ',x:'ケーシングは先へ行くほど細くなり、全周へ同じ速さで水を配ります。水は半径方向に入り、羽根の間で向きを変えて軸方向へ抜けます。',
-  li:[['ステーベーン','ケーシングの強度を受け持つ固定の羽根です。'],['ガイドベーン','開度で流量と出力を変えます。'],['ランナ','フランシス水車は反動水車で、水の圧力と速度の両方を羽根が受けます。'],['適用範囲','中落差から高落差で、およそ40〜500 m。']],go:['#t-power','出力と負荷角へ'],
-  p:[['ケーシング',-2.86,.78,0],['ステーベーン',.17,.05,2.1],['ガイドベーン',.15,.25,1.82],['ランナ羽根',-.85,-.25,.95],['上カバー',-1.2,.55,.6],['ケーシング入口',2.9,.1,1.6,'in'],['ランナ入口',-.4,.2,1.6,'r1'],['ランナ出口',-.6,-1,1,'r2']]},
+  li:[['ステーベーン','ケーシングの強度を受け持つ固定の羽根です。'],['ガイドベーン','開度で流量と出力を変えます。'],['ランナ','フランシス水車は反動水車で、水の圧力と速度の両方を羽根が受けます。'],['ラビリンス','ランナと固定部のすき間を段々にして、ランナの外側を回って漏れる水を減らします。'],['適用範囲','中落差から高落差で、およそ40〜500 m。']],go:['#t-power','出力と負荷角へ'],
+  p:[['ケーシング',-2.86,.78,0],['ステーベーン',.17,.05,2.1],['ガイドベーン',.15,.25,1.82],['ランナ羽根',-.85,-.25,.95],['上カバー',-1.2,.55,.6],['ケーシング入口',2.9,.1,1.6,'in'],['ランナ入口',-.4,.2,1.6,'r1'],['ランナ出口',-.6,-1,1,'r2'],['ラビリンス',.57,-.22,1.56]]},
  {k:'B',n:'吸出し管',y:-2.75,d:9.6,tx:1.1,t:'吸出し管',x:'断面を広げて流れを遅くし、ランナ出口の速度エネルギーを圧力として回収します。ランナから放水面までの落差も利用できます。',
   li:[['キャビテーション','ランナ出口の圧力が下がりすぎると気泡が生じ、つぶれるときに羽根を傷めます。吸出し高さを抑えて防ぎます。'],['旋回流','開度を動かすと、らせん状の渦(正旋回)、旋回なし、軸対称の渦(逆旋回)に変わります。「旋回流」の速度三角形と見比べてください。'],['ドラフト給気管','ランナのすぐ下から空気を入れ、渦の振れ回りを抑えます。「給気管」で形と弁の動かし方を変えて試せます。']],go:['#rel','開度との関係を見る'],
   p:[['ランナ出口',-.55,-1.1,.95,'r2'],['死水コア',0,-2.3,0,'core'],['給気管',-.9,-1.55,-.1,'air'],['給気弁',-2.1,-1.55,-.25,'valve'],['エルボ',.9,-4.7,-.6],['吸出し管出口',5.9,-4.9,0,'out']]}];
@@ -71,6 +71,17 @@ const cyl=(l,c,r1,r2,y1,y2,g,x=0,z=0,s=40)=>mesh(new T.CylinderGeometry(r2,r1,y2
 function surf(nu,nv,f,m,p){const v=[],ix=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++)v.push(...f(i/nu,j/nv));
   for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;ix.push(a,b,a+1,b,b+1,a+1)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return mesh(g,m,p)}
+// 細かい部品は材質ごとに1つの形にまとめて描く(描画の回数を減らす)
+const O3=new T.Object3D();
+function bag(){const L=[];return{add(g,x=0,y=0,z=0,ry=0,rx=0,rz=0){O3.position.set(x,y,z);O3.rotation.set(rx,ry,rz,'YXZ');O3.updateMatrix();const q=(g.index?g.toNonIndexed():g.clone());q.applyMatrix4(O3.matrix);if(!q.attributes.normal)q.computeVertexNormals();L.push(q);return this},
+ at(g,r,a,y,rx=0,rz=0){return this.add(g,...at(r,a,y),a,rx,rz)},
+ make(l,c,p){if(!L.length)return null;let n=0;for(const g of L)n+=g.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3);let o=0;for(const g of L){P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);o+=g.attributes.position.count}
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.BufferAttribute(P,3));G.setAttribute('normal',new T.BufferAttribute(N,3));L.length=0;return mesh(G,M(l,c),p)}}}
+// 周方向に並べる部品を、断面表示用と全体表示用の2つにまとめる
+function aroundBag(n,l,c,fn,a0=0){const bc=bag(),bf=bag();for(let i=0;i<n;i++){const a=a0+i*2*Math.PI/n;if(!inCut(a))fn(bc,a);fn(bf,a)}bc.make(l,c,cutG);bf.make(l,c,fullG)}
+const LL=.33,LP=60*RAD,RP=1.53,DP=-.06; // ガイドベーンのレバーの長さと角度、調速リングのピンの半径と角度
+const BXG=(w,h,d)=>new T.BoxGeometry(w,h,d),CG=(r,h,s=8)=>new T.CylinderGeometry(r,r,h,s);
+const tube=(pts,r,s=8,rs=6)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),s,r,rs);
 
 // ---- 建屋 ----
 ring(1,'conc',box(3.75,6.2,6.7,6.95),'cutc');
@@ -89,21 +100,63 @@ for(const a of[.9,2.6])bx(1,'cab',.3,.12,.1,fixed,.58,a,8.215);
   for(let k=0;k<3;k++)mesh(new T.BoxGeometry(.1,.07,.03),M(1,k?'steel':'cut'),o,-w*.25+k*w*.25,1.08,d);for(let k=0;k<4;k++)mesh(new T.BoxGeometry(w*.7,.03,.02),M(1,'dark'),o,0,.25+k*.1,d)});
 {const c=new T.CatmullRomCurve3([[4.1,7,-1.7],[2.6,6.99,-1.3],[1.2,7.02,-.7],[.66,7.35,-.36]].map(p=>new T.Vector3(...p)));mesh(new T.TubeGeometry(c,30,.045,8),M(1,'cu'),fixed)}
 ring(1,'paint',box(.95,3.75,6.78,6.86));
+// 天井クレーン: 走行レール、ガーダ、トロリ、つり具。手前左は断面表示で外す
+{const cr=bag(),cf=bag(),rl=bag(),rf=bag(),yc=10.4;
+ for(const z of[-5.3,5.3])for(const[x0,x1]of[[-3.3,0],[0,3.3]]){const g=BXG(x1-x0,.32,.22),c=z>0&&x0<0;(c?cf:cr).add(g,(x0+x1)/2,yc,z);(c?rf:rl).add(BXG(x1-x0,.05,.06),(x0+x1)/2,yc+.185,z)}
+ for(const x of[-3,3])for(const z of[-5.3,5.3]){const c=z>0&&x<0;(c?cf:cr).add(BXG(.2,yc-7.11,.2),x,(yc+6.95-.16)/2,z)}
+ const X=2.2;for(const dz of[-.35,.35])cr.add(BXG(.28,.5,10.9),X+dz,yc+.45,0);cr.add(BXG(.9,.12,10.9),X,yc+.75,0);for(const z of[-5.3,5.3])cr.add(BXG(1.1,.35,.5),X,yc+.3,z);
+ cr.add(BXG(1.1,.45,1.2),X,yc+.95,.6);rl.add(CG(.015,1.8,6),X-.1,yc-.2,.6);rl.add(CG(.015,1.8,6),X+.1,yc-.2,.6);cr.add(BXG(.4,.3,.25),X,yc-1.15,.6);
+ {const g=new T.TorusGeometry(.13,.035,8,16,1.5*Math.PI);g.rotateZ(-.4);rl.add(g,X,yc-1.45,.6)}
+ cr.make(1,'paint',fixed);cf.make(1,'paint',fullG);rl.make(1,'dark',fixed);rf.make(1,'dark',fullG)}
+// 床の外周の手すり
+{const R=6.05,y=6.95;for(const[par,a0,a1,n]of[[cutG,-H,Math.PI,36],[fullG,0,2*Math.PI,48]]){const b=bag(),full=par===fullG;
+  for(const h of[.55,1.05])b.add(tube(range(a0,a1,n,a=>at(R,a,y+h)),.025,n*2,6));for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;if(full&&i===n)break;b.add(CG(.022,1.05,6),...at(R,a,y+.525))}b.make(1,'oil',par)}}
 // ---- 4: 発電機 ----
 cyl(2,'shaft',.32,.32,4.1,6.9,rotor);
-cyl(2,'dark',.62,.62,4.45,5.55,rotor);cyl(2,'iron',2.1,2.1,4.35,4.45,rotor);
-{const g=new T.LatheGeometry([[1.8,4.35],[2.12,4.35],[2.12,5.65],[1.8,5.65],[1.8,4.35]].map(p=>new T.Vector2(...p)),96);mesh(g,M(2,'iron'),rotor)}
-for(let i=0;i<8;i++){const a=i*45*RAD;for(const y of[4.65,5.35])bx(2,'paint',1.3,.16,.2,rotor,1.22,a,y);bx(2,'paint',1.2,.7,.06,rotor,1.2,a,5)}
-for(let i=0;i<24;i++){const a=i*15*RAD;bx(2,'iron',.3,1.2,.24,rotor,2.25,a,5);bx(2,'cu',.2,1.36,.4,rotor,2.25,a,5);bx(2,'steel',.09,1.26,.47,rotor,2.42,a,5);
-  for(const k of[-.16,0,.16]){const o=mesh(new T.CylinderGeometry(.017,.017,1.36,6),M(2,'cu'),rotor,...at(2.465,a+k/2.46,5))}
-  for(const y of[4.42,5.58])bx(2,'dark',.36,.05,.46,rotor,2.22,a,y)}
-for(const y of[4.33,5.67])mesh(new T.TorusGeometry(2.46,.022,6,96),M(2,'cu'),rotor,0,y,0).rotation.x=H;
+// 回転子スパイダー: ボス、8本のアーム(腹板・上下のフランジ・補強板)、積層リム
+{const lat=(pr,n=96)=>new T.LatheGeometry([...pr,pr[0]].map(p=>new T.Vector2(...p)),n);
+ cyl(2,'dark',.62,.62,4.5,5.5,rotor);const sp=bag(),ir=bag(),dk=bag(),st=bag();
+ for(const y of[4.45,5.5])sp.add(lat([[.3,y],[.78,y],[.78,y+.05],[.3,y+.05]]));
+ for(let i=0;i<8;i++){const a=i*45*RAD;sp.at(BXG(1.2,.9,.06),1.2,a,5);for(const y of[4.53,5.47])sp.at(BXG(1.2,.05,.24),1.2,a,y);
+  for(const r of[.9,1.25,1.6])sp.at(BXG(.035,.84,.22),r,a,5);
+  {const sh=new T.Shape([[0,0],[.34,0],[0,.3]].map(p=>new T.Vector2(...p))),g=new T.ExtrudeGeometry(sh,{depth:.04,bevelEnabled:false});g.translate(0,0,-.02);for(const sy of[1,-1]){const q=g.clone();if(sy<0)q.scale(1,-1,1);sp.add(q,...at(.62,a,5+sy*.04),a)}}
+  st.at(BXG(.07,1.26,.12),1.8,a,5)}
+ // リム: 積層の線と、磁極の間の通風穴
+ ir.add(lat([[1.8,4.36],[2.12,4.36],[2.12,5.64],[1.8,5.64]]));for(let k=1;k<12;k++)dk.add(lat([[1.797,4.36+k*.107],[1.8,4.36+k*.107],[1.8,4.364+k*.107],[1.797,4.364+k*.107]]));
+ for(let i=0;i<24;i++){const a=(i+.5)*15*RAD;for(const y of[4.62,4.88,5.12,5.38])dk.at(BXG(.34,.045,.07),1.96,a,y)}
+ // 制動用のブレーキリング(リムの下面)
+ st.add(lat([[1.62,4.3],[2.12,4.3],[2.12,4.36],[1.62,4.36]]));
+ // 磁極: 鉄心、円弧の磁極頭、段々の界磁巻線、絶縁のつば、制動巻線、極間の接続線
+ const shoe=(()=>{const z=.25,pts=[[2.35,-z*.62],[2.38,-z],...range(-1,1,12,t=>[2.465-.035*t*t,z*t]),[2.38,z],[2.35,z*.62]];const g=new T.ExtrudeGeometry(new T.Shape(pts.map(p=>new T.Vector2(...p))),{depth:1.2,bevelEnabled:false,curveSegments:2});g.rotateX(-H);g.translate(0,-.6,0);return g})();
+ const rr=(w,h,r)=>{const s=new T.Shape(),x=w/2,y=h/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s};
+ const ringSh=(w,h,iw,ih,r)=>{const s=rr(w,h,r);s.holes.push(rr(iw,ih,.03));return s},coil=(w,h,d,x0)=>{const g=new T.ExtrudeGeometry(ringSh(w,h,.24,1.24,.07),{depth:d,bevelEnabled:false,curveSegments:3});g.rotateY(H);g.translate(x0,0,0);return g};
+ const cu=bag(),fe=bag(),bar=CG(.016,1.32,6);
+ for(let i=0;i<24;i++){const a=i*15*RAD;fe.at(BXG(.24,1.2,.22),2.235,a,5);fe.add(shoe,0,5,0,a);for(const y of[4.385,5.615])st.at(BXG(.34,.03,.5),2.29,a,y);
+  for(let k=0;k<6;k++)cu.add(coil(.42-.012*(k%2),1.42,.027,2.14+k*.031),0,5,0,a);for(const x of[2.125,2.33])dk.add(coil(.46,1.46,.012,x),0,5,0,a);
+  for(const k of[-.18,-.09,0,.09,.18])cu.add(bar,...at(2.445,a+k/2.45,5));for(const y of[4.34,5.66])cu.at(BXG(.04,.03,.46),2.445,a,y);
+  cu.at(BXG(.03,.03,.32),2.445,a+7.5*RAD,5.66);cu.at(BXG(.03,.03,.32),2.445,a+7.5*RAD,4.34);
+  cu.at(BXG(.035,.035,.5),2.24,a+7.5*RAD,5.74);dk.at(BXG(.12,.9,.05),2.3,a+7.5*RAD,5)}
+ sp.make(2,'paint',rotor);ir.make(2,'iron',rotor);dk.make(2,'dark',rotor);st.make(2,'steel',rotor);cu.make(2,'cu',rotor);fe.make(2,'iron',rotor)}
 for(let i=0;i<12;i++){const a=i*30*RAD;const o=bx(2,'steel',.34,.14,.03,rotor,1.95,a,5.74);o.rotation.y=a+.5}
-ring(2,'iron',box(2.66,3.2,4.4,5.6));
-for(let k=0;k<5;k++)ring(2,'dark',box(2.655,3.215,4.6+k*.2,4.62+k*.2));
-around(72,(a,g)=>{bx(2,'cu',.2,1.5,.07,g,2.76,a,5);for(const[y,s]of[[5.86,1],[4.14,-1]]){const o=mesh(new T.CylinderGeometry(.035,.035,.42,6),M(2,'cu'),g,...at(2.9,a+.05,y));o.rotation.set(0,a,0);o.rotateX(s*.75);o.rotateZ(-s*.35)}});
-for(const y of[6.02,3.98])ring(2,'cu',box(2.95,3.06,y-.05,y+.05));
+// 固定子: 継鉄、歯とスロット、2層のコイル辺とくさび、通風ダクト、締付板とボルト、コイル端部
+ring(2,'iron',box(2.82,3.2,4.4,5.6));
+{const lc=(pr)=>[new T.LatheGeometry([...pr,pr[0]].map(p=>new T.Vector2(...p)),72,0,Q),new T.LatheGeometry([...pr,pr[0]].map(p=>new T.Vector2(...p)),96)];
+ const dc=bag(),df=bag(),sc=bag(),sf=bag();for(let k=1;k<10;k++){const y=4.4+k*.12;const[c,f]=lc(box(2.655,3.205,y-.01,y+.01));dc.add(c);df.add(f)}
+ for(const y of[4.36,5.6]){const[c,f]=lc(box(2.84,3.17,y,y+.04));sc.add(c);sf.add(f)}
+ dc.make(2,'dark',cutG);df.make(2,'dark',fullG);sc.make(2,'steel',cutG);sf.make(2,'steel',fullG)}
+const SL=5*RAD,PT=12.5*RAD;
+aroundBag(72,2,'iron',(b,a)=>b.at(BXG(.16,1.2,.15),2.74,a+SL/2,5));
+aroundBag(72,2,'dark',(b,a)=>b.at(BXG(.02,1.2,.075),2.672,a,5));
+aroundBag(72,2,'steel',(b,a)=>{for(const y of[4.37,5.63])b.at(BXG(.16,.02,.05),2.74,a+SL/2,y)});
+aroundBag(36,2,'steel',(b,a)=>{for(const y of[4.3,5.7])b.add(CG(.035,.05,6),...at(3.1,a,y));b.add(CG(.016,1.44,6),...at(3.1,a,5))},2.5*RAD);
+aroundBag(72,2,'cu',(b,a)=>{b.at(BXG(.055,1.32,.062),2.715,a,5);b.at(BXG(.055,1.32,.062),2.785,a,5);
+  for(const s of[1,-1]){const y0=5+s*.66,k=s>0?1:.78,Y=d=>y0+s*d*k;
+   b.add(tube([at(2.715,a,y0),at(2.73,a+PT*.25,Y(.13)),at(2.84,a+PT*.75,Y(.29)),at(2.925,a+PT,Y(.36))],.022,8,5));
+   b.add(tube([at(2.785,a,y0),at(2.8,a-PT*.25,Y(.11)),at(2.885,a-PT*.75,Y(.27)),at(2.935,a-PT,Y(.35))],.022,8,5));
+   b.add(BXG(.05,.06,.05),...at(2.93,a+PT,Y(.37)),a+PT)}});
+for(const y of[6.07,6.14,6.21])ring(2,'cu',box(2.97,3.05,y-.025,y+.025));ring(2,'cu',box(2.97,3.05,3.92,3.98));
 ring(2,'paint',box(3.42,3.5,3.95,6.15));for(const y of[4.4,5,5.6])ring(2,'paint',box(3.2,3.42,y-.03,y+.03));
+aroundBag(24,2,'paint',(b,a)=>b.at(BXG(.22,1.14,.03),3.31,a,5),7.5*RAD);
 around(6,(a,g)=>{const o=bx(2,'steel',.34,1.35,1.1,g,3.72,a,5);for(let k=0;k<9;k++)bx(2,'dark',.36,1.2,.02,g,3.72,a+(k-4)*.034,5)},30*RAD);
 // 推力軸受と上部ブラケット
 cyl(2,'shaft',.75,.75,6.3,6.42,rotor);cyl(2,'shaft',.5,.5,6.42,6.62,rotor);
@@ -120,8 +173,15 @@ around(6,(a,g)=>{const p=at(1.9,a);cyl(3,'dark',.13,.13,3.92,4.12,g,p[0],p[2],14
 cyl(4,'shaft',.32,.32,.3,2.46,rotor);
 ring(4,'paint',[[.4,.75],[.78,.75],[.78,1.4],[.4,1.4]]);ring(4,'cu',box(.335,.4,.8,1.35));
 ring(4,'steel',box(.8,1.05,.62,.8));
+{const a=2.75;mesh(tube([at(2.62,a,1.32),at(1.6,a,1.32),at(1.05,a,1.28),at(.8,a,1.12)],.03,24,8),M(4,'vane'),fixed);mesh(new T.CylinderGeometry(.06,.06,.1,14),M(4,'dark'),fixed,...at(1.9,a,1.32));
+ mesh(tube([at(1.0,a+.22,.66),at(1.25,a+.2,.86),at(2.62,a+.12,.92)],.028,24,8),M(4,'dark'),fixed)}
+// 点検用のはしご(水車ピット)
+{const a=1.25,b=bag(),t=new T.Vector3(-Math.sin(a),0,-Math.cos(a));for(const s of[-.17,.17]){const p=at(2.55,a,2.17);b.add(CG(.018,2.66,6),p[0]+t.x*s,p[1],p[2]+t.z*s)}
+ for(let y=1.0;y<3.45;y+=.26){b.add(CG(.012,.34,6),...at(2.55,a,y),0,0,H)}
+ for(let y=1.9;y<3.45;y+=.4){const g=new T.TorusGeometry(.3,.012,5,16,Math.PI);g.rotateX(H);b.add(g,...at(2.55,a,y),a+H)}b.make(4,'oil',fixed)}
 const oring=new T.Group();scene.add(oring);
 {const g=new T.LatheGeometry([[1.5,1],[1.72,1],[1.72,1.14],[1.5,1.14],[1.5,1]].map(p=>new T.Vector2(...p)),80);mesh(g,M(4,'oil'),oring)}
+{const b=bag(),d=bag();for(let i=0;i<20;i++){const a=i*2*Math.PI/20+DP;b.add(CG(.06,.05,12),...at(RP,a,1.165));d.add(CG(.026,.13,10),...at(RP,a,1.22))}b.make(4,'oil',oring);d.make(4,'dark',oring)}
 const servo=[];for(const s of[1,-1]){const g=new T.Group();fixed.add(g);const a=s>0?-.9:.9;g.userData={a,s};
   const b=mesh(new T.CylinderGeometry(.17,.17,1,20),M(4,'paint'),g);b.rotation.x=H;for(const z of[-.5,.5]){const f=mesh(new T.CylinderGeometry(.21,.21,.07,20),M(4,'dark'),g,0,0,z);f.rotation.x=H}
   const rod=mesh(new T.CylinderGeometry(.06,.06,1,12),M(4,'shaft'),g);rod.rotation.x=H;g.userData.rod=rod;servo.push(g)}
@@ -134,19 +194,42 @@ casing(0,Math.PI,cutG);casing(Q,2*Math.PI*.995,cutG);casing(0,2*Math.PI*.995,ful
 for(const a of[Math.PI,Q])surf(1,40,(u,v)=>{const t=.42+v*(2*Math.PI-.84),r=Rs(a)+.05*u,R1=Rc(a)-r*Math.cos(t);return at(Math.max(2.12,R1),a,.1+r*Math.sin(t))},M(5,'cut'),cutG);
 surf(24,30,(u,v)=>{const t=v*2*Math.PI,r=Rs(0)*(1+.04*u);return[Rc(0)-r*Math.cos(t),.1+r*Math.sin(t),u*3.4]},M(5,'paint'),fixed);
 for(const z of[1.2,2.9]){const o=mesh(new T.TorusGeometry(Rs(0)*1.04,.06,10,40),M(5,'dark'),fixed,Rc(0),.1,z)}
+{const P=(a,t,d=0)=>{const r=Rs(a)+d,R1=Rc(a)-r*Math.cos(t);return at(Math.max(2.14,R1),a,.1+r*Math.sin(t))},N=(a,t)=>{const v=new T.Vector3(...at(-Math.cos(t),a,Math.sin(t)));return v.normalize()};
+ const sc=bag(),sf=bag();for(let k=1;k<12;k++){const a=k*Math.PI/6,g=tube(range(.42,2*Math.PI-.42,24,t=>P(a,t,.006)),.012,48,5);if(!inCut(a))sc.add(g);sf.add(g)}
+ const lg=tube(range(.05,2*Math.PI*.99,60,a=>P(a,Math.PI,.006)),.012,120,5);sf.add(lg);sc.add(tube(range(.05,Math.PI,30,a=>P(a,Math.PI,.006)),.012,60,5));sc.add(tube(range(Q,2*Math.PI*.99,16,a=>P(a,Math.PI,.006)),.012,30,5));
+ sc.make(5,'dark',cutG);sf.make(5,'dark',fullG);
+ const up=new T.Vector3(0,1,0),put=(g,a,t,d,m,par)=>{const o=mesh(g,m,par,...P(a,t,d));o.quaternion.setFromUnitVectors(up,N(a,t));return o};
+ // マンホール(上側)と、流量を測る圧力の取出し口(ウィンターケネディ)
+ for(const par of[cutG,fullG]){put(new T.CylinderGeometry(.17,.17,.1,28),M(5,'paint'),.45,1.75,.03,par);put(new T.CylinderGeometry(.2,.2,.035,28),M(5,'steel'),.45,1.75,.09,par);
+  for(let k=0;k<10;k++){const o=put(new T.CylinderGeometry(.018,.018,.05,6),M(5,'dark'),.45,1.75,.12,par);const w=new T.Vector3(...at(.17,k*36*RAD,0)).applyQuaternion(o.quaternion);o.position.add(w)}
+  for(const t of[Math.PI,.75]){put(new T.CylinderGeometry(.028,.028,.16,10),M(5,'steel'),.95,t,.07,par);put(new T.CylinderGeometry(.045,.045,.05,8),M(5,'dark'),.95,t,.16,par)}}}
+ring(5,'steel',box(2.2,2.3,.5,.535));ring(5,'steel',box(2.2,2.3,-.335,-.3));
 ring(5,'steel',box(2.0,2.2,.36,.5));ring(5,'steel',box(2.0,2.2,-.3,-.16));
 const foil=(L,w)=>{const s=new T.Shape();s.moveTo(-L/2,0);s.quadraticCurveTo(-L/4,w,L/2,0);s.quadraticCurveTo(-L/4,-w,-L/2,0);return s};
 {const g=new T.ExtrudeGeometry(foil(.3,.09),{depth:.52,bevelEnabled:false});around(20,(a,p)=>{const o=mesh(g,M(5,'steel'),p,...at(2.1,a,-.16));o.rotation.set(-H,0,a+H+.55)},.08)}
 const gv=[];{const g=new T.ExtrudeGeometry(foil(.5,.1),{depth:.5,bevelEnabled:false});around(20,(a,p)=>{const o=new T.Group();p.add(o);o.position.set(...at(1.82,a));o.userData.a=a;
-  const b=mesh(g,M(5,'vane'),o,0,-.15,0);b.rotation.x=-H;const st=mesh(new T.CylinderGeometry(.045,.045,.65,10),M(5,'steel'),o,0,.67,0);
-  const lv=mesh(new T.BoxGeometry(.26,.06,.08),M(4,'steel'),o,-.11,.97,0);gv.push(o)})}
-ring(5,'iron',[[.45,.42],[2.0,.37],[2.0,.5],[1.1,.62],[.45,.62]]);ring(5,'iron',[[1.66,-.16],[2.0,-.16],[2.0,-.3],[1.75,-.36],[1.66,-.3]]);
+  const b=mesh(g,M(5,'vane'),o,0,-.15,0);b.rotation.x=-H;const st=mesh(new T.CylinderGeometry(.045,.045,.95,10),M(5,'steel'),o,0,.8,0);
+  // レバー: 軸の上で角度LPだけ振った向きに、長さLLの腕。先のピンからリンクで調速リングへ
+  const lv=new T.Group();o.add(lv);lv.rotation.y=LP;mesh(new T.CylinderGeometry(.075,.075,.1,16),M(4,'steel'),lv,0,1.2,0);mesh(new T.BoxGeometry(LL,.05,.075),M(4,'steel'),lv,LL/2,1.2,0);
+  mesh(new T.CylinderGeometry(.032,.032,.13,10),M(4,'dark'),lv,LL,1.22,0);mesh(new T.CylinderGeometry(.024,.024,.13,10),M(4,'cut'),lv,.13,1.22,0);
+  const lk=new T.Group();p.add(lk);mesh(new T.BoxGeometry(1,.035,.06),M(4,'steel'),lk);for(const e of[-.5,.5]){const q=mesh(new T.CylinderGeometry(.045,.045,.035,12),M(4,'steel'),lk,e,0,0);q.userData.end=1}
+  o.userData.lk=lk;gv.push(o)})}
+ring(5,'iron',[[.45,.42],[1.18,.42],[1.18,.47],[1.52,.47],[1.52,.395],[2.0,.37],[2.0,.5],[1.1,.62],[.45,.62]]);ring(5,'iron',[[1.66,-.16],[2.0,-.16],[2.0,-.3],[1.75,-.36],[1.66,-.3]]);
+// 上カバーの補強リブと、ガイドベーンの軸受の筒
+{const sh=new T.Shape([[.8,.62],[1.1,.62],[1.95,.5],[1.95,.6],[1.2,.8],[.8,.8]].map(p=>new T.Vector2(...p))),rib=new T.ExtrudeGeometry(sh,{depth:.04,bevelEnabled:false});rib.translate(0,0,-.02);
+ aroundBag(20,5,'iron',(b,a)=>b.add(rib,0,0,0,a),Math.PI/20);aroundBag(20,5,'steel',(b,a)=>{b.add(CG(.085,.24,16),...at(1.82,a,.62));b.add(CG(.11,.03,16),...at(1.82,a,.75))})}
 // ランナ
 const crown=v=>[1.58-1.22*Math.pow(v,.8),.36-.86*Math.pow(v,1.5)],band=v=>[1.62-.36*Math.sin(v*H),-.14-.86*v];
 mesh(new T.LatheGeometry(range(0,1,24,v=>new T.Vector2(crown(v)[0],crown(v)[1]+.03)),64),M(5,'steel'),rotor);
 cyl(5,'steel',.34,.5,.1,.42,rotor);mesh(new T.LatheGeometry([[.36,-.48],[.26,-.75],[.02,-.92]].map(p=>new T.Vector2(...p)),40),M(5,'steel'),rotor);
 mesh(new T.LatheGeometry([...range(0,1,18,v=>new T.Vector2(band(v)[0]+.005,band(v)[1])),...range(1,0,18,v=>new T.Vector2(band(v)[0]+.05,band(v)[1]))],64),M(5,'steel'),rotor);
-for(let i=0;i<13;i++){const a0=i*2*Math.PI/13;surf(8,18,(u,v)=>{const c=crown(v),b=band(v),r=c[0]+(b[0]-c[0])*u,y=c[1]+(b[1]-c[1])*u;return at(r,a0+.22*Math.sin(v*2.4)-1.0*Math.pow(v,1.7)*(1-.25*u),y)},M(5,'blade'),rotor)}
+// 羽根: 入口が厚く出口が薄い翼形。クラウンとバンドの付け根は厚くして丸みを付ける
+{const th=v=>Math.max(.004,.03*(2.969*Math.sqrt(v)-1.26*v-3.516*v*v+2.843*v**3-1.015*v**4)),fil=u=>1+1.6*Math.exp(-u/.045)+1.6*Math.exp(-(1-u)/.045);
+ for(let i=0;i<13;i++){const a0=i*2*Math.PI/13;surf(10,44,(u,q)=>{const sg=2*q-1,v=(1-Math.cos(Math.PI*Math.abs(sg)))/2,c=crown(v),b=band(v),r=c[0]+(b[0]-c[0])*u,y=c[1]+(b[1]-c[1])*u;
+  return at(r,a0+.22*Math.sin(v*2.4)-1.0*Math.pow(v,1.7)*(1-.25*u)+Math.sign(sg)*th(v)*fil(u)/r,y)},M(5,'blade'),rotor)}}
+// ラビリンス: バンドの外周とクラウンの上面に段々のすき間
+mesh(new T.LatheGeometry([[1.56,-.16],[1.655,-.16],[1.655,-.18],[1.625,-.18],[1.625,-.205],[1.655,-.205],[1.655,-.225],[1.625,-.225],[1.625,-.25],[1.655,-.25],[1.655,-.27],[1.56,-.27],[1.56,-.16]].map(p=>new T.Vector2(...p)),96),M(5,'steel'),rotor);
+for(const r of[1.24,1.34,1.44])mesh(new T.LatheGeometry([[r,.28],[r+.035,.28],[r+.035,.455],[r,.455],[r,.28]].map(p=>new T.Vector2(...p)),96),M(5,'steel'),rotor);
 // ---- B: 吸出し管 ----
 ring(6,'draft',[[1.3,-1.02],[1.36,-1.02],[1.66,-2.8],[1.6,-2.8]]);ring(5,'iron',box(1.36,1.75,-1.02,-.36));
 {const path=new T.CatmullRomCurve3([[0,-2.8,0],[0,-3.5,0],[.5,-4.4,0],[1.7,-4.95,0],[3.6,-5.05,0],[6.2,-4.95,0]].map(p=>new T.Vector3(...p)));
@@ -217,16 +300,24 @@ function swirl(dt,g){const h=hydro(g),ar=airOf(g),ak=ar.k,real=dt*$('m-slow').va
   fl.visible=water.visible&&seen()}
 const seen=()=>level===0||level===6;
 // ランナ出口の速度ベクトル(小窓の速度三角形と同じ色)
-const vec=new T.Group();scene.add(vec);const mkV=c=>{const m=new T.MeshBasicMaterial({color:lin(c)}),o=new T.Group();o.s=mesh(new T.CylinderGeometry(.022,.022,1,10),m,o);o.h=mesh(new T.ConeGeometry(.065,.17,14),m,o);vec.add(o);return o},VU=mkV(0x2fd0a6),VW=mkV(0xff9a52),VC=mkV(0x6cc0ff),UP=new T.Vector3(0,1,0);
+const vec=new T.Group();scene.add(vec);const mkV=c=>{const m=new T.MeshBasicMaterial({color:lin(c),depthTest:false}),o=new T.Group();o.s=mesh(new T.CylinderGeometry(.022,.022,1,10),m,o);o.h=mesh(new T.ConeGeometry(.065,.17,14),m,o);o.s.renderOrder=o.h.renderOrder=10;vec.add(o);return o},VU=mkV(0x2fd0a6),VW=mkV(0xff9a52),VC=mkV(0x6cc0ff),UP=new T.Vector3(0,1,0);
 function setV(o,a,b){const d=b.clone().sub(a),l=d.length();o.visible=l>.06;if(!o.visible)return;o.position.copy(a);o.quaternion.setFromUnitVectors(UP,d.normalize());const b1=Math.max(.01,l-.17);o.s.scale.y=b1;o.s.position.y=b1/2;o.h.position.y=l-.085}
-function vectors(h){const a=222*RAD,k=.05,o=new T.Vector3(...at(1.02,a,-1.12)),t=new T.Vector3(-Math.sin(a),0,-Math.cos(a)),U=o.clone().addScaledVector(t,21*k),C=o.clone().addScaledVector(t,h.cu2*k);C.y-=h.cm2*k;setV(VU,o,U);setV(VW,U,C);setV(VC,o,C)}
+// ランナ入口の速度ベクトル: 「速度三角形」の面を開いているときだけ。値は速度三角形の図(velo.js)と同じ式
+const VU1=mkV(0x2fd0a6),VW1=mkV(0xff9a52),VC1=mkV(0x6cc0ff),inV=[VU1,VW1,VC1],VP=[];
+const vtx=['u₁','w₁','c₁','u₂','w₂','c₂'].map((t,i)=>{const e=document.createElement('div');e.className='vtag';e.textContent=t;e.style.color=['#2fd0a6','#ff9a52','#6cc0ff'][i%3];e.hidden=true;$('stage').append(e);return e});
+const velTab=()=>document.documentElement.dataset.tab==='vel';
+function vectors(h){const a=222*RAD,k=.05,o=new T.Vector3(...at(1.02,a,-1.12)),t=new T.Vector3(-Math.sin(a),0,-Math.cos(a)),U=o.clone().addScaledVector(t,21*k),C=o.clone().addScaledVector(t,h.cu2*k);C.y-=h.cm2*k;setV(VU,o,U);setV(VW,U,C);setV(VC,o,C);
+ const q=h.qr,cm1=8.9*q,eh=.93-.5*(q-1)**2,cu1=(eh*9.81*HY.H+HY.u2*h.cu2)/HY.u1,k1=.055,o1=new T.Vector3(...at(1.64,a-22*RAD,.12)),ri=new T.Vector3(-Math.cos(a-22*RAD),0,Math.sin(a-22*RAD)),t1=new T.Vector3(-Math.sin(a-22*RAD),0,-Math.cos(a-22*RAD)),U1=o1.clone().addScaledVector(t1,HY.u1*k1),C1=o1.clone().addScaledVector(t1,cu1*k1).addScaledVector(ri,cm1*k1);
+ setV(VU1,o1,U1);setV(VW1,U1,C1);setV(VC1,o1,C1);const iv=velTab();inV.forEach(v=>v.visible=v.visible&&iv);
+ VP.length=0;VP.push(iv&&[o1,U1],iv&&[U1,C1],iv&&[o1,C1],iv&&[o,U],iv&&[U,C],iv&&[o,C])}
+function vlabels(w,h){vtx.forEach((e,i)=>{const p=VP[i];if(!vec.visible||!p){e.hidden=true;return}const f=[.8,.5,.55][i%3],d=[[4,-22],[6,-8],[-26,2]][i%3];v3.copy(p[0]).lerp(p[1],f).project(cam);e.hidden=false;e.style.transform=`translate(${(v3.x+1)*w/2+d[0]}px,${(1-v3.y)*h/2+d[1]}px)`})}
 // 圧力・流速の表示値
 let par=true,tri=true,hk='';
 function value(k,h,g){if(k==='air'||k==='valve'){const a=airOf(g);return k==='air'?`<b>空気 ${a.qa.toFixed(1)}%</b>`:`<b>開き ${(a.val*100).toFixed(0)}%</b>`}const u=(p,v)=>`<b>${g<.3&&k!=='out'?'':p.toFixed(0).replace('-','−')+' kPa / '}${v.toFixed(1)} m/s</b>`;
   return k==='in'?u(h.p0*9.81,h.v0):k==='r1'?u(h.p1*9.81,h.c1):k==='r2'?u(h.p2*9.81,h.c2):k==='out'?u(29.4,h.v3):h.rc?`<b>流速 ほぼ0 / 管径の約${(h.rc*100).toFixed(0)}%</b>`:'<b>なし</b>'}
-function readout(){const g=$('m-gate').value/100,h=hydro(g),key=[g,HY.H,HY.Hs,level,par,tri,water.visible,AIR.t,AIR.m,AIR.v,AIR.f].join();if(key===hk)return;hk=key;
-  LEVELS[level].p.forEach(([n,,,,k,off],i)=>{if(tagEls[i]){const ai=k==='air'||k==='valve';tagEls[i].hidden=ai?!AIR.t||!!off:!!k&&!par;tagEls[i].innerHTML=n+(k?value(k,h,g):'');tagEls[i].classList.toggle('core',k==='core')}});
-  const t=tri&&level>4;vec.visible=t;vectors(h);$('ov-tri').hidden=!t;$('ov-key').hidden=!(water.visible&&(seen()||level===5));$('ov-sw').hidden=!seen();$('ov-air').hidden=!AIR.t;
+function readout(){const g=$('m-gate').value/100,h=hydro(g),key=[g,HY.H,HY.Hs,level,par,tri,water.visible,AIR.t,AIR.m,AIR.v,AIR.f,velTab()].join();if(key===hk)return;hk=key;
+  LEVELS[level].p.forEach(([n,,,,k,off],i)=>{if(tagEls[i]){const ai=k==='air'||k==='valve';tagEls[i].hidden=ai?!AIR.t||!!off:!!k&&(!par||velTab()&&k!=='core');tagEls[i].innerHTML=n+(k?value(k,h,g):'');tagEls[i].classList.toggle('core',k==='core')}});
+  const t=tri&&level>4;vec.visible=t;vectors(h);$('ov-tri').hidden=!t||velTab();$('ov-key').hidden=!(water.visible&&(seen()||level===5));$('ov-sw').hidden=!seen();$('ov-air').hidden=!AIR.t;
   if(t){$('tri3').innerHTML=triSVG(h);$('tri3t').textContent=`開度${(g*100).toFixed(0)}%:${ZONE[h.zone][0]}`}}
 // ---- 操作 ----
 let run=!still,cut=true,hz=50,dragged=false;const goal={p:new T.Vector3(),t:new T.Vector3(),on:0};
@@ -237,13 +328,15 @@ const lab=()=>{$('m-slowo').textContent='実速の'+$('m-slow').value+'%';$('m-g
 $('m-slow').oninput=lab;$('m-gate').oninput=()=>{lab();gate()};lab();
 function sync(){cutG.visible=cut;fullG.visible=!cut}sync();
 function gate(){const g=$('m-gate').value/100;if(!run&&water.visible)swirl(0,g);for(const o of gv)o.rotation.y=o.userData.a+H+.12+.75*g; // 0%で周方向、開くほど半径方向へ
-  oring.rotation.y=-.16*g;for(const s of servo){const{a,s:d,rod}=s.userData,p=at(1.95,a,1.07);s.position.set(p[0],p[1]+.2,p[2]);s.rotation.y=a;const k=.55+.25*(d>0?g:1-g);rod.position.z=d*k}}
+  oring.rotation.y=-.16*g;for(const o of gv){const{a,lk}=o.userData,ry=o.rotation.y,c=at(1.82,a),A=new T.Vector3(c[0]+LL*Math.cos(ry+LP),1.25,c[2]-LL*Math.sin(ry+LP)),B=new T.Vector3(...at(RP,a+DP-.16*g,1.25)),d=B.clone().sub(A),l=d.length();
+   lk.position.copy(A).add(B).multiplyScalar(.5);lk.rotation.y=Math.atan2(-d.z,d.x);lk.children[0].scale.x=l;lk.children[1].position.x=-l/2;lk.children[2].position.x=l/2}for(const s of servo){const{a,s:d,rod}=s.userData,p=at(1.95,a,1.07);s.position.set(p[0],p[1]+.2,p[2]);s.rotation.y=a;const k=.55+.25*(d>0?g:1-g);rod.position.z=d*k}}
 gate();
 const tags=$('stage');let tagEls=[];
 view=i=>{const l=LEVELS[i];for(const[j,m]of mats.entries())for(const k in m){const on=!i||j===i,x=m[k];x.transparent=!on;x.opacity=on?1:.1;x.depthWrite=on;x.needsUpdate=true}
   tagEls.forEach(e=>e.remove());tagEls=l.p.map(([n])=>{const e=document.createElement('div');e.className='tag';e.textContent=n;tags.append(e);return e});hk='';if(!run)swirl(0,$('m-gate').value/100);readout();
-  const k=Math.max(1,1.18/cam.aspect);goal.t.set((l.tx??0)*(cam.aspect<.9&&i===6?.1:1),l.y,l.tz??0);goal.p.set(-.5,l.e??.36,.8).normalize().multiplyScalar(l.d*k).add(goal.t);goal.on=1;Z.moved=false;Z.base(l.d*k);Z.fit();if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0}};
-ctl.addEventListener('start',()=>goal.on=0);const Z=zoom3d($('stage'),cam,ctl,()=>view(level));
+  const k=Math.max(1,1.18/cam.aspect);goal.t.set((l.tx??0)*(cam.aspect<.9&&i===6?.1:1),l.y,l.tz??0);goal.p.set(-.5,i===5&&velTab()?.5:l.e??.36,.8).normalize().multiplyScalar(l.d*k).add(goal.t);goal.on=1;Z.moved=false;Z.base(l.d*k);Z.fit();if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0}};
+ctl.addEventListener('start',()=>goal.on=0);
+new MutationObserver(()=>{if(level===5)view(5)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-tab']});const Z=zoom3d($('stage'),cam,ctl,()=>view(level));
 function size(){const w=stage.clientWidth,h=R.domElement.clientHeight;if(!w||!h){R.setSize(2,2,false);return}R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Z.moved)R.render(scene,cam);else view(level)}
 new ResizeObserver(size).observe(stage);
 const v3=new T.Vector3();
@@ -251,7 +344,7 @@ function labels(){const w=stage.clientWidth,h=stage.clientHeight,L=[],Rr=[];
   LEVELS[level].p.forEach(([,x,y,z],i)=>{v3.set(x,y,z).project(cam);const o={i,x:(v3.x+1)*w/2,y:(1-v3.y)*h/2};if(!tagEls[i].hidden)(o.x<w/2?L:Rr).push(o)});const ov=$('ov'),flo=getComputedStyle(ov).position==='absolute',lim=k=>flo&&!$(k).hidden?h-$(k).offsetHeight-14:h;
   let s='';for(const[side,a]of[[0,L],[1,Rr]]){a.sort((p,q)=>p.y-q.y);const Hh=lim(side?'ov-key':'ov-tri'),hs=a.map(o=>tagEls[o.i].offsetHeight+7);let y=10,rest=hs.reduce((p,q)=>p+q,0);a.forEach((o,k)=>{o.ty=Math.max(y,Math.min(o.y-12,Hh-rest));rest-=hs[k];y=o.ty+hs[k]});
     for(const o of a){const e=tagEls[o.i],tx=side?w-e.offsetWidth-8:8;e.style.transform=`translate(${tx}px,${o.ty}px)`;e.style.left=e.style.top=0;const ex=side?tx:tx+e.offsetWidth;s+=`<path d="M${ex} ${o.ty+12}L${o.x} ${o.y}" stroke="#f2f8f7" stroke-width="1.3"/><circle cx="${o.x}" cy="${o.y}" r="3.5" fill="#ff7a5f" stroke="#fff"/>`}}
-  $('leads').innerHTML=s}
+  $('leads').innerHTML=s;vlabels(w,h)}
 let last=0;function frame(t){if(cur!=='model'){last=0;return}requestAnimationFrame(frame);const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
   if(run){rotor.rotation.y+=dt*(hz/12)*2*Math.PI*$('m-slow').value/100;if(water.visible){flow(dt,$('m-gate').value/100);if(seen())swirl(dt,$('m-gate').value/100);else fl.visible=vr.visible=dc.visible=ab.visible=false}}
   {const g=$('m-gate').value/100,h=hydro(g);const ak=airOf(g).k;SND.set(run?{flow:water.visible?.25+.6*h.qr:0,hum:.7,speed:hz/50,rope:ak*(h.zone===1?Math.min(1,.4+h.S*.4):h.zone===0?.5:h.zone===3?.35:0)}:{})}

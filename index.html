@@ -64,7 +64,7 @@
 <div class="band" style="background:var(--pane)"><div class="in"><h2>全部のページ</h2>
 <div class="hm-g"><div><h3>発電機</h3><ul><li><a href="#model">3Dモデル</a><p>断面、旋回流、給気管、キャビテーション</p></li><li><a href="#stator">固定子</a><p>分解図、巻き方の種類、冷却と温度、絶縁の診断、起動前の点検と乾燥</p></li><li><a href="#rotor">回転子</a><p>磁極の分解、界磁巻線の電気の通り道</p></li><li><a href="#exciter">励磁装置</a><p>サイリスタ式とブラシレス式の電流の流れ、励磁の制限器</p></li><li><a href="#bearing">軸受と主軸まわり</a><p>スラスト軸受、封水装置、ブレーキ、軸振れ、軸電流、空隙の監視</p></li></ul></div>
 <div><h3>水車</h3><ul><li><a href="#runner">ランナ</a><p>比速度と水車の選び方、バランスホール、摩耗とキャビテーション、補修、ペルトン水車、圧力脈動、効率試験</p></li><li><a href="#gate">案内羽根</a><p>操作機構、ステーベーンとの流れ、部品とすき間の調整</p></li><li><a href="#valve">入口弁</a><p>弁の形と開閉の手順、取水口とスクリーン、放流と下流の安全</p></li><li><a href="#kaplan">可変翼</a><p>カプラン水車の羽根操作、圧油導入装置、バルブ水車</p></li><li><a href="#pump">揚水</a><p>ポンプ水車、揚水の起動と空気の流れ、可変速揚水</p></li></ul></div>
-<div><h3>運転と保護</h3><ul><li><a href="#simulator">励磁・GOV</a><p>AVR、調速機、同期投入のシミュレータ、系統の周波数制御</p></li><li><a href="#sequence">運転</a><p>起動と停止の順序、油管・水管系統、ブラックスタート、遠方監視制御</p></li><li><a href="#oilunit">圧油装置</a><p>アンローダ、油面調整弁、空気の補給</p></li><li><a href="#fault">事故・保護</a><p>12種類の事故、水撃作用、主回路、主変圧器、地絡保護、試運転の試験、警報の対応、巡視と点検</p></li></ul></div>
+<div><h3>運転と保護</h3><ul><li><a href="#simulator">励磁・GOV</a><p>AVR、調速機、同期投入のシミュレータ、ガバナフリーと負荷制限、バランスメータ、系統の周波数制御</p></li><li><a href="#sequence">運転</a><p>起動と停止の順序、油管・水管系統、ブラックスタート、遠方監視制御</p></li><li><a href="#oilunit">圧油装置</a><p>アンローダ、油面調整弁、空気の補給</p></li><li><a href="#fault">事故・保護</a><p>12種類の事故、水撃作用、主回路、主変圧器、地絡保護、試運転の試験、警報の対応、巡視と点検</p></li></ul></div>
 <div><h3>理論と試験</h3><ul><li><a href="#theory">理論と特性</a><p>等価回路、短絡比、安定度</p></li><li><a href="#exam">電験問題</a><p>過去問をもとにした問題と解説</p></li><li><a href="#drill">計算ドリル</a><p>数値を変えて繰り返し解く</p></li><li><a href="#numbers">制御器具番号</a><p>一問一答</p></li></ul></div></div>
 <p class="hm-h">用語から探すときは、画面上の「索引」を使います。3Dモデルはドラッグで回せます。各ページの「動画」では、要点を復習できます。</p></div></div>
 </section>
@@ -438,7 +438,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div><h2>GOV:回転速度から開度を決める</h2><div class="scroll"><svg viewBox="0 0 560 190" class="bd" id="bd-gov" role="img" aria-label="調速機のブロック線図"></svg></div>
 <p>速度偏差をPIDで演算し、サーボモータでガイドベーンを動かします。水車は開度を開いた瞬間に水圧が下がり、出力が一度<b>逆向き</b>に振れます。閉鎖を速めると速度上昇は減りますが、水圧上昇(水撃作用)が大きくなります。</p><div class="ctl" id="s-gov"></div></div>
 <div style="grid-column:1/-1"><h3>計算モデル</h3><p class="note" style="max-width:none">発電機:1軸モデル($x_d=1.0,\ x_q=0.65,\ x_d'=0.3,\ T_{d0}'=5\,\mathrm s,\ H=3.5\,\mathrm s$、定格50 Hz)。系統リアクタンス0.3。水車:損失のない水圧管1本の剛性水柱モデル。励磁用変圧器の二次は400 V相当です。制動巻線の過渡、AVR・GOVの保護や制限機能の多くは省略しています。値は教材用の代表値で、実機の設定には使えません。</p></div>
-</div></div><div class="band" id="fc-top"><div class="in" id="fc-in"></div></div>
+</div></div><div class="band" id="gl-top"><div class="in" id="gl-in"></div></div><div class="band" id="fc-top"><div class="in" id="fc-in"></div></div>
 </section>
 
 <!-- ======== 4 ======== -->
@@ -695,7 +695,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
 {const en=LANG==='en',both=['lib','kit3d','vaneflow','relief'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab fc gov3d react valve valve3d is ds kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui vf3d gd pt bg bq sv ag cr pl ts bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gl fc gov3d react valve valve3d is ds kaplan kit3d fr3d gw3d oil3d oilhead vaneflow vaneui vf3d gd pt bg bq sv ag cr pl ts bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 <script>// 日付と時刻。ホームのボタンの下に、スマホでも出す
 {const wd=LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','月','火','水','木','金','土'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const c=()=>{let e=document.getElementById('hm-ck');if(!e){const a=document.querySelector('#p-home .hm-b');if(!a)return;e=document.createElement('p');e.id='hm-ck';a.after(e)}const d=new Date(),t=d.toTimeString().slice(0,8),x=LANG==='en'?`${wd[d.getDay()]}, ${mo[d.getMonth()]} ${d.getDate()}  ${t}`:`${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}） ${t}`;if(e.textContent!==x)e.textContent=x};c();setInterval(c,1000)}</script>

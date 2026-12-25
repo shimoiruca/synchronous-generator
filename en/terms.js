@@ -220,6 +220,12 @@ Trash rake|trash rack cleaner|is-top|Machine that rakes debris off the trash rac
 Discharge warning|dam release warning|ds-top|Sirens and announcements downstream before a release
 Hydro control center|remote control|rc-top|Center that monitors and operates distant plants and dams
 Weld overlay|weld repair|rm-top|Repairing eroded areas by building up with weld metal
+Governor-free operation|governor free GF|gl-top|Load limit at maximum; output changes with frequency
+Load-limit operation|constant output|gl-top|Load limit holds the opening to keep output constant
+Load limiter|77|gl-top|77; sets the upper limit of guide vane opening
+Load setter|65P|gl-top|65P; raises and lowers output while paralleled
+Balance meter|balance indicator|gl-top|Shows the difference between the governor's requested and actual openings
+Low value select|minimum select|gl-top|Uses the lower of speed control and load limit as the command
 Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
 Main transformer|main transformer step-up|mc-top|Raises generator voltage to transmission voltage
 Phase-reversing disconnector|phase reversing disconnector|mc-top|Swaps phase sequence for pumping

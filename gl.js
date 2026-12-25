@@ -16,8 +16,8 @@ $('gl-in').innerHTML=tex(`<p>運転中の調速機は、<b>負荷設定(65P)</b>
 <div id="gl-e"><h2>参考資料</h2><p class="note">系統の周波数は外から与え、出力は開度に比例すると簡単にしています。数値は例です。<br><a href="https://patents.google.com/patent/JP4839992B2/ja">ガバナフリー運転と定出力運転の切り替え(JP4839992B2)</a>、<a href="https://patents.google.com/patent/JP5797513B2/ja">負荷設定器65P・速度設定器65F・負荷制限器77と低値選択(JP5797513B2)</a>、<a href="https://patents.google.com/patent/JPS60222902A/ja">負荷制限運転と周波数の上昇(JPS60222902A)</a>、<a href="https://patents.google.com/patent/JP5868100B2/ja">負荷制限モードと周波数への応答(JP5868100B2)</a></p></div>`);
 const out=(id,v)=>$(id).previousElementSibling.textContent=v,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const req=()=>cl(P65+(50-f)/50/R,0,1),cmd=()=>Math.min(req(),L);
-function charts(){const g=req(),X=[-60,0];
- if($('gl-g').clientWidth)plot($('gl-g'),{x:X,y:[0,100],xt:[-60,-45,-30,-15,0],yt:[0,25,50,75,100],xl:'時間 [秒](0がいま)',yl:'開度 [%]',h:200,s:[{d:T.map(p=>[p[0],p[2]*100]),c:'--c2',n:'求める開度',w:1.6,dash:1,at:[-58,Math.min(96,(T[0]?.[2]??g)*100+5)]},{d:T.map(p=>[p[0],p[3]*100]),c:'--red',n:L<.999?'負荷制限':'',w:1.4,dash:1,at:[-30,Math.min(97,L*100+5)]},{d:T.map(p=>[p[0],p[1]*100]),c:'--c1',n:'実際の開度',w:2.6,at:[-2,cl(y*100-8,6,94),'end']}],pts:[]});
+function charts(){const g=req(),X=[-20,0],last=T.at(-1)||[0,y,g,L],lb=(v,o)=>Math.max(6,Math.min(99,v*100+o));
+ if($('gl-g').clientWidth)plot($('gl-g'),{x:X,y:[0,105],xt:[-20,-15,-10,-5,0],yt:[0,25,50,75,100],xl:'時間 [秒](0がいま)',yl:'開度 [%]',h:200,s:[{d:T.map(p=>[p[0],p[3]*100]),c:'--red',n:L<.999?'負荷制限':'',w:1.4,dash:1,at:[-6,lb(L,4),'end']},{d:T.map(p=>[p[0],p[2]*100]),c:'--c2',n:Math.abs(last[2]-last[1])>.01?'求める開度':'',w:1.8,dash:1,at:[-.3,lb(last[2],last[2]>last[1]?5:-7),'end']},{d:T.map(p=>[p[0],p[1]*100]),c:'--c1',n:'実際の開度',w:2.6,at:[-.3,lb(last[1],last[2]>last[1]?-7:5),'end']}],pts:[]});
  if($('gl-h').clientWidth){const F=[],D=[];for(let fq=48.8;fq<=51.2001;fq+=.02){const gg=cl(P65+(50-fq)/50/R,0,1);D.push([gg*100,fq]);F.push([Math.min(gg,L)*100,fq])}
   plot($('gl-h'),{x:[0,100],y:[48.8,51.2],xt:[0,25,50,75,100],yt:[48.8,49.2,49.6,50,50.4,50.8,51.2],yf:v=>v.toFixed(1),xl:'出力(開度) [%]',yl:'周波数 [Hz]',h:240,s:[{d:D,c:'--sub',n:'',w:1,dash:1},{d:F,c:'--c1',n:'調定率の線',w:2.6,at:[Math.min(F[F.length-1][0]+3,70),51.05]},{d:[[0,50],[100,50]],c:'--grid',n:'',w:1},...(L<.999?[{d:[[L*100,48.8],[L*100,51.2]],c:'--red',n:'負荷制限',w:1.2,dash:1,at:[L*100-2,48.95,'end']}]:[])],pts:[{x:y*100,y:f,n:`${(y*100).toFixed(0)}%・${f.toFixed(2)} Hz`,a:y>.6?'end':'start',dx:y>.6?-9:9}]})}}
 function say(){const g=req(),c=cmd(),b=g-y,lim=L<.999&&g>L+.002,mv=Math.abs(c-y)>.004;
@@ -32,8 +32,8 @@ function ui(){out('gl-p',(P65*100).toFixed(0)+'%');out('gl-l',(L*100).toFixed(0)
  [...$('gl-f').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===ft));[...$('gl-r').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===R));const md=L>=.999?'gf':req()>L+.002?'ll':'';[...$('gl-m').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===md))}
 function show(){const g=req();charts();say();$('gl-v').innerHTML=[['求める開度',(g*100).toFixed(1)+'%'],['負荷制限',(L*100).toFixed(0)+'%'],['実際の開度(出力)',(y*100).toFixed(1)+'%'],['周波数',f.toFixed(2)+' Hz']].map(([p,q])=>`<div>${p}<b>${q}</b></div>`).join('')}
 function step(dt){f+=(ft-f)*Math.min(1,dt/1.5);const c=cmd(),d=c-y;y+=cl(d*Math.min(1,dt/1.2),-.04*dt,.04*dt);if(jump&&Math.abs(cmd()-y)<.003)jump=0;
- acc+=dt;if(acc>=.25){acc=0;T=T.map(p=>[p[0]-.25,p[1],p[2],p[3]]).filter(p=>p[0]>=-60);T.push([0,y,req(),L])}}
-function settle(){f=ft;y=cmd();T=[];for(let i=-60;i<=0;i+=.25)T.push([i,y,req(),L])}
+ acc+=dt;if(acc>=.1){acc=0;T=T.map(p=>[p[0]-.1,p[1],p[2],p[3]]).filter(p=>p[0]>=-20.01);T.push([0,y,req(),L])}}
+function settle(){f=ft;y=cmd();T=[];for(let i=-200;i<=0;i++)T.push([i/10,y,req(),L])}
 const changed=()=>{note='';if(still){settle()}ui();show()};
 $('gl-p').oninput=e=>{jump=0;P65=e.target.value/100;changed()};
 $('gl-l').oninput=e=>{const nl=e.target.value/100;jump=nl>L&&Math.min(req(),nl)-y>.05?1:jump&&nl>=L?1:0;L=nl;changed();if(jump)say()};
@@ -41,7 +41,7 @@ $('gl-f').onclick=e=>{const v=e.target.dataset.f;if(v===undefined)return;ft=+v;c
 $('gl-r').onclick=e=>{const v=e.target.dataset.r;if(v===undefined)return;R=+v;changed()};
 $('gl-m').onclick=e=>{const m=e.target.dataset.m;if(!m)return;jump=0;
  if(m==='gf'){const g=req();P65=cl(P65-(g-y),0,1);L=1;changed();note='負荷設定を下げて求める開度をいまの開度にそろえてから、負荷制限を上限へ上げました。'}
- else{L=Math.round(y*100)/100;P65=1;changed();note='負荷制限をいまの開度まで下げてから、負荷設定を上限へ上げました。'}
+ else{L=Math.round(cmd()*100)/100;P65=1;changed();note='負荷制限をいまの開度まで下げてから、負荷設定を上限へ上げました。'}
  say()};
 settle();ui();show();addEventListener('resize',()=>charts());
 let last=0,fr=0;const loop=ts=>{const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(cur==='simulator'&&$('gl-g').getBoundingClientRect().width&&!still){step(dt);fr+=dt;if(fr>.1){fr=0;show()}}requestAnimationFrame(loop)};requestAnimationFrame(loop);

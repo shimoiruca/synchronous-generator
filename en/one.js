@@ -1,6 +1,6 @@
 {const pg=$('p-model'),H=document.documentElement,el=(h,p)=>{const t=document.createElement('template');t.innerHTML=h.trim();const n=t.content.firstChild;p?.append(n);return n};
 const ONE=el('<div id="one"><div id="one-l"></div><div id="one-r"><div id="one-t" role="group" aria-label="Topics"></div><div id="one-p"></div></div><div id="one-b" class="ctl"></div></div>');pg.prepend(ONE);
-const dlg=el('<dialog id="one-d" aria-label="Solution"><div class="one-h"><b></b><button type="button">Close</button></div><div id="one-x"></div></dialog>',pg);
+const dlg=el('<dialog id="one-d" aria-label="Solution"><div class="one-h"><b></b><span><button type="button" class="one-mv">Up</button><button type="button" class="one-cl">Close</button></span></div><div id="one-x"></div></dialog>',pg);
 window.see3d=()=>{};
 const L=$('one-l');pg.querySelectorAll('style').forEach(e=>pg.append(e));L.append($('lift'),$('stage').parentElement);const kn=document.querySelector('#p-model .knobs');L.append(kn);
 const vb=el('<button type="button" id="one-v" aria-expanded="false">View</button>');L.append(vb);vb.onclick=()=>{const o=kn.classList.toggle('open');vb.setAttribute('aria-expanded',o)};
@@ -22,13 +22,19 @@ for(const t of T){const p=t.p=el(`<div class="o-p" data-k="${t.k}" hidden></div>
  const C=el('<div class="o-k"></div>');C.append(...t.c());const G=t.g.map(a=>cell(...a)),sg=el('<div class="o-s" role="group" aria-label="Switch diagram"></div>'),big=t.k!=='swirl';
  const W=big?[['Controls',C],...G.map((c,i)=>[t.g[i][1].split('<')[0],c])]:G.map((c,i)=>[t.g[i][1],c]);if(!big)C.classList.add('st');
  W.forEach(([n,c],i)=>{const b=el(`<button type="button">${n}</button>`,sg);b.onclick=()=>{W.forEach(([,d],j)=>{d.classList.toggle('on',i===j);sg.children[j].setAttribute('aria-pressed',i===j)});redraw()}});
- const gg=el(`<div class="o-gs n${G.length}"></div>`);gg.append(...G);$(t.s).classList.add('o-y');const yr=el('<div class="o-yr"></div>');yr.append($(t.s),m);p.append(C,sg,gg,$(t.r),yr);const m2=mk();m2.textContent='Solution';sg.children[big?1:0].click();sg.append(m2)}
+ const gg=el(`<div class="o-gs n${G.length}"></div>`);gg.append(...G);$(t.s).classList.add('o-y');const yr=el('<div class="o-yr"></div>');yr.append($(t.s),m);p.append(C,sg,gg,$(t.r),yr);if(t.k==='swirl'||t.k==='air')yr.append(el(' <a class="o-m o-lk" href="#dp-top">To pressure pulsation</a>'));const m2=mk();m2.textContent='Solution';sg.children[big?1:0].click();sg.append(m2)}
 const X=$('one-x');for(const t of T)for(const i of t.ids)X.append($(i));const pb=$('path').closest('.band');X.append(pb);
 pg.querySelectorAll(':scope>.hall,:scope>.band').forEach(e=>e.remove());X.querySelectorAll('figure,#w-see,#ar-see').forEach(e=>e.remove());
-function open(t){[...X.children].forEach(e=>e.hidden=t.ids.length?!t.ids.includes(e.id):e!==pb);dlg.querySelector('.one-h b').textContent=t.n;dlg.showModal();X.scrollTop=0}
-dlg.querySelector('button').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('a[href^="#"]'))dlg.close()});
+let shown=null,up=false;const wide=()=>innerWidth>=900;
+function place(){const r=$('one-l').getBoundingClientRect(),W=Math.min(560,Math.max(360,r.width-16)),top=Math.max(64,r.top+8);dlg.classList.toggle('sheet',!wide());dlg.classList.toggle('up',up);
+ if(wide())Object.assign(dlg.style,{left:Math.max(8,r.left+8)+'px',top:top+'px',width:W+'px',height:Math.min(innerHeight-top-12,820)+'px'});else dlg.removeAttribute('style');dlg.querySelector('.one-mv').textContent=up?'Down':'Up'}
+function open(t){shown=t;[...X.children].forEach(e=>e.hidden=t.ids.length?!t.ids.includes(e.id):e!==pb);dlg.querySelector('.one-h b').textContent=t.n+' explained';if(!dlg.open){dlg.show();place()}X.scrollTop=0}
+dlg.querySelector('.one-cl').onclick=()=>dlg.close();dlg.querySelector('.one-mv').onclick=()=>{up=!up;place()};dlg.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))dlg.close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)dlg.close()});addEventListener('resize',()=>{if(dlg.open&&!wide())place()});
+{const hd=dlg.querySelector('.one-h');let d=null;hd.addEventListener('pointerdown',e=>{if(!wide()||e.target.closest('button'))return;const r=dlg.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};hd.setPointerCapture(e.pointerId)});
+ hd.addEventListener('pointermove',e=>{if(!d)return;dlg.style.left=Math.min(innerWidth-120,Math.max(0,e.clientX-d.x))+'px';dlg.style.top=Math.min(innerHeight-60,Math.max(0,e.clientY-d.y))+'px'});hd.addEventListener('pointerup',()=>d=null)}
 function redraw(){dispatchEvent(new Event('resize'))}
-function tab(k,user){const t=T.find(t=>t.k===k);if(!t)return;now=k;for(const q of T){q.p.hidden=q!==t;q.b.setAttribute('aria-pressed',q===t)}H.dataset.tab=k;
+function tab(k,user){const t=T.find(t=>t.k===k);if(!t)return;now=k;if(dlg.open&&shown!==t)open(t);for(const q of T){q.p.hidden=q!==t;q.b.setAttribute('aria-pressed',q===t)}H.dataset.tab=k;
  if(user&&t.lv&&$('lift').children[t.lv].getAttribute('aria-pressed')!=='true')$('lift').children[t.lv].click();if(k==='air'&&user&&!AIR.t)$('w-arc').querySelector('[data-t="2"]').click();redraw();requestAnimationFrame(redraw)}
 window.plotH=s=>{const p=s.parentElement;return p?.classList.contains('o-c')?Math.max(84,p.clientHeight):0};
 const MAP={rel:'swirl','w-swirl':'swirl','w-vel':'vel','w-air':'air','w-power':'power','w-press':'press','w-hill':'hill'};

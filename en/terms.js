@@ -64,7 +64,12 @@ Stator core|stator core|stator|Flux path of stacked silicon steel
 Corona shield|corona shield|stator|Suppresses discharge on the coil surface
 Converter (electro-hydraulic)|converter electro-hydraulic|go-top|Turns a signal into valve motion
 Surge tank|surge tank|wh-top|Eases water hammer
-Differential pressure transmitter|differential pressure transmitter|oilunit|Measures oil level from pressure difference
+DP transmitter|differential pressure transmitter|dt-top|Measures oil level from a pressure difference
+Safety valve|relief valve|rv-top|Opens above the set pressure and relieves oil
+Reseat pressure|closing pressure|rv-top|Pressure at which an open safety valve closes
+Blowdown|blow-down|rv-top|Difference between set and reseat pressures
+Equalizing valve|three-valve manifold|dt-top|Puts both sides of a DP transmitter at the same pressure for a zero check
+Isolating diaphragm|seal diaphragm|dt-top|Membrane at the DP transmitter inlet that passes only pressure to the fill fluid
 Thyristor|thyristor|exciter|Firing time changes the DC voltage
 Thyristor excitation|thyristor excitation|simulator|Voltage set by firing angle α
 Differential relay|differential relay|fault|Device number 87

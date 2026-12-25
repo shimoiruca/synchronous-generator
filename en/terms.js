@@ -224,7 +224,6 @@ Governor-free operation|governor free GF|gl-top|Load limit at maximum; output ch
 Load-limit operation|constant output|gl-top|Load limit holds the opening to keep output constant
 Load limiter|77|gl-top|77; sets the upper limit of guide vane opening
 Load setter|65P|gl-top|65P; raises and lowers output while paralleled
-Balance meter|balance indicator|gl-top|Shows the difference between the governor's requested and actual openings
 Low value select|minimum select|gl-top|Uses the lower of speed control and load limit as the command
 Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
 Main transformer|main transformer step-up|mc-top|Raises generator voltage to transmission voltage

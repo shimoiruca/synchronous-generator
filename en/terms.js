@@ -231,7 +231,7 @@ Load limiter|77|gl-top|77; sets the upper limit of guide vane opening
 Load setter|65P|gl-top|65P; raises and lowers output while paralleled
 Low value select|minimum select|gl-top|Uses the lower of speed control and load limit as the command
 Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
-Main transformer|main transformer step-up|mc-top|Raises generator voltage to transmission voltage
+Main transformer|main transformer|tr-top|Steps generator voltage up to transmission voltage
 Phase-reversing disconnector|phase reversing disconnector|mc-top|Swaps phase sequence for pumping
 Differential protection|differential protection 87|mc-top|Compares currents at both ends of a zone
 Pelton turbine|pelton turbine|pw-top|High-head turbine with jets on buckets
@@ -239,8 +239,37 @@ Impulse turbine|impulse turbine|pw-top|Uses only jet speed
 Needle valve|needle valve spear|pw-top|Changes the jet diameter
 Deflector|deflector jet|pw-top|Diverts the jet on load rejection
 Bucket|bucket pelton|pw-top|Splits and turns back the jet
+Electrical isolation|electrical isolation|sa-top|Switch off, lock, test, ground, in that order
+Short-circuit grounding|short-circuit grounding|sa-top|Protects people if voltage arrives by mistake
+Voltage test|voltage test|sa-top|Confirms that no voltage is present
+Oxygen deficiency|oxygen deficiency|sa-top|Below 18% oxygen. Prevented by measuring and ventilating
+Acid number|acid number|ol-top|Shows how far the oil has oxidized
+Sludge|sludge|ol-top|Muddy residue from oil oxidation
+Cleanliness code|cleanliness code|ol-top|Number showing how many particles are in the oil
+Oil whirl|oil whirl|vb-top|Oil pushes the shaft round at just under half speed
+Unbalance|unbalance|vb-top|Vibration at rotation speed from uneven weight
+Penetrant testing|penetrant testing|nd-top|PT. Colored liquid shows surface cracks
+Magnetic particle testing|magnetic particle testing|nd-top|MT. Iron powder gathers at leaking flux
+Ultrasonic testing|ultrasonic testing|nd-top|UT. Echoes show internal flaws
+Fatigue crack|fatigue crack|nd-top|A crack that grows little by little under repeated force
+Remaining life|remaining life|cm-top|Time left before a limit is reached
+Condition-based maintenance|condition-based maintenance|cm-top|CBM. Timing decided from the condition
+Disconnector|disconnector|sy-top|Isolates a circuit when no current flows
+Surge arrester|surge arrester|sy-top|Limits lightning voltage to protect equipment
+Residual voltage|residual voltage|sy-top|Voltage across an arrester while it conducts
+Gas-insulated switchgear|gas-insulated switchgear|sy-top|GIS. Devices housed in insulating gas
+Sand trap|sand trap|cv-top|Slows the flow so that sand settles
+Headrace|headrace|cv-top|Waterway carrying water from the intake
+Flow-duration curve|flow-duration curve|fl-top|Daily flows of a year sorted by size
+Capacity factor|capacity factor|fl-top|Energy compared with running at full output all year
+Environmental flow|environmental flow|fl-top|Water that must be left in the river
+CFD (computational fluid dynamics)|cfd|cf-top|Solving the flow by computer
+Reynolds number|reynolds number|cf-top|Ratio of inertia to viscosity
+Swing equation|swing equation|dy-top|Equation for the motion of the rotor angle
+Power system stabilizer (PSS)|power system stabilizer|dy-top|Adjusts excitation to damp swings
+Park transformation|park transformation|dy-top|Moves three-phase quantities onto the d and q axes
 Lockout|lockout|fault|Device number 86`.split('\n').map(l=>{const[n,r,h,t]=l.split('|');return{n:n.replace('Guide vane (GV) opening','GV opening'),r,h,t}}).sort((a,b)=>a.r.localeCompare(b.r,'ja'));
-const PN={model:'3D model',stator:'Stator',rotor:'Rotor',exciter:'Exciter',theory:'Theory and characteristics',simulator:'Excitation, GOV',sequence:'Operation',oilunit:'Oil pressure unit',fault:'Faults and protection',runner:'Runner shape',gate:'Guide vanes',valve:'Inlet valve',kaplan:'Adjustable blades',pump:'Pumped storage',bearing:'Bearing',exam:'Exam practice'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
+const PN={model:'3D model',stator:'Stator',rotor:'Rotor',exciter:'Exciter',theory:'Theory and characteristics',simulator:'Excitation, GOV',sequence:'Operation',oilunit:'Oil pressure unit',fault:'Faults and protection',runner:'Runner shape',gate:'Guide vanes',valve:'Inlet valve',kaplan:'Adjustable blades',pump:'Pumped storage',bearing:'Bearing',care:'Maintenance and diagnosis',yard:'Main circuit and switchyard',water:'Waterway and civil works',study:'Analysis and models',exam:'Exam practice'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
 const kana=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function draw(){const q=kana($('ix-i').value.trim()),L=T.filter(t=>!q||kana(t.n+t.r+t.t).includes(q));$('ix-l').innerHTML=L.map(t=>`<a href="#${t.h}"><b>${t.n}</b><span>${t.t}</span><small>${pg(t.h)}</small></a>`).join('')||'<p>No matching term. Try a shorter word.</p>'}
 $('ix-b').onclick=()=>{$('ix-i').value='';draw();dl.showModal();$('ix-i').focus()};$('ix-i').oninput=draw;$('ix-x').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close();const a=e.target.closest('a');if(a){dl.close();if(a.hash===location.hash)route()}};

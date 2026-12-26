@@ -48,7 +48,7 @@ const msg=m=>{$('s-msg').textContent=m};
 const D0={...U};
 // ---- 設定スライダー ----
 const bind=(box,l)=>sliders($(box),l.map(([k,...r])=>['u-'+k,...r]),v=>l.forEach(([k])=>U[k]=v['u-'+k]));
-const b1=bind('s-set',[['p65','出力設定 65P',0,100,1,80,v=>v+'%'],['v90','電圧設定 90R',90,110,.5,102,v=>v.toFixed(1)+'%'],['lp','単独負荷 有効分',0,100,5,60,v=>v+'%'],['lq','単独負荷 遅れ無効分',-20,60,5,20,v=>v+'%']]);
+const b1=bind('s-set',[['p65','出力の設定(65P)',0,100,1,80,v=>v+'%'],['v90','電圧の設定(90R)',90,110,.5,102,v=>v.toFixed(1)+'%'],['lp','単独負荷 有効分',0,100,5,60,v=>v+'%'],['lq','単独負荷 遅れ無効分',-20,60,5,20,v=>v+'%']]);
 const b2=bind('s-avr',[['kp','比例ゲイン Kp',5,200,5,60],['ki','積分ゲイン Ki',0,100,5,30]]);
 const b3=bind('s-gov',[['sig','速度調定率 σ',1,8,.5,4,v=>v+'%'],['kps','比例ゲイン Kp',.5,10,.1,2.5],['kis','積分ゲイン Ki',.05,3,.05,.45],['kds','微分ゲイン Kd',0,3,.1,.6],['tc','閉鎖時間',3,20,.5,8,v=>v+' s'],['tw','水圧管の時定数 Tw',.3,3,.1,1.2,v=>v+' s']]);
 const bs=[b1,b2,b3];bs.forEach(f=>f());
@@ -76,6 +76,7 @@ const SC=[['負荷遮断','52を開放。速度上昇、水圧上昇、AVRの減
  ['系統周波数を49.8 Hzに','調定率4%なら、出力が約10%増える(ガバナフリー)',()=>{need('grid');U.fs=49.8;msg('系統周波数が0.2 Hz下がりました。出力は ΔP =(0.2/50)/σ だけ増える方向へ動きます。')}],
  ['単独運転で負荷を+20%','水車の逆応答と、周波数の落ち込み・回復を見る',()=>{need('iso');put('lp',Math.min(100,U.lp+20));msg('単独負荷を20%増やしました。開度が開く瞬間に水圧が下がり、回復が遅れます。')}]];
 function need(m){if(U.mode!==m){$('s-mode').value=m;U.mode=m;iso();reset()}else if(!S.cb)reset()}
+window.__s={get S(){return S},U,put,msg,reset,stop0(){U.mode='grid';$('s-mode').value='grid';iso();reset();S=newState();fill();put('p65',10);put('v90',100);if(!run)$('s-pause').onclick()}};
 $('scen').innerHTML=SC.map(([a,b],i)=>`<button data-i="${i}"><b>${a}</b>${b}</button>`).join('');
 $('scen').onclick=e=>{const b=e.target.closest('button');if(b){SC[b.dataset.i][2]();$('plant').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}};
 msg('出力80%で並列運転中です。「外乱」のボタンを押すか、出力設定と電圧設定を動かしてください。');
@@ -89,16 +90,16 @@ ${ln('M16 262H120M16 298H120','#5fb4c4',3)}<path d="M18 264H118V296H18Z" fill="#
 <path d="M120 238L190 254V306L120 322Z" fill="#3a8794" stroke="#bfe0e2"/><text x="155" y="286" text-anchor="middle" font-size="16">水車</text><g id="pl-gv" stroke="#ffd9cd" stroke-width="5" stroke-linecap="round"></g>
 ${ln('M190 280H330','#d5dcdb',7)}<text class="v" x="252" y="262" text-anchor="middle" font-size="16" id="pl-n"></text><text class="d" x="262" y="308" text-anchor="middle" font-size="14" id="pl-f"></text>
 <circle cx="378" cy="280" r="48" fill="#114b54" stroke="#bfe0e2" stroke-width="3"/><g id="pl-rot"><circle cx="378" cy="280" r="28" fill="#2b6d76"/>${[0,90,180,270].map(a=>`<rect x="371" y="240" width="14" height="16" fill="${a%180?'#4aa3e0':'#ff7a5f'}" transform="rotate(${a} 378 280)"/>`).join('')}</g><text x="378" y="286" text-anchor="middle" font-size="18" font-weight="700">G</text>
-${ln('M426 280H596M636 280H790','#e79a68',4)}<path id="pl-52" stroke="#e79a68" stroke-width="4" d=""/><circle cx="596" cy="280" r="5" fill="#e79a68"/><circle cx="636" cy="280" r="5" fill="#e79a68"/><text x="616" y="318" text-anchor="middle" font-size="15">52</text>
+${ln('M426 280H596M636 280H790','#e79a68',4)}<path id="pl-52" stroke="#e79a68" stroke-width="4" d=""/><circle cx="596" cy="280" r="5" fill="#e79a68"/><circle cx="636" cy="280" r="5" fill="#e79a68"/><text x="616" y="318" text-anchor="middle" font-size="15">52</text><text class="d" x="616" y="336" text-anchor="middle" font-size="13">遮断器</text>
 <circle cx="700" cy="280" r="19" fill="none" stroke="#e79a68" stroke-width="3"/><circle cx="724" cy="280" r="19" fill="none" stroke="#e79a68" stroke-width="3"/><text class="d" x="712" y="322" text-anchor="middle" font-size="14">主変圧器</text>
 ${ln('M790 200V360','#f2f8f7',8)}<text x="806" y="222" font-size="15" id="pl-net"></text><text class="v" x="806" y="252" font-size="17" id="pl-fs"></text><text class="v" x="806" y="290" font-size="17" id="pl-p"></text><text class="v" x="806" y="316" font-size="17" id="pl-q"></text><text class="v" x="806" y="342" font-size="15" id="pl-flt" style="fill:#ff9c87"></text>
 <text class="v" x="482" y="266" font-size="16" id="pl-v"></text>
 ${ln('M552 280V330','#e79a68',3)}<circle cx="552" cy="344" r="15" fill="none" stroke="#e79a68" stroke-width="3"/><circle cx="552" cy="364" r="15" fill="none" stroke="#e79a68" stroke-width="3"/><text class="d" x="574" y="372" font-size="13">励磁用変圧器</text>${ln('M552 379V420H502','#e79a68',3)}
 ${bxs(404,392,98,58,'','')}<path d="M418 408h22l0 0M418 421l22-11v22zM440 410v22" fill="#ffb199" stroke="#ffb199"/><text class="v" x="472" y="416" text-anchor="middle" font-size="15" id="pl-a"></text><text class="d" x="472" y="436" text-anchor="middle" font-size="13" id="pl-ed"></text><text class="d" x="453" y="468" text-anchor="middle" font-size="14">サイリスタブリッジ</text>
-${ln('M404 420H378V362M378 342V328','#ff7a5f',3)}<path id="pl-41" stroke="#ff7a5f" stroke-width="3" d=""/><text x="352" y="357" text-anchor="middle" font-size="15">41</text><text class="v" x="366" y="426" text-anchor="end" font-size="15" id="pl-if"></text><text class="d" x="366" y="406" text-anchor="end" font-size="14">界磁電流</text>
-${bxs(404,96,98,58,'AVR','pl-vr')}${sig('M472 274V158')}<text class="d" x="480" y="196" font-size="14">PT</text>${sig('M502 125H664V484H453V475')}<text class="d" x="674" y="180" font-size="14">点弧指令</text>
+${ln('M404 420H378V362M378 342V328','#ff7a5f',3)}<path id="pl-41" stroke="#ff7a5f" stroke-width="3" d=""/><text x="352" y="357" text-anchor="middle" font-size="15">41</text><text class="d" x="334" y="357" text-anchor="end" font-size="13">界磁遮断器</text><text class="v" x="366" y="426" text-anchor="end" font-size="15" id="pl-if"></text><text class="d" x="366" y="406" text-anchor="end" font-size="14">界磁電流</text>
+${bxs(404,96,98,58,'AVR','pl-vr')}${sig('M472 274V158')}<text class="d" x="480" y="196" font-size="13">電圧検出(PT)</text>${sig('M502 125H664V484H453V475')}<text class="d" x="674" y="180" font-size="14">点弧指令</text>
 ${bxs(104,96,104,58,'GOV','pl-gc')}${sig('M318 276V125H212')}<text class="d" x="326" y="196" font-size="14">速度検出</text>${sig('M155 154V234')}<text class="d" x="146" y="190" text-anchor="end" font-size="14">サーボモータ</text><text class="v" x="146" y="212" text-anchor="end" font-size="15" id="pl-g"></text>
-${sig('M30 125H100')}<text class="d" x="16" y="112" font-size="14">65P</text><text class="v" x="50" y="112" font-size="15" id="pl-65"></text>${sig('M453 50V92')}<text class="d" x="462" y="60" font-size="14">90R</text><text class="v" x="496" y="60" font-size="15" id="pl-90"></text>
+${sig('M30 125H100')}<text class="d" x="16" y="92" font-size="13">出力の設定</text><text class="d" x="16" y="112" font-size="14">65P</text><text class="v" x="50" y="112" font-size="15" id="pl-65"></text>${sig('M453 50V92')}<text class="d" x="442" y="60" text-anchor="end" font-size="13">電圧の設定</text><text class="d" x="462" y="60" font-size="14">90R</text><text class="v" x="496" y="60" font-size="15" id="pl-90"></text>
 <g transform="translate(868 104)"><circle r="56" fill="#0b1724" stroke="#bfe0e2" stroke-width="3"/><path d="M0 -56V-44" stroke="#58c98a" stroke-width="5"/><path id="pl-syn" d="M0 10V-40" stroke="#ff7a5f" stroke-width="4" stroke-linecap="round"/><text x="-26" y="34" text-anchor="middle" font-size="13">遅</text><text x="26" y="34" text-anchor="middle" font-size="13">速</text><text class="d" y="78" text-anchor="middle" font-size="14" id="pl-ang"></text></g>
 <text x="16" y="36" font-size="18" font-weight="700" id="pl-st"></text>`;
 let rot=0;
@@ -156,6 +157,6 @@ function loop(t){if(cur!=='simulator'){last=0;return}requestAnimationFrame(loop)
   if(run){acc+=dt*fast;while(acc>.001){simStep(S,U,.001);acc-=.001;if(S.t-(hist.at(-1)?.[0]??-1)>.04)hist.push([S.t,ST.map(([,l])=>l.map(k=>k[2](S)))])}while(hist.length&&hist[0][0]<S.t-WIN-1)hist.shift()}
   if(run){SND.set({flow:Math.min(1.1,S.q),hum:S.Vt*.9*(.6+.4*Math.abs(S.P)),speed:S.w,rope:S.g>.3&&S.g<.7&&S.q>.2?.5:0,oil:Math.abs(S.cmd-S.g)>.02?1:0})}else SND.set({});
   if(was.cb!==S.cb){SND.hit('breaker');was.cb=S.cb}if(was.fb!==S.fb){SND.hit('relay');was.fb=S.fb}if(S.fault>0&&!was.ft)SND.hit('fault');was.ft=S.fault>0;if(S.msg&&/脱調|非常停止|下回り/.test(S.msg))SND.hit('alarm');
-  draw(dt*fast);if(fr++%3===0)strips();if(fr%2===0)thy(dt*2)}
+  draw(dt*fast);window.__pn?.();if(fr++%3===0)strips();if(fr%2===0)thy(dt*2)}
 onShow.simulator=()=>{requestAnimationFrame(loop)};
 }else module.exports={step:simStep,steady,newState,U,M};

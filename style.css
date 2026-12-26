@@ -374,3 +374,8 @@ html header.top .nv-m a{display:block;text-align:start;padding:9px 12px;border:0
 .hm-s button{white-space:nowrap;padding-inline:9px}@media(max-width:600px){.hm-s button{padding-inline:5px;font-size:13.5px}}
 html.en header.top .nv-m a{text-align:start!important}
 @media(max-width:600px){.hm-s{overflow-x:auto}.hm-s button{flex:none}}
+/* 運転盤の説明 */
+#s-ex{grid-column:1/-1;background:#0d1a29;border-inline-start:4px solid var(--amb);padding:9px 14px;font-size:14.5px;line-height:1.65;min-height:7.6em;border-radius:4px;margin:8px 0}#s-ex p{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}#s-ex .gd{color:#ffe3b3}#s-ex>div+.gd{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.plant .hz{fill:transparent;cursor:pointer;stroke:transparent;stroke-width:2}.plant .hz:hover,.plant .hz:focus-visible{stroke:#ffb23899;outline:none}.plant .hz.on{stroke:#ffb238;fill:#ffb2381f}.plant .hz.gdh{stroke:#ffb238;stroke-dasharray:6 4}
+button.gdh,label.gdh{outline:3px solid var(--amb);outline-offset:2px;border-radius:4px}@media(prefers-reduced-motion:no-preference){button.gdh,label.gdh{animation:gdh 1.4s ease-in-out infinite}@keyframes gdh{50%{outline-color:#ffb23855}}}
+.nu-x{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:10px 0}.nu-x>div{font:700 58px/1.1 "Zen Kaku Gothic New",sans-serif;background:#e9efed;color:#10282c;border:3px solid #74837f;border-radius:10px;padding:8px 24px}.nu-x i{font-style:normal;color:#c8431f;font-weight:700}.nu-x p i{color:var(--amb)}.nu-x p{flex:1 1 300px;margin:0}.nu-t td b{color:var(--amb)}.nu-s{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:0 0 10px}.nu-s .bar{flex:1 1 200px;margin:0;display:block}

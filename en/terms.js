@@ -45,7 +45,7 @@ Capability curve|capability curve|f-op|Range of possible operation
 Kaplan turbine|kaplan turbine|kaplan|Changes its blade angle
 Adjustable blades|adjustable blades|kaplan|Runner blade operation
 Slow-closing valve|slow-closing valve|go-top|Slows the end of closing
-Device numbers|device numbers|numbers|Quiz
+Device number|device number|numbers|Number that shows what a device does
 Negative-sequence current|negative-sequence current|fault|Device number 46
 Cavitation|cavitation|w-hill|Hill chart and conditions
 Emergency stop valve (65S)|emergency stop valve|go-top|Cuts off the converter and closes
@@ -228,7 +228,10 @@ Weld overlay|weld repair|rm-top|Repairing eroded areas by building up with weld 
 Governor-free operation|governor free GF|gl-top|Load limit at maximum; output changes with frequency
 Load-limit operation|constant output|gl-top|Load limit holds the opening to keep output constant
 Load limiter|77|gl-top|77; sets the upper limit of guide vane opening
-Load setter|65P|gl-top|65P; raises and lowers output while paralleled
+Load setter|load setter|nb-top|65P. Raises and lowers output while connected
+Voltage setter|voltage setter|nb-top|90R. Sets the voltage the AVR aims for
+Field breaker|field breaker|nb-top|41. Switches the DC sent to the field
+Generator circuit breaker|generator circuit breaker|nb-top|52. Joins generator and grid
 Low value select|minimum select|gl-top|Uses the lower of speed control and load limit as the command
 Single-line diagram|single line diagram|mc-top|Main circuit drawn with one line
 Main transformer|main transformer|tr-top|Steps generator voltage up to transmission voltage
@@ -269,7 +272,7 @@ Swing equation|swing equation|dy-top|Equation for the motion of the rotor angle
 Power system stabilizer (PSS)|power system stabilizer|dy-top|Adjusts excitation to damp swings
 Park transformation|park transformation|dy-top|Moves three-phase quantities onto the d and q axes
 Lockout|lockout|fault|Device number 86`.split('\n').map(l=>{const[n,r,h,t]=l.split('|');return{n:n.replace('Guide vane (GV) opening','GV opening'),r,h,t}}).sort((a,b)=>a.r.localeCompare(b.r,'ja'));
-const PN={model:'3D model',stator:'Stator',rotor:'Rotor',exciter:'Exciter',theory:'Theory and characteristics',simulator:'Excitation, GOV',sequence:'Operation',oilunit:'Oil pressure unit',fault:'Faults and protection',runner:'Runner shape',gate:'Guide vanes',valve:'Inlet valve',kaplan:'Adjustable blades',pump:'Pumped storage',bearing:'Bearing',care:'Maintenance and diagnosis',yard:'Main circuit and switchyard',water:'Waterway and civil works',study:'Analysis and models',exam:'Exam practice'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
+const PN={model:'3D model',stator:'Stator',rotor:'Rotor',exciter:'Exciter',theory:'Theory and characteristics',simulator:'Excitation, GOV',sequence:'Operation',oilunit:'Oil pressure unit',fault:'Faults and protection',runner:'Runner shape',gate:'Guide vanes',valve:'Inlet valve',kaplan:'Adjustable blades',pump:'Pumped storage',bearing:'Bearing',care:'Maintenance and diagnosis',yard:'Main circuit and switchyard',water:'Waterway and civil works',study:'Analysis and models',numbers:'Device numbers',exam:'Exam practice'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
 const kana=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function draw(){const q=kana($('ix-i').value.trim()),L=T.filter(t=>!q||kana(t.n+t.r+t.t).includes(q));$('ix-l').innerHTML=L.map(t=>`<a href="#${t.h}"><b>${t.n}</b><span>${t.t}</span><small>${pg(t.h)}</small></a>`).join('')||'<p>No matching term. Try a shorter word.</p>'}
 $('ix-b').onclick=()=>{$('ix-i').value='';draw();dl.showModal();$('ix-i').focus()};$('ix-i').oninput=draw;$('ix-x').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close();const a=e.target.closest('a');if(a){dl.close();if(a.hash===location.hash)route()}};

@@ -232,7 +232,7 @@ V/Hz制限|ぶいぱーへるつせいげん|xl-top|電圧と周波数の比を�
 負荷設定器|ふかせっていき|gl-top|65P。並列中の出力を上げ下げする設定
 低値選択|ていちせんたく|gl-top|速度制御と負荷制限のうち低いほうを指令にする
 単線結線図|たんせんけっせんず|mc-top|主回路を1本の線で表す
-主変圧器|しゅへんあつき|mc-top|発電機の電圧を送電の電圧へ上げる
+主変圧器|しゅへんあつき|tr-top|発電機の電圧を送電の電圧へ上げる
 相反転断路器|そうはんてんだんろき|mc-top|揚水のために相の順を入れ替える
 差動保護|さどうほご|mc-top|範囲の両端の電流を比べる
 ペルトン水車|ぺるとんすいしゃ|pw-top|噴流でバケットを打つ高落差用
@@ -240,8 +240,37 @@ V/Hz制限|ぶいぱーへるつせいげん|xl-top|電圧と周波数の比を�
 ニードル弁|にーどるべん|pw-top|噴流の太さを変える
 デフレクタ|でふれくた|pw-top|負荷遮断で噴流をそらす
 バケット|ばけっと|pw-top|噴流を2つに分けて折り返す
+停電作業|ていでんさぎょう|sa-top|切る、固定する、検電する、接地するの順で進める
+短絡接地|たんらくせっち|sa-top|誤って電圧が来ても人を守る
+検電|けんでん|sa-top|電圧がないことを確かめる
+酸素欠乏|さんそけつぼう|sa-top|酸素18%未満。測定と換気で防ぐ
+酸価|さんか|ol-top|油の酸化の進みを表す値
+スラッジ|すらっじ|ol-top|油の酸化でできる泥のようなかす
+清浄度|せいじょうど|ol-top|油の中の粒の多さを番号で表す
+オイルホワール|おいるほわーる|vb-top|油が軸を押し回し、回転の半分弱でゆれる
+つり合い不良|つりあいふりょう|vb-top|重さの片寄りによる回転と同じ振動
+浸透探傷|しんとうたんしょう|nd-top|PT。色の付いた液で表面のき裂を見る
+磁粉探傷|じふんたんしょう|nd-top|MT。もれた磁束に鉄の粉を集める
+超音波探傷|ちょうおんぱたんしょう|nd-top|UT。音のはね返りで内部のきずを見る
+疲労き裂|ひろうきれつ|nd-top|くり返しの力で少しずつ伸びるき裂
+余寿命|よじゅみょう|cm-top|限度に届くまでの残りの時間
+状態基準保全|じょうたいきじゅんほぜん|cm-top|CBM。状態を見て手入れの時期を決める
+断路器|だんろき|sy-top|電流がないときに回路を切り離す
+避雷器|ひらいき|sy-top|雷の電圧を抑えて機器を守る
+制限電圧|せいげんでんあつ|sy-top|避雷器が働いている間の両端の電圧
+ガス絶縁開閉装置|がすぜつえんかいへいそうち|sy-top|GIS。機器を絶縁ガスの容器に収める
+沈砂池|ちんさち|cv-top|流れを遅くして砂を沈める
+導水路|どうすいろ|cv-top|取水口から水を運ぶ水路
+流況曲線|りゅうきょうきょくせん|fl-top|1年の流量を多い順に並べた線
+設備利用率|せつびりようりつ|fl-top|最大出力で動かし続けたときとの比
+維持流量|いじりゅうりょう|fl-top|川に必ず残す水の量
+CFD(数値流体力学)|しーえふでぃー|cf-top|流れを計算機で解く
+レイノルズ数|れいのるずすう|cf-top|慣性と粘り気の比
+動揺方程式|どうようほうていしき|dy-top|回転子の角度の動きの式
+系統安定化装置(PSS)|けいとうあんていかそうち|dy-top|ゆれを抑えるように励磁を加減する
+パーク変換|ぱーくへんかん|dy-top|3相の量をd軸とq軸へ移す
 ロックアウト|ろっくあうと|fault|器具番号86`.split('\n').map(l=>{const[n,r,h,t]=l.split('|');return{n:n.replace('グランド(GV)開度','GV開度'),r,h,t}}).sort((a,b)=>a.r.localeCompare(b.r,'ja'));
-const PN={model:'3Dモデル',stator:'固定子',rotor:'回転子',exciter:'励磁装置',theory:'理論と特性',simulator:'励磁・GOV',sequence:'運転',oilunit:'圧油装置',fault:'事故・保護',runner:'ランナ形状',gate:'ガイドベーン',valve:'入口弁',kaplan:'可変翼',pump:'揚水発電',bearing:'軸受',exam:'電験問題'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
+const PN={model:'3Dモデル',stator:'固定子',rotor:'回転子',exciter:'励磁装置',theory:'理論と特性',simulator:'励磁・GOV',sequence:'運転',oilunit:'圧油装置',fault:'事故・保護',runner:'ランナ形状',gate:'ガイドベーン',valve:'入口弁',kaplan:'可変翼',pump:'揚水発電',bearing:'軸受',care:'保守と診断',yard:'主回路と屋外設備',water:'水路と土木設備',study:'解析とモデル',exam:'電験問題'},pg=h=>PN[h]||PN[($(ALIAS[h]||h)?.closest('.page')?.id||'').slice(2)]||'',dl=$('ix');
 const kana=s=>s.toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function draw(){const q=kana($('ix-i').value.trim()),L=T.filter(t=>!q||kana(t.n+t.r+t.t).includes(q));$('ix-l').innerHTML=L.map(t=>`<a href="#${t.h}"><b>${t.n}</b><span>${t.t}</span><small>${pg(t.h)}</small></a>`).join('')||'<p>当てはまる用語がありません。短い言葉で試してください。</p>'}
 $('ix-b').onclick=()=>{$('ix-i').value='';draw();dl.showModal();$('ix-i').focus()};$('ix-i').oninput=draw;$('ix-x').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close();const a=e.target.closest('a');if(a){dl.close();if(a.hash===location.hash)route()}};

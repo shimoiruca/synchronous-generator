@@ -21,7 +21,7 @@ let pose=()=>{};
 function make(){const V=[['全体',[.4,2.2,0],11.5,[-.75,.45,1],1.2],['ブッフホルツ継電器',[1,3.62,-.98],2.2,[.25,.3,-1],1.1],['冷却器',[2.3,1.6,0],6.8,[1,.35,.7],1.15],['中のつくり',[0,1.6,0],7.6,[-.4,.3,1],1.15]];
  const LB=[['高圧ブッシング',()=>[0,4.7,-.2],[0]],['低圧ブッシング',()=>[1,3.8,.6],[0]],['コンサベータ',()=>[-.8,4.95,-1.05],[0,1]],['ブッフホルツ継電器',()=>[1,3.72,-.98],[0,1],()=>md===0?trip()?'引きはずし':alarm()?'警報':'正常':''],['上の浮き(警報)',()=>[.95,3.62+UF.position.y,-.98],[1]],['下のじゃま板(引きはずし)',()=>[1.1,3.64,-.98],[1]],['ガス',()=>[.95,3.8,-.98],[1],()=>gas()>.05?'':null],
   ['吸湿呼吸器',()=>[-2.2,2.1,-1.05],[0]],['放熱器',()=>[2.75,1.5,.75],[0,2],()=>md!==1||cl<3?'':null],['送風機',()=>[3.5,2.0,0],[0,2],()=>md===1&&(cl===1||cl===2)?'運転':null],['油ポンプ',()=>[2.4,.2,1.1],[0,2],()=>md===1&&cl>=2?'運転':null],['水冷却器',()=>[2.6,1.2,.8],[0,2],()=>md===1&&cl===3?'':null],['放圧装置',()=>[-1.3,3.35,.3],[0]],['鉄心',()=>[0,2.75,0],[3]],['低圧巻線(内側)',()=>[-1.2,1.5,.5],[3]],['高圧巻線(外側)',()=>[1.2,1.2,.8],[3]],['油温計',()=>[-2.05,2.2,.6],[0,3]]];
- k=K3('tr','fault',V,LB);if(!k)return;const{T,mt,tr,mesh,bx,cy,grp,H,lin}=k;
+ k=K3('tr','yard',V,LB);if(!k)return;const{T,mt,tr,mesh,bx,cy,grp,H,lin}=k;
  const M={tk:mt(0x7f9496,.4,.5),sh:mt(0x6f8486,.4,.5),tank:mt(0x7f9496,.4,.5),cov:mt(0x6f8486,.4,.5),por:mt(0x8c4a2e,.1,.35),cap:mt(0xc8d0d0,.8,.25),bus:mt(0xb8c2c4,.7,.3),core:mt(0x5b6a70,.5,.45),lv:mt(0xc8743a,.55,.4),hv:mt(0xa86a3a,.35,.5),ins:mt(0xd8c890,.05,.7),rad:mt(0x8fa3a5,.35,.5),fan:mt(0x3a4a50,.3,.5),pump:mt(0x3f6f9e,.3,.45),wat:mt(0x3d8fd6,.2,.4),sil:mt(0x6a7fd8,.1,.5),red:mt(0xd94a2a,.2,.4),win:tr(0xcfe8ee,.25),glass:tr(0xa8c8d0,.18)};
  // 外箱(中のつくりでは透かす)
  const shell=grp();const tk=bx(4,3,2.2,M.tk,shell,0,1.5,0);bx(4.2,.12,2.4,M.sh,shell,0,3.06,0);for(const x of[-1.5,-.5,.5,1.5])for(const z of[-1.13,1.13])bx(.12,2.6,.06,M.sh,shell,x,1.5,z);bx(4.2,.12,2.4,M.sh,shell,0,.06,0);
@@ -65,4 +65,4 @@ function make(){const V=[['全体',[.4,2.2,0],11.5,[-.75,.45,1],1.2],['ブッフ
   if(md===0){if(s===1||s===3&&t<5)for(let i=0;i<22;i++){const u=(i/22+ph*.12)%1;if(u<Math.min(1,t/2))put(GASP.at(u*.999),wh)}if(s===2&&t>.3)for(let i=0;i<60;i++)put(SUR.at(i/60+ph*1.3),am);if(s===3)for(let i=0;i<6;i++){const y=.1-((ph*.8+i/6)%1)*.6;put([-1.9,y,1.12],am)}}
   for(;j<N;j++)P.put(j,0,-99,0,wh);P.up();const uk=[md,s,cl,alarm(),trip()].join();if(uk!==ukey){ukey=uk;ui()}};
  k.start(pose);window.__tr={k,set(m,i,tt){md=m;if(m===0)s=i;else cl=i;ST();t=tt??6;k.lock=true;k.set([1,2,3][m]);pose(0);k.snap()}}}
-ST();let made=false;const go=()=>{if(!made&&cur==='fault'&&$('tr-st').clientWidth>50&&$('tr-st').clientHeight>50){made=true;make();k?.run()}};new ResizeObserver(go).observe($('tr-st'));const of=onShow.fault;onShow.fault=()=>{of?.();go();k?.run()}}
+ST();let made=false;const go=()=>{if(!made&&cur==='yard'&&$('tr-st').clientWidth>50&&$('tr-st').clientHeight>50){made=true;make();k?.run()}};new ResizeObserver(go).observe($('tr-st'));const of=onShow.yard;onShow.yard=()=>{of?.();go();k?.run()}}

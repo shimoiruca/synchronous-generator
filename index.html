@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header class="top"><div class="in"><a class="hb" href="#home"><b>同期発電機<i>（水力発電）</i><span>の学習サイト</span></b></a><button id="lang" class="ixb" lang="en">English</button><button id="ix-b" class="ixb">索引</button><span class="snd"><button id="snd" aria-pressed="false" aria-label="効果音">音 切</button><input type="range" id="snd-vol" min="5" max="100" aria-label="音量" hidden></span><nav aria-label="ページ">
-<a href="#model">3Dモデル</a><a href="#stator">固定子</a><a href="#rotor">回転子</a><a href="#exciter">励磁装置</a><a href="#bearing">軸受</a><a href="#theory">理論<span>と特性</span></a><a href="#simulator"><span>励磁・GOV</span><em>制御</em></a><a href="#sequence">運転</a><a href="#oilunit">圧油装置</a><a href="#fault">事故<span>・保護</span></a><a href="#runner">ランナ</a><a href="#gate">案内羽根</a><a href="#valve">入口弁</a><a href="#kaplan">可変翼</a><a href="#pump">揚水</a><a href="#exam">電験<span>問題</span></a></nav></div></header>
+<div class="nv"><button type="button" aria-expanded="false">発電機</button><div class="nv-m" hidden><a href="#model">3Dモデル<small>発電所の全体</small></a><a href="#stator">固定子<small>巻線、冷却</small></a><a href="#rotor">回転子<small>磁極、界磁巻線</small></a><a href="#exciter">励磁装置<small>サイリスタ、制限器</small></a><a href="#bearing">軸受と主軸まわり<small>封水、ブレーキ、空隙</small></a></div></div><div class="nv"><button type="button" aria-expanded="false">水車と水路</button><div class="nv-m" hidden><a href="#runner">ランナ<small>形、摩耗、圧力脈動</small></a><a href="#gate">案内羽根<small>操作機構、すき間</small></a><a href="#valve">入口弁<small>形と開閉の手順</small></a><a href="#kaplan">可変翼<small>カプラン、バルブ</small></a><a href="#pump">揚水<small>ポンプ水車、可変速</small></a><a href="#water">水路と土木設備<small>ダム、沈砂池、発電電力量</small></a></div></div><div class="nv"><button type="button" aria-expanded="false">運転と保守</button><div class="nv-m" hidden><a href="#simulator">励磁・GOV<small>AVR、調速機、同期投入</small></a><a href="#sequence">運転<small>起動と停止、遠方監視</small></a><a href="#oilunit">圧油装置<small>アンローダ、安全弁</small></a><a href="#fault">事故・保護<small>事故の流れ、水撃作用</small></a><a href="#yard">主回路と屋外設備<small>主変圧器、開閉設備</small></a><a href="#care">保守と診断<small>安全、油、振動、き裂</small></a></div></div><div class="nv"><button type="button" aria-expanded="false">理論と試験</button><div class="nv-m" hidden><a href="#theory">理論と特性<small>等価回路、可能出力</small></a><a href="#study">解析とモデル<small>流れの解析、動的モデル</small></a><a href="#exam">電験問題<small>過去問と計算ドリル</small></a></div></div></nav></div></header>
 
 <dialog id="ix" aria-label="用語の索引"><div class="ixh"><input type="text" id="ix-i" placeholder="用語を入力(ひらがなも可)" aria-label="用語を探す" autocomplete="off"><button id="ix-x">閉じる</button></div><div id="ix-l"></div></dialog>
 <main>
@@ -62,12 +62,13 @@
 <div class="band"><div class="in"><h2>はじめての方は、この順に</h2>
 <ol class="hm-o"><li><a href="#model">3Dモデル</a><p>発電所の全体と、水の通り道をつかむ</p></li><li><a href="#stator">固定子</a><p>回転子、励磁装置と続けて、電気の生まれる所を見る</p></li><li><a href="#theory">理論と特性</a><p>等価回路と特性曲線で、数式と結び付ける</p></li><li><a href="#simulator">励磁・GOV</a><p>電圧と周波数を、自分で調整する。系統の周波数制御</p></li><li><a href="#sequence">運転</a><p>起動から停止までの順序、ブラックスタート、遠方監視制御</p></li><li><a href="#exam">電験問題</a><p>覚えたことを問題で確かめる</p></li></ol>
 <ol class="hm-o"><li><a href="#theory">理論と特性</a><p>等価回路、短絡比、出力と負荷角。まず式の意味をつかむ</p></li><li><a href="#t-forms">公式集</a><p>15本の式と、それぞれが表す意味</p></li><li><a href="#w-vel">速度三角形</a><p>水車の出力、比速度、キャビテーションを図で見る</p></li><li><a href="#gl-top">調速機と調定率</a><p>ガバナフリー、負荷制限、周波数制御</p></li><li><a href="#wh-top">水撃作用と速度上昇</a><p>閉鎖時間と圧力・回転速度の関係</p></li><li><a href="#exam">電験問題</a><p>過去問をもとにした問題と、数値を変える演習</p></li></ol>
-<ol class="hm-o"><li><a href="#sequence">運転</a><p>起動と停止の順序、油と水の系統、遠方監視制御</p></li><li><a href="#oilunit">圧油装置</a><p>アンローダ、安全弁、差圧伝送計</p></li><li><a href="#bearing">軸受と主軸まわり</a><p>軸受の温度、封水、軸振れ、軸電流、空隙</p></li><li><a href="#fault">事故・保護</a><p>事故の流れ、保護、主変圧器</p></li><li><a href="#al-top">警報の対応</a><p>警報が出たときの考え方を練習する</p></li><li><a href="#ck-top">巡視と点検</a><p>日常巡視と、絶縁・試運転などの試験</p></li></ol></div></div>
+<ol class="hm-o"><li><a href="#sa-top">作業の安全</a><p>停電、水抜き、酸素の測定。作業の前に必ず確かめる</p></li><li><a href="#ck-top">巡視と点検</a><p>日常巡視から分解点検まで</p></li><li><a href="#al-top">警報の対応</a><p>警報が出たときの考え方を練習する</p></li><li><a href="#ol-top">潤滑油の管理</a><p>水分、汚れ、劣化を見分ける</p></li><li><a href="#vb-top">振動の切り分け</a><p>周波数と運転条件から、原因を絞る</p></li><li><a href="#sequence">運転</a><p>起動と停止の順序、遠方監視制御</p></li></ol>
+<ol class="hm-o"><li><a href="#cf-top">流れの解析と模型試験</a><p>数値解析の手順と、模型から実機への換算</p></li><li><a href="#dy-top">発電機の動的モデル</a><p>動揺方程式と、系統安定化装置</p></li><li><a href="#cm-top">状態監視と余寿命</a><p>データの変化から、残りの時間を見積もる</p></li><li><a href="#dp-top">吸出し管の圧力脈動</a><p>旋回流、給気、周波数</p></li><li><a href="#fl-top">川の水と発電電力量</a><p>流況曲線から、年間の電力量を求める</p></li><li><a href="#as-top">計算の前提</a><p>各シミュレータの式、定数、省いたこと</p></li></ol></div></div>
 <div class="band" style="background:var(--pane)"><div class="in"><h2>全部のページ</h2>
-<div class="hm-g"><div><h3>発電機</h3><ul><li><a href="#model">3Dモデル</a><p>断面、旋回流、給気管、キャビテーション</p></li><li><a href="#stator">固定子</a><p>分解図、巻き方の種類、冷却と温度、絶縁の診断、起動前の点検と乾燥</p></li><li><a href="#rotor">回転子</a><p>磁極の分解、界磁巻線の電気の通り道</p></li><li><a href="#exciter">励磁装置</a><p>サイリスタ式とブラシレス式の電流の流れ、励磁の制限器</p></li><li><a href="#bearing">軸受と主軸まわり</a><p>スラスト軸受、封水装置、ブレーキ、軸振れ、軸電流、空隙の監視</p></li></ul></div>
-<div><h3>水車</h3><ul><li><a href="#runner">ランナ</a><p>比速度と水車の選び方、バランスホール、摩耗とキャビテーション、補修、ペルトン水車、圧力脈動、効率試験</p></li><li><a href="#gate">案内羽根</a><p>操作機構、ステーベーンとの流れ、部品とすき間の調整</p></li><li><a href="#valve">入口弁</a><p>弁の形と開閉の手順、取水口とスクリーン、放流と下流の安全</p></li><li><a href="#kaplan">可変翼</a><p>カプラン水車の羽根操作、圧油導入装置、バルブ水車</p></li><li><a href="#pump">揚水</a><p>ポンプ水車、揚水の起動と空気の流れ、可変速揚水</p></li></ul></div>
-<div><h3>運転と保護</h3><ul><li><a href="#simulator">励磁・GOV</a><p>AVR、調速機、同期投入のシミュレータ、ガバナフリーと負荷制限、系統の周波数制御</p></li><li><a href="#sequence">運転</a><p>起動と停止の順序、油管・水管系統、ブラックスタート、遠方監視制御</p></li><li><a href="#oilunit">圧油装置</a><p>アンローダ、油面調整弁、空気の補給</p></li><li><a href="#fault">事故・保護</a><p>12種類の事故、水撃作用、主回路、主変圧器、地絡保護、試運転の試験、警報の対応、巡視と点検</p></li></ul></div>
-<div><h3>理論と試験</h3><ul><li><a href="#theory">理論と特性</a><p>等価回路、短絡比、安定度</p></li><li><a href="#exam">電験問題</a><p>過去問をもとにした問題と解説</p></li><li><a href="#drill">計算ドリル</a><p>数値を変えて繰り返し解く</p></li><li><a href="#numbers">制御器具番号</a><p>一問一答</p></li></ul></div></div>
+<div class="hm-g"><div><h3>発電機</h3><ul><li><a href="#model">3Dモデル</a><p>断面、旋回流、給気管、キャビテーション</p></li><li><a href="#stator">固定子</a><p>分解図、巻き方の種類、冷却と温度</p></li><li><a href="#rotor">回転子</a><p>磁極の分解、界磁巻線の電気の通り道</p></li><li><a href="#exciter">励磁装置</a><p>サイリスタ式とブラシレス式の電流の流れ、励磁の制限器</p></li><li><a href="#bearing">軸受と主軸まわり</a><p>スラスト軸受、封水装置、ブレーキ、軸振れ、軸電流、空隙の監視</p></li></ul></div>
+<div><h3>水車と水路</h3><ul><li><a href="#runner">ランナ</a><p>比速度と水車の選び方、バランスホール、摩耗とキャビテーション、ペルトン水車、圧力脈動</p></li><li><a href="#gate">案内羽根</a><p>操作機構、ステーベーンとの流れ、部品とすき間の調整</p></li><li><a href="#valve">入口弁</a><p>弁の形と開閉の手順</p></li><li><a href="#kaplan">可変翼</a><p>カプラン水車の羽根操作、圧油導入装置、バルブ水車</p></li><li><a href="#pump">揚水</a><p>ポンプ水車、揚水の起動と空気の流れ、可変速揚水</p></li><li><a href="#water">水路と土木設備</a><p>ダム、沈砂池、サージタンク、発電電力量、取水口、放流の安全</p></li></ul></div>
+<div><h3>運転と保守</h3><ul><li><a href="#simulator">励磁・GOV</a><p>AVR、調速機、同期投入のシミュレータ、ガバナフリーと負荷制限</p></li><li><a href="#sequence">運転</a><p>起動と停止の順序、ブラックスタート、遠方監視制御</p></li><li><a href="#oilunit">圧油装置</a><p>アンローダ、安全弁、差圧伝送計</p></li><li><a href="#fault">事故・保護</a><p>12種類の事故、水撃作用、地絡保護</p></li><li><a href="#yard">主回路と屋外設備</a><p>主回路、主変圧器、断路器、避雷器</p></li><li><a href="#care">保守と診断</a><p>作業の安全、巡視、警報、潤滑油、振動、き裂、絶縁、状態監視、試運転</p></li></ul></div>
+<div><h3>理論と試験</h3><ul><li><a href="#theory">理論と特性</a><p>等価回路、短絡比、安定度</p></li><li><a href="#study">解析とモデル</a><p>流れの解析と模型試験、動的モデル、効率試験、計算の前提</p></li><li><a href="#exam">電験問題</a><p>過去問をもとにした問題と解説</p></li><li><a href="#drill">計算ドリル</a><p>数値を変えて繰り返し解く</p></li><li><a href="#numbers">制御器具番号</a><p>一問一答</p></li></ul></div></div>
 <p class="hm-h">用語から探すときは、画面上の「索引」を使います。3Dモデルはドラッグで回せます。各ページの「動画」では、要点を復習できます。</p></div></div>
 </section>
 <!-- ======== 1 ======== -->
@@ -233,8 +234,6 @@
 <div class="band"><div class="in duo"><div><h2>点検で見る所</h2><table><tbody><tr><th>コイルの絶縁</th><td>絶縁抵抗、誘電正接(tan δ)、部分放電を測り、前回と比べる</td></tr><tr><th>くさび</th><td>たたいてゆるみを調べる。周囲の白い粉や茶色い粉は、擦れの跡のことがある</td></tr><tr><th>鉄心</th><td>締付けのゆるみ、さび、鋼板どうしの短絡による局部過熱</td></tr><tr><th>通風ダクト</th><td>ほこりと油の詰まり。温度の偏りとして表れる</td></tr><tr><th>接続部</th><td>変色、ろう付けや締付けの状態、絶縁の割れ</td></tr><tr><th>空気冷却器</th><td>管の汚れと水漏れ。出口の空気の温度で見当をつける</td></tr></tbody></table></div><div><h2>電験で問われる形</h2><table><tbody><tr><th>巻線係数</th><td>コイルの2つの足の間隔(短節巻)と、複数の溝に分けること(分布巻)で、電圧の波形がきれいになる。その分、電圧の大きさは少し下がる</td></tr><tr><th>誘導起電力</th><td>1相の実効値は E = 4.44 k f n Φ。kは巻線係数、nは1相の直列巻数</td></tr><tr><th>鉄損</th><td>ヒステリシス損とうず電流損。薄いけい素鋼板の積層で減らす</td></tr><tr><th>銅損</th><td>電流の2乗に比例する。温度が上がると抵抗も増える</td></tr></tbody></table><p>電圧と電流の関係は<a href="#theory">理論のページ</a>、回転磁界の動きは<a href="#t-reaction">電機子反作用の図</a>で見られます。</p></div>
 <p class="note" style="grid-column:1/-1;max-width:none">立て軸・空気冷却の水車発電機の代表例です。溝の数、コイルの形、部品の分け方は見やすいように簡略化し、絶縁の厚さなどの寸法は実物と異なります。部品の呼び名は、メーカーや設備によって違うことがあります。参考資料:<a href="https://e-sysnet.com/%E4%B8%89%E7%9B%B8%E5%90%8C%E6%9C%9F%E7%99%BA%E9%9B%BB%E6%A9%9F%E3%81%AE%E5%8E%9F%E7%90%86%E3%81%A8%E6%A7%8B%E9%80%A0/">三相同期発電機の構造(解説)</a>、<a href="https://www.meidensha.co.jp/catalog/bd/BD18-3258.pdf">水力発電設備の弱点と更新(明電舎)</a>、<a href="https://www.meidensha.co.jp/rd/rd_01/rd_01_02/rd_01_02_21/rd_01_02_17_01/pdf/No364_03_web_190702.pdf">水車発電機のコイル絶縁(明電時報)</a>、<a href="https://patents.google.com/patent/JP2020089040A/ja">水車発電機の構成(JP2020089040A)</a></p></div></div><div class="band" id="wd-top"><div class="in" id="wd-in"></div></div>
 <div class="band" id="cl-top"><div class="in" id="cl-in"></div></div>
-<div class="band" id="di-top"><div class="in" id="di-in"></div></div>
-<div class="band" id="kd-top"><div class="in" id="kd-in"></div></div>
 </section>
 
 <section class="page" id="p-rotor" hidden>
@@ -594,11 +593,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <p class="note" style="max-width:none">番号の付け方は発電所によって違います。ここでは86-1を非常停止としました。計算は、落差106m、流量24.5m³/s、水圧鉄管400m、圧力波の速さ1,000m/sの代表例を、特性曲線法で解いたものです。ガイドベーンは一定の速さで閉じるとし、緩閉鎖、入口弁の影響、過速による流量の変化は省いています。速い揺れの減衰は簡略化し、水柱分離の後の圧力は計算していません。限度の圧力150%と速度145%も例です。粒の速さと管のふくらみは誇張しています。参考資料:<a href="https://patents.google.com/patent/JPH07259718A/ja">制圧機の動作(JPH07259718A)</a>、<a href="https://www.jsme.or.jp/jsme-medwiki/doku.php?id=09:1006665">制圧機(日本機械学会)</a>、<a href="https://patents.google.com/patent/JPH1030545A/ja">非常停止と水圧上昇(JPH1030545A)</a>、<a href="https://e-sysnet.com/mill/">サージタンクの働き</a></p></div></div>
 <div class="band" style="background:var(--pane)"><div class="in"><h2>事故と動作の対応表</h2><div class="scroll"><table style="min-width:780px;margin-top:8px"><thead><tr><th>事故</th><th>検出</th><th>警報</th><th>86</th><th>52開</th><th>41開</th><th>水車停止</th><th>入口弁の流水遮断</th><th>区分</th></tr></thead><tbody id="a-mx"></tbody></table></div>
 <p>急停止の指令が、油圧でガイドベーンを閉じるまでの動きは、<a href="#go-top">急停止弁の3Dモデル</a>で見られます。非常停止で水路に起こる圧力の変化は、<a href="#wh-top">水撃作用の3Dモデル</a>で見られます。</p><p class="note" style="max-width:none">検出する継電器、時限、動作値、区分の名称は代表例です。発電所によって、緩やかに負荷を下げてから止める区分を設けるなど、組み合わせが異なります。波形は教材用の簡略計算です。参考資料:<a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4474528">ガイドベーンが閉じないときの入口弁の急閉鎖(US4474528)</a>、<a href="https://www.hitachihyoron.com/jp/pdf/1958/ex23/1958_ex_23_09.pdf">比率差動継電器と界磁喪失保護(日立評論)</a>、<a href="https://www.mitsubishielectric.co.jp/fa/ssl/learn/el/eln/course/fa_0142/cha_2/02010002.html">継電器の種類(三菱電機)</a></p></div></div>
-<div class="band" id="mc-top"><div class="in" id="mc-in"></div></div><div class="band" id="ck-top"><div class="in" id="ck-in"></div></div>
-<div class="band" id="al-top"><div class="in" id="al-in"></div></div>
 <div class="band" id="gf-top"><div class="in" id="gf-in"></div></div>
-<div class="band" id="lr-top"><div class="in" id="lr-in"></div></div>
-<div class="band" id="tr-top"><div class="in" id="tr-in"></div></div>
 </section>
 
 <!-- ======== ランナ形状 ======== -->
@@ -619,8 +614,6 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div class="band" id="rd-top"><div class="in" id="rd-in"></div></div>
 <div class="band" id="pw-top"><div class="in" id="pw-in"></div></div><div id="ts-a"></div>
 <div class="band" id="dp-top"><div class="in" id="dp-in"></div></div>
-<div class="band" id="et-top"><div class="in" id="et-in"></div></div>
-<div class="band" id="rm-top"><div class="in" id="rm-in"></div></div>
 </section>
 
 <!-- ======== ガイドベーン操作機構 ======== -->
@@ -677,8 +670,6 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div class="band"><div class="in duo"><div><h2>操作方式</h2><table><thead><tr><th>方式</th><th>しくみと特徴</th></tr></thead><tbody><tr><th>油圧で開き、おもりで閉じる</th><td>電源や油圧を失っても、重力で閉じられる。非常閉鎖の信頼性が高い</td></tr><tr><th>油圧で開閉</th><td>両方向とも圧油で動かす。おもりが不要で小形。圧油タンクに非常用の油量を残しておく</td></tr><tr><th>水圧で開閉</th><td>水圧管の水を利用する。水をきれいに保つフィルタが必要</td></tr><tr><th>電動</th><td>電動機とねじや減速機で動かす。油が不要で、小容量の発電所に向く。停電時の閉鎖手段を別に考える</td></tr></tbody></table></div>
 <div><h2>付属する機器の役割</h2><table><tbody><tr><th>バイパス弁</th><td>開く前に下流側を満水にし、両側の水圧をそろえる</td></tr><tr><th>空気弁</th><td>充水時は空気を逃がし、排水時は空気を吸って負圧を防ぐ</td></tr><tr><th>ロック装置</th><td>全開・全閉の位置で弁体を固定し、点検中の誤動作を防ぐ</td></tr><tr><th>位置スイッチ</th><td>全開・全閉を検出し、ガイドベーンの起動条件に使う</td></tr><tr><th>伸縮継手</th><td>温度変化や据付誤差を吸収し、弁を取り外せるようにする</td></tr><tr><th>絞り(オリフィス)</th><td>排油の速さを決める。閉鎖時間と水圧上昇を調整する</td></tr></tbody></table></div>
 <p class="note" style="grid-column:1/-1;max-width:none">図は動きを理解するための模式図で、寸法や動作時間は実機と異なります。参考資料:<a href="https://www.andritz.com/hydro-en/hydronews/25/hy-news-03-valves-hydro">弁の種類と落差(ANDRITZ)</a>、<a href="https://adams-armaturen.de/wp/adams-hydrovalves/products/spherical-valves/">ロータリ弁のシールと操作(ADAMS)</a></p></div></div>
-<div class="band" id="is-top"><div class="in" id="is-in"></div></div>
-<div class="band" id="ds-top"><div class="in" id="ds-in"></div></div>
 </section>
 <!-- ======== 7 ======== -->
 <section class="page" id="p-kaplan" hidden>
@@ -715,6 +706,36 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div class="band" id="bq-top"><div class="in" id="bq-in"></div></div><div class="band" id="sv-top"><div class="in" id="sv-in"></div></div>
 <div class="band" id="ag-top"><div class="in" id="ag-in"></div></div>
 </section>
+<section class="page" id="p-care" hidden><h1>保守と診断</h1>
+<div class="band" id="sa-top"><div class="in" id="sa-in"></div></div>
+<div class="band" id="ck-top"><div class="in" id="ck-in"></div></div>
+<div class="band" id="al-top"><div class="in" id="al-in"></div></div>
+<div class="band" id="ol-top"><div class="in" id="ol-in"></div></div>
+<div class="band" id="vb-top"><div class="in" id="vb-in"></div></div>
+<div class="band" id="nd-top"><div class="in" id="nd-in"></div></div>
+<div class="band" id="di-top"><div class="in" id="di-in"></div></div>
+<div class="band" id="cm-top"><div class="in" id="cm-in"></div></div>
+<div class="band" id="kd-top"><div class="in" id="kd-in"></div></div>
+<div class="band" id="lr-top"><div class="in" id="lr-in"></div></div>
+<div class="band" id="rm-top"><div class="in" id="rm-in"></div></div>
+</section>
+<section class="page" id="p-yard" hidden><h1>主回路と屋外設備</h1>
+<div class="band" id="mc-top"><div class="in" id="mc-in"></div></div>
+<div class="band" id="tr-top"><div class="in" id="tr-in"></div></div>
+<div class="band" id="sy-top"><div class="in" id="sy-in"></div></div>
+</section>
+<section class="page" id="p-water" hidden><h1>水路と土木設備</h1>
+<div class="band" id="cv-top"><div class="in" id="cv-in"></div></div>
+<div class="band" id="fl-top"><div class="in" id="fl-in"></div></div>
+<div class="band" id="is-top"><div class="in" id="is-in"></div></div>
+<div class="band" id="ds-top"><div class="in" id="ds-in"></div></div>
+</section>
+<section class="page" id="p-study" hidden><h1>解析とモデル</h1>
+<div class="band" id="cf-top"><div class="in" id="cf-in"></div></div>
+<div class="band" id="dy-top"><div class="in" id="dy-in"></div></div>
+<div class="band" id="et-top"><div class="in" id="et-in"></div></div>
+<div class="band" id="as-top"><div class="in" id="as-in"></div></div>
+</section>
 </main>
 <footer class="band"><div class="in"><p>同期発電機（水力発電）の学習サイトは学習用の教材です。3Dモデルと計算は簡略化しています。試験の原文・解答は、一般財団法人電気技術者試験センターの公表資料を優先してください。</p></div></footer>
 
@@ -723,8 +744,8 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
-{const en=LANG==='en',both=['lib','kit3d','vaneflow','relief'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gl fc gov3d react valve valve3d is ds kaplan kit3d fr3d gw3d oil3d dt rv oilhead vaneflow vaneui vf3d gd pt bg bq sv ag cr pl ts bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+{const en=LANG==='en',both=['m3','lib','kit3d','vaneflow','relief'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
+const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim lab gl fc gov3d react valve valve3d is ds kaplan kit3d fr3d gw3d oil3d dt rv oilhead vaneflow vaneui vf3d gd pt bg bq sv ag cr pl ts bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr m3 sa ol vb nd cm sy cv fl cf dy as tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 <script>// 日付と時刻。ホームのボタンの下に、スマホでも出す
 {const wd=LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','月','火','水','木','金','土'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const c=()=>{let e=document.getElementById('hm-ck');if(!e){const a=document.querySelector('#p-home .hm-b');if(!a)return;e=document.createElement('p');e.id='hm-ck';a.after(e)}const d=new Date(),t=d.toTimeString().slice(0,8),x=LANG==='en'?`${wd[d.getDay()]}, ${mo[d.getMonth()]} ${d.getDate()}  ${t}`:`${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}） ${t}`;if(e.textContent!==x)e.textContent=x};c();setInterval(c,1000)}</script>

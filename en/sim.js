@@ -4,7 +4,7 @@ const U={mode:'grid',p65:80,v90:102,lp:60,lq:20,fs:50,kp:60,ki:30,kps:2.5,kis:.4
 function newState(){return{t:0,w:0,d:0,g:0,q:0,eq:0,vm:0,xi:0,vr:0,alpha:120,ui:0,de:0,wl:0,cb:false,fb:false,ex:false,on:false,sync:false,fault:0,trip:0,iset:1,pset:0,cut:'',
   E:0,Vt:0,P:0,Q:0,If:0,efd:0,h:1,ev:[]}}
 const satu=e=>e>.8?.45*(e-.8)**2:0;
-function step(S,U,dt){
+function simStep(S,U,dt){
   const ws=U.fs/50,vi=S.fault>0?0:1,E=S.eq*S.w;let Id=0,Iq=0,Vq=E,Vd=0;
   if(S.cb&&U.mode==='grid'){Id=(E-vi*Math.cos(S.d))/(M.x1+M.xe);Iq=vi*Math.sin(S.d)/(M.xq+M.xe);Vq=E-M.x1*Id;Vd=M.xq*Iq}
   else if(S.cb){const G=U.lp/100,B=U.lq/100,k=M.xq*G/(1+M.xq*B);Vq=E/(1+M.x1*B+M.x1*G*k);Vd=k*Vq;Id=G*Vd+B*Vq;Iq=G*Vq-B*Vd}
@@ -29,14 +29,14 @@ function step(S,U,dt){
   S.w=Math.max(0,S.w+(Tm-M.loss*S.w**1.5-Te-brk-(S.cb?(U.mode==='grid'?20*(S.w-ws):1*(S.w-1)):0))*dt/(2*M.H));
   if(S.cb&&U.mode==='iso')S.d=0;else S.d+=W0*(S.w-ws)*dt;
   if(S.d>Math.PI){if(S.cb)trip(S,'Loss of synchronism detected; breaker 52 opened. After a long fault the decelerating area is too small and the machine falls out of step.');S.d-=2*Math.PI}if(S.d<-Math.PI){if(S.cb)trip(S,'Loss of synchronism detected; breaker 52 opened.');S.d+=2*Math.PI}
-  if(S.sync&&Math.abs(S.d)<.06&&Math.abs(S.w-ws)<.004&&Math.abs(S.Vt-1)<.05){S.sync=false;S.cb=true;S.ui=0;S.u=0;S.pset=.065;say(S,'The phase matched and the unit was synchronized. Output rises to the set value.')}
+  if(S.sync&&Math.abs(S.d)<.06&&Math.abs(S.w-ws)<.004&&Math.abs(S.Vt-1)<.05){S.sync=false;S.cb=true;S.ui=0;S.u=0;S.pset=.065;simSay(S,'The phase matched and the unit was synchronized. Output rises to the set value.')}
   if(S.w>1.45&&S.on){S.on=false;S.fb=false;trip(S,'Emergency stop on overspeed (145%). A shorter guide vane closing time reduces the speed rise.')}
   if(S.cb&&U.mode==='iso'&&S.w<.8)trip(S,'Frequency fell below 80% and breaker 52 opened. The load exceeds the turbine output.');
   if(S.fault>0)S.fault-=dt;S.t+=dt;
 }
-function trip(S,m){S.cb=false;S.ui=0;S.u=0;say(S,m)}
-function say(S,m){S.msg=m}
-function steady(U){const S=newState();Object.assign(S,{w:U.fs/50,g:.8,q:.8,eq:1.15,vm:1,cb:true,fb:true,ex:true,on:true,vr:U.v90/100,xi:1.8,pset:U.mode==='grid'?U.p65/100:U.p65/100,d:U.mode==='grid'?.6:0,wl:1});for(let i=0;i<60000;i++)step(S,U,.001);S.t=0;S.msg='';return S}
+function trip(S,m){S.cb=false;S.ui=0;S.u=0;simSay(S,m)}
+function simSay(S,m){S.msg=m}
+function steady(U){const S=newState();Object.assign(S,{w:U.fs/50,g:.8,q:.8,eq:1.15,vm:1,cb:true,fb:true,ex:true,on:true,vr:U.v90/100,xi:1.8,pset:U.mode==='grid'?U.p65/100:U.p65/100,d:U.mode==='grid'?.6:0,wl:1});for(let i=0;i<60000;i++)simStep(S,U,.001);S.t=0;S.msg='';return S}
 
 if(typeof document!=='undefined'){
 let S=steady(U),run=true,fast=1,link=true,wrun=!still,wph=40;
@@ -142,9 +142,9 @@ $('bd-gov').innerHTML=`<text x="2" y="82" font-size="14">N₀</text>${A(2,93,44,
 
 const was={cb:S.cb,fb:S.fb,ft:false};let last=0,acc=0,fr=0;
 function loop(t){if(cur!=='simulator'){last=0;return}requestAnimationFrame(loop);const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
-  if(run){acc+=dt*fast;while(acc>.001){step(S,U,.001);acc-=.001;if(S.t-(hist.at(-1)?.[0]??-1)>.04)hist.push([S.t,ST.map(([,l])=>l.map(k=>k[2](S)))])}while(hist.length&&hist[0][0]<S.t-WIN-1)hist.shift()}
+  if(run){acc+=dt*fast;while(acc>.001){simStep(S,U,.001);acc-=.001;if(S.t-(hist.at(-1)?.[0]??-1)>.04)hist.push([S.t,ST.map(([,l])=>l.map(k=>k[2](S)))])}while(hist.length&&hist[0][0]<S.t-WIN-1)hist.shift()}
   if(run){SND.set({flow:Math.min(1.1,S.q),hum:S.Vt*.9*(.6+.4*Math.abs(S.P)),speed:S.w,rope:S.g>.3&&S.g<.7&&S.q>.2?.5:0,oil:Math.abs(S.cmd-S.g)>.02?1:0})}else SND.set({});
   if(was.cb!==S.cb){SND.hit('breaker');was.cb=S.cb}if(was.fb!==S.fb){SND.hit('relay');was.fb=S.fb}if(S.fault>0&&!was.ft)SND.hit('fault');was.ft=S.fault>0;if(S.msg&&/Loss of synchronism|Emergency stop|fell below/.test(S.msg))SND.hit('alarm');
   draw(dt*fast);if(fr++%3===0)strips();if(fr%2===0)thy(dt*2)}
 onShow.simulator=()=>{requestAnimationFrame(loop)};
-}else module.exports={step,steady,newState,U,M};
+}else module.exports={step:simStep,steady,newState,U,M};

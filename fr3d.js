@@ -8,26 +8,30 @@ function lerp(a,b,t){return a+(b-a)*t}
 // 運転条件。nは比速度から決まる
 const op=(ns,H,P)=>{const n=ns*H**1.25/Math.sqrt(P*1e3),d3=84.5*ku(ns)*Math.sqrt(H)/n,Q=P*1e3/(9.8*H*ETA),c0=Math.sqrt(19.6*H),d=dim(ns),rm=(d.rc+d.rb)*d3,u=Math.PI*rm*n/60,cu=ETA*9.8*H/u,cm=Q/(Math.PI*rm*d.b0*d3);return{n,d3,d1:D1(ns)*d3,Q,c0,u:u/c0,cu:cu/c0,cm:cm/c0,uu:u,lim:lim(H)}};
 const V=()=>({ns:+$('fr-n').value,H:+$('fr-h').value,P:+$('fr-p').value});
-const VW=[['3つを並べる',[0,-.28,0],6.2,[-.06,.4,1],1.75],['1つを詳しく',[0,-.35,0],4.6,[-.35,.4,1]],['横から見る',[0,-.35,0],4.5,[0,.02,1]],['下から見る',[0,-.35,0],4.6,[-.2,-.95,.75]]];
-const TR=[[80,'低比速度'],[180,'中比速度'],[300,'高比速度']],X3=[-1.65,.2,1.6],X4=[-1.5,.62,1.75];
+const VW=[['3つを縦に並べる',[0,.2,0],7.9,[-.05,.27,1],.8],['1つを詳しく',[0,-.35,0],4.6,[-.35,.4,1]],['横から見る',[0,-.35,0],4.5,[0,.02,1]],['下から見る',[0,-.35,0],4.6,[-.2,-.95,.75]]];
+const TR=[[80,'低比速度'],[180,'中比速度'],[300,'高比速度']];
+let SY=[];
+// 縦に積む高さ。上から低・中・高比速度。全体の中心を0にする
+const stack=()=>{const h=TR.map(([n])=>{const d=dim(n),c=same?S3(n)*.8:1;return[.36*c,(d.b0+d.dep+.24)*c]}),g=.16,t=h.reduce((a,b)=>a+b[0]+b[1],2*g);let y=t/2;SY=h.map(([a,b])=>{y-=a;const r=y;y-=b+g;return r})};
+
 function build(){const n1=()=>V().ns,d=()=>dim(n1()),on=[1,2,3];
- const LB=[...TR.map(([n,t],i)=>[`${t}(ns ${n})`,()=>[(same?X4:X3)[i],.28*(same?S3(n):1),0],[0],()=>same?`出口径 ${(S3(n)/S3(180)*100).toFixed(0)}%`:n===80?'高落差':n===180?'中落差':'低落差']),['クラウン',()=>[d().rc*.55,.02,.1],on],['バンド',()=>{const p=curves(n1()).bd(.5);return[-p[0],p[1],.05]},on],['羽根の入口(外周)',()=>[-(d().rc+d().rb)/2,-d().b0/2,0],on,()=>'入口径 '+(D1(n1())*100).toFixed(0)+'%'],['ガイドベーンの高さ',()=>[(d().rb+.12),-d().b0/2,0],on,()=>'出口径の約'+(d().b0*100).toFixed(0)+'%',1],['羽根の出口',()=>[.3,-(d().b0+d().dep*.92),.1],on,()=>'出口径 100%'],['主軸',()=>[.1,.45,0],[1,2],null,1],['吸出し管へ',()=>[0,-(d().b0+d().dep+.35),0],[1,2],null,1]];
+ const LB=[...TR.map(([n,t],i)=>[`${t}(ns ${n})`,()=>{const c=same?S3(n)*.8:1,d=dim(n);return[(Math.max(d.rc,d.rb)+.2)*c,(SY[i]||0)-d.b0*c/2,0]},[0],()=>same?`出口径 ${(S3(n)/S3(180)*100).toFixed(0)}%`:n===80?'高落差':n===180?'中落差':'低落差']),['クラウン',()=>[d().rc*.55,.02,.1],on],['バンド',()=>{const p=curves(n1()).bd(.5);return[-p[0],p[1],.05]},on],['羽根の入口(外周)',()=>[-(d().rc+d().rb)/2,-d().b0/2,0],on,()=>'入口径 '+(D1(n1())*100).toFixed(0)+'%'],['ガイドベーンの高さ',()=>[(d().rb+.12),-d().b0/2,0],on,()=>'出口径の約'+(d().b0*100).toFixed(0)+'%',1],['羽根の出口',()=>[.3,-(d().b0+d().dep*.92),.1],on,()=>'出口径 100%'],['主軸',()=>[.1,.45,0],[1,2],null,1],['吸出し管へ',()=>[0,-(d().b0+d().dep+.35),0],[1,2],null,1]];
  k=K3('fr','runner',VW,LB);if(!k)return;const{T,mt,tr,mesh,grp,lat,cy}=k,C={cr:mt(0xcfd8d8,.5,.35),bl:mt(0xd98a48,.5,.35),bs:mt(0x9fb4b8,.5,.4),bt:tr(0xbfe0e2,.2),gv:tr(0x8fd0d8,.4),sh:mt(0xb9c5c6,.5,.35),dt:tr(0x9fc4c8,.13),rg:tr(0x8fb4b8,.18)};
- function make(ns,x){const g=grp(k.scene,x),r=grp(g),st=grp(g),q=curves(ns),{d}=q,nb=Math.round(lerp(17,13,clamp((ns-60)/240,0,1))),W=lerp(1.2,.8,clamp((ns-60)/240,0,1));
+ function make(ns,x,tri){const g=grp(k.scene,x),r=grp(g),st=grp(g),q=curves(ns),{d}=q,nb=Math.round(lerp(17,13,clamp((ns-60)/240,0,1))),W=lerp(1.2,.8,clamp((ns-60)/240,0,1));
   const cp=range(0,1,24,u=>q.cr(u)),bp=range(0,1,20,u=>q.bd(u));lat([...cp,[0,cp[24][1]],[0,.07],[d.rc,.07]],C.cr,r);const bn=lat([...bp,...[...bp].reverse().map(([a,y])=>[a+.035,y-.012])],C.bs,r);bn.userData.band=1;
   // 羽根: クラウンからバンドまでを結ぶ曲面。出口へ向かって回転と逆向きに寝かせる
   const nu=18,nv=10,v=[],ix=[];for(const sd of[-1,1]){const b=v.length/3;for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,w=j/nv,A1=q.cr(u*.8),B=q.bd(u*.97),R=lerp(A1[0],B[0],w),y=lerp(A1[1],B[1],w),th=-W*Math.pow(u,1.7)*(1+.15*(w-.5))+sd*.011*Math.sin(Math.PI*Math.min(1,u*1.2+.12))/Math.max(.15,R)*.9;v.push(R*Math.cos(th),y,-R*Math.sin(th))}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=b+i*(nv+1)+j,c=a+nv+1;ix.push(a,c,a+1,c,c+1,a+1)}}
   const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(v,3));bg.setIndex(ix);bg.computeVertexNormals();for(let i=0;i<nb;i++)mesh(bg,C.bl,r).rotation.y=i*2*Math.PI/nb;
-  cy(.1,.5,C.sh,r,0,.3,0);const rg=Math.max(d.rc,d.rb)+.14,s=new T.Shape();s.moveTo(-.1,0);s.quadraticCurveTo(0,.03,.1,0);s.quadraticCurveTo(0,-.018,-.1,0);const gg=new T.ExtrudeGeometry(s,{depth:d.b0,bevelEnabled:false});gg.rotateX(-k.H);for(let i=0;i<20;i++){const f=i*18*RAD,o=mesh(gg,C.gv,st,rg*Math.cos(f),-d.b0,-rg*Math.sin(f));o.rotation.y=f+k.H+28*RAD}
-  lat([[rg-.08,.0],[rg+.16,0],[rg+.16,.025],[rg-.08,.025]],C.rg,st);lat([[d.rb+.05,-d.b0-.025],[rg+.16,-d.b0-.025],[rg+.16,-d.b0],[d.rb+.05,-d.b0]],C.rg,st);const y0=-(d.b0+d.dep);lat([[.54,y0-.01],[.6,y0-.55],[.61,y0-.55],[.55,y0-.01]],C.dt,st);
-  const N=x===null||x===0?520:260;return{g,r,st,q,ns,rg,bn,N,P:range(1,N,N-1,()=>({s:Math.random()*2.1-.5,v:Math.random(),a:Math.random()*6.28})),cu:op(ns,100,20)}}
- const S3=n=>ku(n)/n/(ku(180)/180);window.__S3=S3;trio=TR.map(([n],i)=>make(n,X3[i]));
+  cy(.1,tri?.3:.5,C.sh,r,0,tri?.2:.3,0);const rg=Math.max(d.rc,d.rb)+.14,s=new T.Shape();s.moveTo(-.1,0);s.quadraticCurveTo(0,.03,.1,0);s.quadraticCurveTo(0,-.018,-.1,0);const gg=new T.ExtrudeGeometry(s,{depth:d.b0,bevelEnabled:false});gg.rotateX(-k.H);for(let i=0;i<20;i++){const f=i*18*RAD,o=mesh(gg,C.gv,st,rg*Math.cos(f),-d.b0,-rg*Math.sin(f));o.rotation.y=f+k.H+28*RAD}
+  lat([[rg-.08,.0],[rg+.16,0],[rg+.16,.025],[rg-.08,.025]],C.rg,st);lat([[d.rb+.05,-d.b0-.025],[rg+.16,-d.b0-.025],[rg+.16,-d.b0],[d.rb+.05,-d.b0]],C.rg,st);const y0=-(d.b0+d.dep);if(!tri)lat([[.54,y0-.01],[.6,y0-.55],[.61,y0-.55],[.55,y0-.01]],C.dt,st);
+  const N=tri?260:520;return{g,r,st,q,ns,rg,bn,N,P:range(1,N,N-1,()=>({s:Math.random()*2.1-.5,v:Math.random(),a:Math.random()*6.28})),cu:op(ns,100,20)}}
+ const S3=n=>ku(n)/n/(ku(180)/180);window.__S3=S3;trio=TR.map(([n],i)=>make(n,0,1));
  const pt=k.pts(1400,.046),c1=k.lin(0x4aa3e0),c2=k.lin(0xffe14d),cc=new T.Color();let ns0=0;
  const free=o=>{o.g.traverse(m=>m.geometry?.dispose());k.scene.remove(o.g)};
- k.onview=i=>{};const step=dt=>{const ns=n1(),single=k.view>0;if(ns!==ns0){if(S1)free(S1);S1=make(ns,0);ns0=ns}S1.g.visible=single;trio.forEach(o=>o.g.visible=!single);let j=0;
-  for(const o of single?[S1]:trio){const sc=!single&&same?S3(o.ns):1;o.g.scale.setScalar(sc);if(!single)o.g.position.x=(same?X4:X3)[trio.indexOf(o)];o.bn.material=solid?C.bs:C.bt;const w=.55+o.ns/230,{d}=o.q;o.r.rotation.y+=dt*w;
-   for(const p of o.P){p.s+=dt*.42;if(p.s>1.6){p.s=-.5;p.v=Math.random();p.a=Math.random()*6.28}let R,y,cu,sp;const rin=lerp(d.rc,d.rb,p.v),yin=-d.b0*p.v;if(p.s<0){R=lerp(rin,o.rg+.3,-p.s*2);y=yin;cu=o.cu.cu*rin/R;sp=.35+.5*(1+p.s)}else if(p.s<1){const a=o.q.cr(p.s*.8),b=o.q.bd(p.s*.97);R=lerp(a[0],b[0],p.v);y=lerp(a[1],b[1],p.v);cu=o.cu.cu*(1-p.s);sp=.9-.5*p.s}else{const a=o.q.cr(.8),b=o.q.bd(.97);R=lerp(a[0],b[0],p.v)*(1+.12*(p.s-1));y=lerp(a[1],b[1],p.v)-(p.s-1)*.75;cu=0;sp=.35}
-    p.a+=dt*cu*2.2/Math.max(.12,R);cc.copy(c1).lerp(c2,clamp(sp,0,1));pt.put(j++,o.g.position.x+sc*R*Math.cos(p.a),sc*y,-sc*R*Math.sin(p.a),cc)}}
+ const step=dt=>{stack();const ns=n1(),single=k.view>0;if(ns!==ns0){if(S1)free(S1);S1=make(ns,0);ns0=ns}S1.g.visible=single;trio.forEach(o=>o.g.visible=!single);let j=0;
+  for(const o of single?[S1]:trio){const sc=!single&&same?S3(o.ns)*.8:1;o.g.scale.setScalar(sc);const oy=single?0:SY[trio.indexOf(o)];o.g.position.y=oy;o.bn.material=solid?C.bs:C.bt;const w=.55+o.ns/230,{d}=o.q;o.r.rotation.y+=dt*w;
+   for(const p of o.P){p.s+=dt*.42;if(p.s>(single?1.6:1.25)){p.s=-.5;p.v=Math.random();p.a=Math.random()*6.28}let R,y,cu,sp;const rin=lerp(d.rc,d.rb,p.v),yin=-d.b0*p.v;if(p.s<0){R=lerp(rin,o.rg+.3,-p.s*2);y=yin;cu=o.cu.cu*rin/R;sp=.35+.5*(1+p.s)}else if(p.s<1){const a=o.q.cr(p.s*.8),b=o.q.bd(p.s*.97);R=lerp(a[0],b[0],p.v);y=lerp(a[1],b[1],p.v);cu=o.cu.cu*(1-p.s);sp=.9-.5*p.s}else{const a=o.q.cr(.8),b=o.q.bd(.97);R=lerp(a[0],b[0],p.v)*(1+.12*(p.s-1));y=lerp(a[1],b[1],p.v)-(p.s-1)*.75;cu=0;sp=.35}
+    p.a+=dt*cu*2.2/Math.max(.12,R);cc.copy(c1).lerp(c2,clamp(sp,0,1));pt.put(j++,sc*R*Math.cos(p.a),oy+sc*y,-sc*R*Math.sin(p.a),cc)}}
   while(j<1400)pt.put(j++,0,-99,0,c1);pt.up()};
  k.start(step);window.__fr={k,go(v,n,s){if(n)$('fr-n').value=n;same=s||0;$('fr-sz').setAttribute('aria-pressed',!!same);k.view=v;ui();k.aim();k.snap()},ns(n){$('fr-n').value=n;ui()}}}
 // ---- 図と数値 ----

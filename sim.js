@@ -62,7 +62,9 @@ $('s-41').onclick=()=>{if(S.fb){S.fb=false;if(S.cb){S.cb=false;msg('界磁を失
 $('s-sync').onclick=()=>{if(S.cb)return msg('すでに並列しています。');if(S.Vt<.85)return msg('発電機電圧が低いため並列できません。起動して41を投入し、電圧の確立を待ってください。');
   if(U.mode==='iso'){S.cb=true;S.pset=.065;S.ui=0;return msg('単独負荷に接続しました。負荷が急に加わるので、周波数の落ち込みを見てください。')}put('v90',100);S.sync=true;msg('周波数を系統よりわずかに高くして、位相の一致を待っています。電圧、周波数、位相がそろうと自動で投入します。')};
 $('s-52').onclick=()=>{if(!S.cb)return msg('遮断器52は開いています。');const p=S.P;S.cb=false;S.ui=0;S.u=0;msg(`出力${(p*100).toFixed(0)}%で負荷遮断しました。速度と水圧が上がり、AVRは電圧上昇を抑えます。`)};
-const reset=()=>{for(const k in D0)if($('u-'+k))$('u-'+k).value=D0[k];bs.forEach(f=>f());U.fs=50;U.auto=true;U.pss=false;$('s-auto').setAttribute('aria-pressed',true);$('s-pss').setAttribute('aria-pressed',false);if(U.mode==='iso')put('p65',60);S=steady(U);fill()};
+const GK=['kp','ki','sig','kps','kis','kds','tc','tw'];
+// keep=true: 外乱のボタンで運転のしかたが変わるとき。ゲインなどの設定は、変えた値のまま残す
+const reset=keep=>{for(const k in D0)if($('u-'+k)&&!(keep===true&&GK.includes(k)))$('u-'+k).value=D0[k];bs.forEach(f=>f());U.fs=50;if(keep!==true){U.auto=true;U.pss=false;$('s-auto').setAttribute('aria-pressed',true);$('s-pss').setAttribute('aria-pressed',false)}if(U.mode==='iso')put('p65',60);S=steady(U);fill()};
 $('s-reset').onclick=()=>{reset();msg('初期状態に戻しました。')};
 $('s-mode').onchange=e=>{U.mode=e.target.value;iso();reset();msg(U.mode==='iso'?'単独運転です。出力は負荷で決まり、65Pを動かすと周波数が変わります。':'無限大母線に並列しました。周波数と電圧は系統がほぼ決めます。')};
 $('s-pause').onclick=()=>{run=!run;$('s-pause').textContent=run?'一時停止':'再開'};
@@ -75,7 +77,7 @@ const SC=[['負荷遮断','52を開放。速度上昇、水圧上昇、AVRの減
  ['電圧設定を+4%','系統との電圧差が広がり、無効電力の供給が増える',()=>{need('grid');put('v90',Math.min(110,U.v90+4));msg('90Rを4%上げました。励磁が強まり、遅れ無効電力の供給が増えます。')}],
  ['系統周波数を49.8 Hzに','調定率4%なら、出力が約10%増える(ガバナフリー)',()=>{need('grid');U.fs=49.8;msg('系統周波数が0.2 Hz下がりました。出力は ΔP =(0.2/50)/σ だけ増える方向へ動きます。')}],
  ['単独運転で負荷を+20%','水車の逆応答と、周波数の落ち込み・回復を見る',()=>{need('iso');put('lp',Math.min(100,U.lp+20));msg('単独負荷を20%増やしました。開度が開く瞬間に水圧が下がり、回復が遅れます。')}]];
-function need(m){if(U.mode!==m){$('s-mode').value=m;U.mode=m;iso();reset()}else if(!S.cb)reset()}
+function need(m){if(U.mode!==m){$('s-mode').value=m;U.mode=m;iso();reset(true)}else if(!S.cb)reset(true)}
 window.__s={get S(){return S},U,put,msg,reset,stop0(){U.mode='grid';$('s-mode').value='grid';iso();reset();S=newState();fill();put('p65',10);put('v90',100);if(!run)$('s-pause').onclick()}};
 $('scen').innerHTML=SC.map(([a,b],i)=>`<button data-i="${i}"><b>${a}</b>${b}</button>`).join('');
 $('scen').onclick=e=>{const b=e.target.closest('button');if(b){SC[b.dataset.i][2]();$('plant').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}};
@@ -149,8 +151,8 @@ $('b-run').setAttribute('aria-pressed',wrun);$('b-run').onclick=()=>{wrun=!wrun;
 // ---- ブロック線図 ----
 const B=(x,w,t,y=70)=>`<rect x="${x}" y="${y}" width="${w}" height="46" rx="4" fill="var(--pane)" stroke="var(--ink)" stroke-width="1.6"/><text x="${x+w/2}" y="${y+28}" text-anchor="middle" font-size="14">${t}</text>`,A=(...a)=>arrow(...a,'var(--ink)',1.8),Su=(x,l='−')=>`<circle cx="${x}" cy="93" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><text x="${x+7}" y="120" font-size="16">${l}</text><text x="${x-24}" y="86" font-size="14">+</text>`;
 const wire=d=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
-$('bd-avr').innerHTML=`<text x="2" y="82" font-size="14">90R</text>${A(2,93,44,93)}${Su(56)}${A(67,93,92,93)}${B(92,92,'Kp + Ki/s')}${A(184,93,206,93)}${B(206,92,'α = cos⁻¹')}${A(298,93,320,93)}${B(320,98,'サイリスタ')}${A(418,93,440,93)}${B(440,80,'発電機')}${A(520,93,558,93)}<text x="528" y="84" font-size="14">Vt</text>${wire('M540 93V165H278')}${B(186,92,'検出 PT',142)}${wire('M186 165H56')}${A(56,165,56,105)}<text x="66" y="42" font-size="14">PSS(Δω)</text>${A(56,30,56,81)}`;
-$('bd-gov').innerHTML=`<text x="2" y="82" font-size="14">N₀</text>${A(2,93,44,93)}${Su(56)}${A(67,93,90,93)}${B(90,84,'PID')}${A(174,93,206,93)}<circle cx="218" cy="93" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>${A(218,30,218,81)}<text x="228" y="42" font-size="14">65P</text>${A(229,93,252,93)}${B(252,96,'サーボモータ')}${A(348,93,368,93)}${B(368,76,'水車')}${A(444,93,464,93)}${B(464,62,'1/2Hs')}${A(526,93,558,93)}<text x="534" y="84" font-size="14">N</text>${wire('M542 93V178H50')}${A(50,178,50,104)}${wire('M190 93V149H174')}${B(112,62,'σ',126)}${wire('M112 149H64')}${A(64,149,62,103)}`;
+$('bd-avr').innerHTML=`<text x="2" y="82" font-size="14">90R</text>${A(2,93,44,93)}${Su(56)}${A(67,93,92,93)}${B(92,92,'PI演算')}${A(184,93,206,93)}${B(206,92,'αを決める')}${A(298,93,320,93)}${B(320,98,'サイリスタ')}${A(418,93,440,93)}${B(440,80,'発電機')}${A(520,93,558,93)}<text x="528" y="84" font-size="14">Vt</text>${wire('M540 93V165H278')}${B(186,92,'検出 PT',142)}${wire('M186 165H56')}${A(56,165,56,105)}<text x="66" y="42" font-size="14">PSS(Δω)</text>${A(56,30,56,81)}`;
+$('bd-gov').innerHTML=`<text x="2" y="82" font-size="14">N₀</text>${A(2,93,44,93)}${Su(56)}${A(67,93,90,93)}${B(90,84,'PID')}${A(174,93,206,93)}<circle cx="218" cy="93" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>${A(218,30,218,81)}<text x="228" y="42" font-size="14">65P</text>${A(229,93,252,93)}${B(252,96,'サーボモータ')}${A(348,93,368,93)}${B(368,76,'水車')}${A(444,93,464,93)}${B(464,62,'回る重さ')}${A(526,93,558,93)}<text x="534" y="84" font-size="14">N</text>${wire('M542 93V178H50')}${A(50,178,50,104)}${wire('M190 93V149H174')}${B(112,62,'σ',126)}${wire('M112 149H64')}${A(64,149,62,103)}`;
 
 const was={cb:S.cb,fb:S.fb,ft:false};let last=0,acc=0,fr=0;
 function loop(t){if(cur!=='simulator'){last=0;return}requestAnimationFrame(loop);const dt=Math.min(.05,last?(t-last)/1000:0);last=t;

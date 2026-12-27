@@ -10,12 +10,12 @@ function tex(s){
     try{return katex.renderToString(q,{displayMode:d,throwOnError:false})}catch{return '<code>'+t+'</code>'}};
   return s.replace(/\$\$([\s\S]+?)\$\$/g,(_,t)=>r(t,true)).replace(/\$([^$]+?)\$/g,(_,t)=>r(t,false));
 }
-document.querySelectorAll('#theory p,#theory li,#theory td,#theory .key,#p-simulator p,#p-simulator .key,#w-hill p,#w-hill .key,#p-runner p,#p-runner .key,#p-oilunit p,#p-oilunit .key,#oh-top p,#oh-top .key,#p-rotor .key,#p-exciter .key').forEach(e=>{if(e.innerHTML.includes('$'))e.innerHTML=tex(e.innerHTML)});
-document.querySelectorAll('#theory div,#p-simulator .duo>div').forEach(e=>[...e.childNodes].forEach(n=>{
+document.querySelectorAll('#theory p,#theory li,#theory td,#theory .key,#p-simulator p,#p-simulator .key,#p-governor p,#p-governor .key,#wv-top p,#w-hill p,#w-hill .key,#p-runner p,#p-runner .key,#p-oilunit p,#p-oilunit .key,#oh-top p,#oh-top .key,#p-rotor .key,#p-exciter .key').forEach(e=>{if(e.innerHTML.includes('$'))e.innerHTML=tex(e.innerHTML)});
+document.querySelectorAll('#theory div,#p-simulator .duo>div,#p-governor .duo>div,#wv-top .duo>div').forEach(e=>[...e.childNodes].forEach(n=>{
   if(n.nodeType===3&&n.data.includes('$$')){const s=document.createElement('div');s.innerHTML=tex(n.data);n.replaceWith(s)}}));
 
 // ページ切り替え(#model など)。表示中のページだけ描画を回す
-const pages=['home','model','stator','rotor','exciter','theory','simulator','exam','sequence','oilunit','fault','runner','gate','valve','kaplan','pump','bearing','care','yard','water','study','numbers'],ALIAS={drill:'e-drill',review:'e-rev'},onShow={};let cur='';
+const pages=['home','model','stator','rotor','exciter','theory','simulator','governor','exam','sequence','oilunit','fault','runner','gate','valve','kaplan','pump','bearing','care','yard','water','study','numbers'],ALIAS={drill:'e-drill',review:'e-rev'},onShow={};let cur='';
 function route(){
   const h=location.hash.slice(1),top=pages.includes(h)||h in ALIAS,e=$(ALIAS[h]||h),q=pages.includes(h)?h:(e?.closest('.page')?.id||'p-home').slice(2),p=pages.includes(q)?q:'home',sec=!top&&e?.closest('.page')&&e;
   if(p!==cur){cur=p;if(p!=='home')store.set('syncgen-last',p);pages.forEach(n=>{$('p-'+n).hidden=n!==p});

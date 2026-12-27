@@ -1,10 +1,10 @@
-// AVRとGOVのページ: 2つの自動制御を3Dで見る。計算は運転盤と同じ simStep を使い、変化のあと数十秒を先に解いてから再生する
+// 運転盤のページ「しくみを知る」: 2つの自動制御を3Dで見る。計算は運転盤と同じ simStep を使い、変化のあと数十秒を先に解いてから再生する
 // 場面0〜2は単独運転、場面3は系統並列。点線の「制御なし」は、AVRを手動・GOVのゲインを0にした結果。場面0では、装置を1つずつ止めて求める
 {const TM=[30,5,30,10],RATE=[2,.4,2,1],LEAD=[2,.5,2,1];
 const solve=(s,man)=>{const m=s.md,g=m===3,e=s.ev,x=e.dir*s.d,U1={...U,mode:g?'grid':'iso',fs:50,p65:g?70:60,v90:100,lp:60,lq:20,kp:s.ap,ki:s.ai,kps:s.gp,kis:s.gi,kds:.6,sig:s.gs,tc:8,tw:1.2,lim:105,pss:false,auto:true},S=steady({...U1,kp:60,ki:30,kps:2.5,kis:.45});
  if(m===0){U1.lp+=x;U1.lq+=x}if(m===1)U1.lq+=x;if(m===2)U1.lp+=x;if(g){if(e.k)U1.v90+=e.dir*3;else U1.p65+=e.dir*10}
  if(man&&!g){if(m===1||man==='a')U1.auto=false;if(m===2||man==='g')U1.kps=U1.kis=U1.kds=0}
- const T=TM[m],n=Math.round(T/.001),st=n/200,r=[],rec=t=>r.push({t,f:S.w*50,w:S.w,V:S.Vt*100,P:S.P*100,Q:S.Q*100,g:S.g*100,q:S.q,I:S.If,al:S.alpha});for(let i=0;i<=n;i++){simStep(S,U1,.001);if(!S.cb)break;if(i%st===0)rec(i*.001)}
+ const T=TM[m],n=Math.round(T/.001),st=n/200,r=[],rec=t=>r.push({t,f:S.w*50,w:S.w,V:S.Vt*100,P:S.P*100,Q:S.Q*100,g:S.g*100,q:S.q,I:S.If,...BD.snap(S,U1)});for(let i=0;i<=n;i++){simStep(S,U1,.001);if(!S.cb)break;if(i%st===0)rec(i*.001)}
  // 変化する前の値は、変化なしで解いた最初の1点
  return r};
 const base=s=>{const k=[s.md,s.ap,s.ai,s.gp,s.gi,s.gs].join();if(s._bk!==k){s._bk=k;const h=s.ev,d=s.d;s.ev={dir:0,k:0};s._b=solve({...s},false)[0];s.ev=h}return s._b};
@@ -23,7 +23,7 @@ const say=(s,o)=>{const up=s.ev.dir>0,u=s.u,m=s.md;
  if(s.osc&&u>5)return[3,'<b>行ったり来たりをくり返して、なかなか落ち着きません。</b>ゲインが合っていないためです。強すぎると、水の動きが遅れる間に羽根を動かしすぎ、弱すぎると、直すのが遅れます。つまみを標準(比例2.5、積分0.45)の近くへ戻してください。'];
  if(u<s.ts)return[3,`<b>回転速度が戻っています。</b>水の量が${up?'増え':'減り'}、水車の力が負荷より少し${up?'大きく':'小さく'}なりました。GOVは、行き過ぎないように羽根の開きを加減しています。`];
  return[4,s.gs>0?`<b>落ち着きました。</b>ただし、${s.b0.f.toFixed(1)} Hzより${Math.abs(s.de).toFixed(2)} Hz ${up?'低い':'高い'}ところです。これは故障ではなく、<b>速度調定率</b>によってわざと残した差です。何台もの発電機で負荷を分け合うために使います。`:'<b>落ち着きました。</b>速度調定率を0にしたので、元の速度にぴったり戻りました。1台だけの運転ならよいのですが、2台以上をつなぐと、負荷の分け方が決まらなくなります。']};
-M3({id:'av',page:'simulator',p:'発電機には、人の代わりに見張り、手を動かす装置が2つ付いています。<b>AVR</b>は電圧を、<b>GOV(調速機)</b>は回転速度を見張ります。負荷を変えるボタンを押して、2つの装置が何を見て、何を動かすのかを確かめてください。',
+const AV=M3({id:'av',page:'simulator',p:'<b>このページでわかること:</b>AVRとGOVのしくみを見て(1)、運転盤で動かし(2)、系統につなぎます(3)。<br>発電機には、人の代わりに見張り、手を動かす装置が2つ付いています。<b>AVR</b>は電圧を、<b>GOV(調速機)</b>は回転速度を見張ります。負荷を変えるボタンを押して、2つの装置が何を見て、何を動かすのかを確かめてください。',
 md:['2つの役目','AVR:電圧を守る','GOV:速度を守る','系統につながると'],b:['負荷を増やす','負荷を減らす','自動制御を切る','もう一度見る','ゆっくり見る'],
 c:[['d','負荷を変える大きさ',5,20,1,12,v=>v+'%'],['ap','AVRの比例ゲイン(差への反応の強さ)',5,200,5,60],['ai','AVRの積分ゲイン(残った差を消す強さ)',0,100,5,30],['gp','GOVの比例ゲイン(差への反応の強さ)',.5,8,.1,2.5,v=>v.toFixed(1)],['gi','GOVの積分ゲイン(残った差を消す強さ)',.05,2,.05,.45,v=>v.toFixed(2)],['gs','速度調定率 σ(わざと残す差)',0,8,.5,4,v=>v+'%']],g:'変化のあとの動き',
 act(s,i){if(s.md===3){if(i<4)start(s,i%2?-1:1,i>1?1:0);else if(s.did)start(s,s.ev.dir,s.ev.k)}else if(i<2)start(s,i?-1:1);else if(i===2){s.man=!s.man;start(s,s.ev.dir)}else if(i===3)start(s,s.ev.dir);else s.slow=!s.slow},
@@ -67,4 +67,18 @@ make(k,s){s.ev??={dir:1,k:0};s.u??=-LEAD[0];const{T,mt,cy,bx,grp,mesh,lat,lin,tr
  const on=s.did&&s.u>=0,lit=[1,1,s.md===3?1:s.ev.dir>0?(on?1:0):(on?0:1)],vv=clamp((o.V-70)/30,.1,1.2);win.forEach((m,i)=>m.emissiveIntensity=lit[i]*1.1*vv*vv);
  let j=0;C.forEach((c,i)=>{const x=off[i>1?1:0]&&i%2;for(let q=0;q<7;q++){const p=c.getPoint((ck*.35+q/7)%1);pt.put(j++,p.x,p.y,x?-60:p.z,ct[i%2])}});pt.up();
  W.forEach((p,i)=>{p.u+=dt*(.05+.2*o.q);if(p.u>1)p.u-=1;const u=p.u,r2=.17*Math.sqrt(p.a),t2=p.b*6.283;let x,y,z;if(u<.3){x=-2.6+2.6*u/.3;y=ty+r2*Math.sin(t2);z=-1.12+r2*Math.cos(t2)}else if(u<.7){const f=-H+(u-.3)/.4*6.283*(.3+.7*p.b),R=1.12+r2*Math.cos(t2);x=R*Math.cos(f);z=R*Math.sin(f);y=ty+r2*Math.sin(t2)}else if(u<.85){const v=(u-.7)/.15,f=-H+6.283*(.3+.7*p.b)+v*.9,R=1.05-.75*v;x=R*Math.cos(f);z=R*Math.sin(f);y=ty+(p.a-.5)*.25-(v>.6?(v-.6)*.4:0)}else{const v=(u-.85)/.15,f=t2,R=.1+.38*p.a;x=R*Math.cos(f);z=R*Math.sin(f);y=ty-.25-v*.7}wt.put(i,x,y,z,cw)});wt.up()}},
-html:''})}
+html:''});
+// AVRとGOVの説明のブロック図。3Dと同じ計算を、同じ時刻で見る
+const ORD={avr:['ge','pt','s1','p','i','s2','al','th','fd','ge'],gov:['s3','in','se','s1','p','i','d','s2','sv','wt','s3','sg']},SEE={avr:.12,gov:1.2};
+const LS={avr:{ge:['負荷が変わり、電圧がずれます。','界磁電流が変わったので、電圧が設定へ戻っていきます。これで1周です。']},gov:{s3:['負荷が変わり、水車の力とつり合わなくなります。','水車の力が変わり、差がなくなっていきます。これで1周です。']}};
+for(const[kd,md]of[['avr',1],['gov',2]]){const q=x=>$('bd-'+kd+x);let st=-1,sel=null,au=0;const on=()=>AV.md===md,go=()=>{if(!on())$('av-md').children[md].click()};
+ const D=BD.make(q(''),kd,b=>{st=-1;sel=sel===b?null:b;draw()}),put=(e,h)=>{if(e._h!==h)e.innerHTML=e._h=h},ctl=q('-b');
+ ctl.innerHTML=['負荷を増やす','負荷を減らす','順番に見る','前へ','次へ','自動制御を切る','ゆっくり見る'].map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
+ const hold=()=>{AV.go=false;AV.did=true;AV.u=SEE[kd]};
+ ctl.onclick=e=>{const i=+e.target.dataset.i;if(Number.isNaN(i))return;go();if(i<2){st=-1;sel=null;AV.man=AV.man||false;start(AV,i?-1:1)}else if(i===2){if(st<0){AV.man=false;st=0;au=Date.now();hold()}else{st=-1;start(AV,AV.ev.dir)}sel=null}else if(i<5){au=0;st=clamp(st+(i===3?-1:1),0,ORD[kd].length-1);hold()}else if(i===5){st=-1;sel=null;AV.man=!AV.man;start(AV,AV.ev.dir)}else AV.slow=!AV.slow;draw()};
+ const val=(o,k)=>q('').querySelector(`[data-k=${k}] [data-v]`).textContent;
+ function draw(){if(!q('').clientWidth)return;const l=on(),s=l?AV:{md,d:12,ap:60,ai:30,gp:2.5,gi:.45,gs:4,ev:{dir:1,k:0},u:-1,man:false},dl=TM[md]/200,o=at(s),n=l&&s.u>=0?at({...s,u:s.u+dl,go:true}):o,k=st>=0?ORD[kd][st]:sel,L=D.set(o,n,dl,{off:s.man,sel:k});
+  [...ctl.children].forEach((b,i)=>{b.hidden=(i===3||i===4)&&st<0;b.disabled=i===3&&st===0||i===4&&st===ORD[kd].length-1});const t=(i,x)=>{if(ctl.children[i].textContent!==x)ctl.children[i].textContent=x};t(2,st<0?'順番に見る':'順番に見るのをやめる');t(5,s.man?'自動制御に戻す':'自動制御を切る');t(6,l&&s.slow?'ふつうの速さ':'ゆっくり見る');
+  const tm=l&&s.did&&s.u>=0?`変化から ${s.u.toFixed(md===1?2:1)} 秒。`:'',x=k?LS[kd][k]:null,v=k?val(o,k):'';
+  put(q('-n'),st>=0?`<b>${st+1}(全${ORD[kd].length}):${BD.name(kd,k)}</b><br>${x?x[st?1:0]:''}${BD.D[kd][k]}${v?` <span class="bdn">このときの値 ${v}</span>`:''}`:sel?`<b>${BD.name(kd,k)}</b><br>${BD.D[kd][k]}`:s.man?`${tm}<b>自動制御を切っています。</b>灰色のブロックは働いていません。ずれを測っても、直す側へ伝わりません。`:tm+(L.length?`いま働いている所:<b>${L.join('、')}</b>`:tm?'<b>落ち着きました。</b>どのブロックの値も、もう動いていません。':'<b>落ち着いて運転しています。</b>「負荷を増やす」を押すと、働いたブロックから順に光ります。ブロックを押すと、説明が出ます。'))}
+ setInterval(()=>{if(cur==='simulator'){if(!window.__av&&on())AV.go&&(AV.u=Math.min(TM[md],AV.u+.1*RATE[md]));if(au&&st>=0&&on()&&q('').clientWidth&&Date.now()-au>4000){au=Date.now();st=(st+1)%ORD[kd].length;hold()}draw()}},100);addEventListener('resize',draw);window['__b'+kd]={draw,to(i){go();st=i;au=0;hold();draw()}}}}

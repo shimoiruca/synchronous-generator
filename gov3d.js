@@ -1,4 +1,4 @@
-// 励磁・GOVページ: 調速機の圧油の動きと、急停止弁による停止(代表的な構成の模式モデル)
+// 調速機のページ: 調速機の圧油の動きと、急停止弁による停止(代表的な構成の模式モデル)
 {const T=window.THREE,box=$('go-st');let mode=0,st=0,view=0,play=false,free=false,made=false,aim=()=>{},run=()=>{},S,hist=[],wait=0;
 const tcl=()=>+$('go-t').value,LIM=()=>4/tcl(),stuck=()=>$('go-f').getAttribute('aria-pressed')==='true',emg=()=>$('go-e').getAttribute('aria-pressed')==='true';
 // g:開度 u:指令 c:コイル xp:パイロット弁 xm:主配圧弁(いずれも正=開く側) qs:急停止弁(0=励磁,1=消磁) w:速度 h:水圧
@@ -114,8 +114,8 @@ function build(){
  aim=()=>{const[,x,y,d,p]=VW[view],as=cam.aspect,k=view===0?Math.max(1,1.62/as)*(as<1.1?1.2:1.34):Math.max(1,1.3/as);goal.t.set(x,y,0);goal.p.set(...p).normalize().multiplyScalar(d*k).add(goal.t);goal.on=1;Z.moved=false;Z.base(goal.p.distanceTo(goal.t));Z.fit();if(still||S._r)draw1()};
  const draw1=()=>{cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;pose(0,0);ctl.update();R.render(scene,cam);labels()};
  ctl.addEventListener('start',()=>goal.on=0);const Z=zoom3d(box,cam,ctl,()=>aim());const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w){R.setSize(2,2,false);return}R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Z.moved){R.render(scene,cam);return}aim()};new ResizeObserver(size).observe(box);cam.position.set(-5,5,24);size();let last=0,rt=0;
- const loop=t=>{if(cur!=='simulator'){last=0;return}requestAnimationFrame(loop);const dt=last?Math.min(.05,(t-last)/1000):0;last=t;const bb=box.getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight||!dt)return;
+ const loop=t=>{if(cur!=='governor'){last=0;return}requestAnimationFrame(loop);const dt=last?Math.min(.05,(t-last)/1000):0;last=t;const bb=box.getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight||!dt)return;
   let sd=0;if(still){}else{const M=MD[mode].s,adv=play||one||free;if(adv&&!wait){sd=dt*rate();let k=Math.ceil(sd/.004);for(let i=0;i<k;i++)sim(S,sd/k);rec();if(!free&&M[st][3](S)){if(play&&st<M.length-1){enter(st+1);if(!lock){view=M[st][4];press();aim()}ui()}else{wait=1;play=false;one=false;ui()}}}else if(!adv||wait){sd=0}pose(dt,sd)}
   if(goal.on){const k=1-Math.exp(-dt*4);cam.position.lerp(goal.p,k);ctl.target.lerp(goal.t,k);if(cam.position.distanceTo(goal.p)<.01)goal.on=0}ctl.update();R.render(scene,cam);labels();if((rt+=dt)>.12){rt=0;read()}};
  run=()=>requestAnimationFrame(loop);window.__g={S:()=>S,M:MD,seek,go(m,i,v,adv=0){mode=m;play=false;one=false;free=false;lock=true;wait=0;seek(i);for(let k=0;k<adv/.002;k++)sim(S,.002);view=v;press();ui();aim();draw1();read()},play(m,i,v){mode=m;seek(i);wait=0;play=true;lock=v!==undefined;view=lock?v:MD[m].s[i][4];press();aim();cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;ui()}};return true}
-let R=null;reset();press();ctl0();ui();read();const old=onShow.simulator;onShow.simulator=()=>{old?.();if(!T){$('go-no').hidden=false;return}if(!made){if(R===0)return;made=true;if(!build()){R=0;return}if(still)setStep(0)}run();read()};addEventListener('resize',()=>cur==='simulator'&&read())}
+let R=null;reset();press();ctl0();ui();read();const old=onShow.governor;onShow.governor=()=>{old?.();if(!T){$('go-no').hidden=false;return}if(!made){if(R===0)return;made=true;if(!build()){R=0;return}if(still)setStep(0)}run();read()};addEventListener('resize',()=>cur==='governor'&&read())}

@@ -148,17 +148,13 @@ function thy(dt){const sv=$('wave'),al=link?(Number.isNaN(S.alpha)?90:S.alpha):+
   $('b-read').innerHTML=[['導通中のサイリスタ',`T${TH[u]} と T${TH[l+3]}`],['交流電圧 V₂',v2.toFixed(0)+' V'],['平均直流電圧 Ed',(v2*av).toFixed(0)+' V'],['動作',al<90?'整流':al>90?'インバータ(減磁)':'平均電圧 0']].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}
 $('b-alpha').oninput=()=>{link=false;$('b-link').setAttribute('aria-pressed',false)};$('b-link').onclick=()=>{link=!link;$('b-link').setAttribute('aria-pressed',link)};
 $('b-run').setAttribute('aria-pressed',wrun);$('b-run').onclick=()=>{wrun=!wrun;$('b-run').setAttribute('aria-pressed',wrun)};
-// ---- ブロック線図 ----
-const B=(x,w,t,y=70)=>`<rect x="${x}" y="${y}" width="${w}" height="46" rx="4" fill="var(--pane)" stroke="var(--ink)" stroke-width="1.6"/><text x="${x+w/2}" y="${y+28}" text-anchor="middle" font-size="14">${t}</text>`,A=(...a)=>arrow(...a,'var(--ink)',1.8),Su=(x,l='−')=>`<circle cx="${x}" cy="93" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><text x="${x+7}" y="120" font-size="16">${l}</text><text x="${x-24}" y="86" font-size="14">+</text>`;
-const wire=d=>`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
-$('bd-avr').innerHTML=`<text x="2" y="82" font-size="14">90R</text>${A(2,93,44,93)}${Su(56)}${A(67,93,92,93)}${B(92,92,'PI演算')}${A(184,93,206,93)}${B(206,92,'αを決める')}${A(298,93,320,93)}${B(320,98,'サイリスタ')}${A(418,93,440,93)}${B(440,80,'発電機')}${A(520,93,558,93)}<text x="528" y="84" font-size="14">Vt</text>${wire('M540 93V165H278')}${B(186,92,'検出 PT',142)}${wire('M186 165H56')}${A(56,165,56,105)}<text x="66" y="42" font-size="14">PSS(Δω)</text>${A(56,30,56,81)}`;
-$('bd-gov').innerHTML=`<text x="2" y="82" font-size="14">N₀</text>${A(2,93,44,93)}${Su(56)}${A(67,93,90,93)}${B(90,84,'PID')}${A(174,93,206,93)}<circle cx="218" cy="93" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>${A(218,30,218,81)}<text x="228" y="42" font-size="14">65P</text>${A(229,93,252,93)}${B(252,96,'サーボモータ')}${A(348,93,368,93)}${B(368,76,'水車')}${A(444,93,464,93)}${B(464,62,'回る重さ')}${A(526,93,558,93)}<text x="534" y="84" font-size="14">N</text>${wire('M542 93V178H50')}${A(50,178,50,104)}${wire('M190 93V149H174')}${B(112,62,'σ',126)}${wire('M112 149H64')}${A(64,149,62,103)}`;
-
-const was={cb:S.cb,fb:S.fb,ft:false};let last=0,acc=0,fr=0;
-function loop(t){if(cur!=='simulator'){last=0;return}requestAnimationFrame(loop);const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
+const was={cb:S.cb,fb:S.fb,ft:false};let last=0,acc=0,fr=0,lp=false;
+// 励磁装置のページでは、計算を続けて、サイリスタの波形だけを描く
+function loop(t){const ex=cur==='exciter';if(cur!=='simulator'&&!ex){last=0;lp=false;return}requestAnimationFrame(loop);const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
   if(run){acc+=dt*fast;while(acc>.001){simStep(S,U,.001);acc-=.001;if(S.t-(hist.at(-1)?.[0]??-1)>.04)hist.push([S.t,ST.map(([,l])=>l.map(k=>k[2](S)))])}while(hist.length&&hist[0][0]<S.t-WIN-1)hist.shift()}
+  if(ex){if(S.msg)S.msg='';was.cb=S.cb;was.fb=S.fb;if($('wave').clientWidth&&fr++%2===0)thy(dt*2);return}
   if(run){SND.set({flow:Math.min(1.1,S.q),hum:S.Vt*.9*(.6+.4*Math.abs(S.P)),speed:S.w,rope:S.g>.3&&S.g<.7&&S.q>.2?.5:0,oil:Math.abs(S.cmd-S.g)>.02?1:0})}else SND.set({});
   if(was.cb!==S.cb){SND.hit('breaker');was.cb=S.cb}if(was.fb!==S.fb){SND.hit('relay');was.fb=S.fb}if(S.fault>0&&!was.ft)SND.hit('fault');was.ft=S.fault>0;if(S.msg&&/脱調|非常停止|下回り/.test(S.msg))SND.hit('alarm');
-  draw(dt*fast);window.__pn?.();if(fr++%3===0)strips();if(fr%2===0)thy(dt*2)}
-onShow.simulator=()=>{requestAnimationFrame(loop)};
+  draw(dt*fast);window.__pn?.();window.__bd?.();if(fr++%3===0)strips();if(fr%2===0)thy(dt*2)}
+const run0=()=>{if(!lp){lp=true;requestAnimationFrame(loop)}};onShow.simulator=run0;addEventListener('resize',()=>{if(cur==='exciter')run0()});
 }else module.exports={step:simStep,steady,newState,U,M};

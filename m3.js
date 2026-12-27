@@ -21,6 +21,14 @@ M3.kit=k=>{const{T,mt,cy,grp,mesh}=k,V=p=>p.map(q=>new T.Vector3(...q));
 return{man(p,x,y,z,c=0x2f7fd0,s=1){const g=grp(p,x,y,z);g.scale.setScalar(s);const a=mt(c,.05,.7),b=mt(0x26313a,.05,.8),h=mt(0xf0c49a,.05,.7),w=mt(0xffd23a,.1,.5);cy(.09,.78,b,g,-.11,.39,0);cy(.09,.78,b,g,.11,.39,0);cy(.2,.62,a,g,0,1.08,0);cy(.06,.55,a,g,-.27,1.08,.05);cy(.06,.55,a,g,.27,1.08,.05);mesh(new T.SphereGeometry(.13,16,12),h,g,0,1.53,0);mesh(new T.SphereGeometry(.15,16,10,0,7,0,1.6),w,g,0,1.56,0);return g},
 tube:(p,r,m,g,n=60)=>mesh(new T.TubeGeometry(new T.CatmullRomCurve3(V(p),false,'catmullrom',.15),n,r,14),m,g),
 crv:p=>new T.CatmullRomCurve3(V(p),false,'catmullrom',.15),
+// 平たい帯の線。set(点の列,太さ)で形を変える
+rib(n,m,g){const a=new Float32Array(n*6),ix=[];for(let i=0;i<n-1;i++){const j=i*2;ix.push(j,j+1,j+2,j+1,j+3,j+2)}const q=new T.BufferGeometry();q.setAttribute('position',new T.BufferAttribute(a,3));q.setIndex(ix);const o=mesh(q,m,g);o.frustumCulled=false;o.set=(p,w)=>{for(let i=0;i<n;i++){const u=p[Math.max(0,i-1)],v=p[Math.min(n-1,i+1)],dx=v[0]-u[0],dy=v[1]-u[1],l=Math.hypot(dx,dy)||1,c=p[i],x=-dy/l*w,y=dx/l*w,z=c[2]||0;a.set([c[0]+x,c[1]+y,z,c[0]-x,c[1]-y,z],i*6)}q.attributes.position.needsUpdate=true};return o},
+// xy面の矢印。set(角度[rad],長さ,始点x,y)
+arw(r,m,g,z=0){const o=grp(g,0,0,z),b=cy(r,1,m,o,.5,0,0,'x',16),h=mesh(new T.ConeGeometry(r*2.3,r*5,20),m,o,1,0,0);h.rotation.z=-Math.PI/2;o.set=(a,l,x=0,y=0)=>{o.visible=l>.04;o.position.x=x;o.position.y=y;o.rotation.z=a;const e=Math.min(r*5,l*.6);h.scale.setScalar(e/(r*5));h.position.x=l-e/2;b.scale.y=Math.max(.001,l-e);b.position.x=(l-e)/2};return o},
+// xy面の扇形。set(角1,角2)
+sect(r1,r2,m,g,z=0,n=40){const a=new Float32Array((n+1)*6),ix=[];for(let i=0;i<n;i++){const j=i*2;ix.push(j,j+1,j+2,j+1,j+3,j+2)}const q=new T.BufferGeometry();q.setAttribute('position',new T.BufferAttribute(a,3));q.setIndex(ix);const o=mesh(q,m,g,0,0,z);o.frustumCulled=false;o.set=(s,e)=>{for(let i=0;i<=n;i++){const t=s+(e-s)*i/n,c=Math.cos(t),d=Math.sin(t);a.set([r1*c,r1*d,0,r2*c,r2*d,0],i*6)}q.attributes.position.needsUpdate=true};return o},
+// 長さ1のばね。k.barで2点の間に張る
+spr(m,g,n=9,r=.07){const p=[];for(let i=0;i<=n*14;i++){const u=i/(n*14),e=u<.08||u>.92?0:r;p.push(new T.Vector3(u-.5,e*Math.cos(u*n*6.283),e*Math.sin(u*n*6.283)))}return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),n*20,.022,6),m,g)},
 line(p,c,g){const l=new T.Line(new T.BufferGeometry().setFromPoints(V(p)),new T.LineBasicMaterial({color:k.lin(c),toneMapped:false}));(g||k.scene).add(l);return l},
 // 断面の形を奥行きdだけ押し出す
 ext(p,d,m,g,x=0,y=0,z=0){const s=new T.Shape(p.map(q=>new T.Vector2(...q))),e=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});return mesh(e,m,g,x,y,z-d/2)}}};

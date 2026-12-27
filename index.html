@@ -283,7 +283,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <section class="th" id="t-reaction" data-t="電機子反作用"><h2>電機子反作用は力率で性質が変わる</h2>
 <div class="wide"><p>電機子電流がつくる磁束が、界磁磁束に影響する現象です。無負荷誘導起電力 $\dot E_0$ と電流 $\dot I$ の位相差 $\psi$ で、作用が決まります。</p>
 <ul><li><b>同相</b>:交差磁化作用(横軸反作用)</li><li><b>90°遅れ</b>:減磁作用(直軸反作用)</li><li><b>90°進み</b>:増磁作用(直軸反作用)</li></ul>
-<p>この効果を電圧降下に置き換えたものが電機子反作用リアクタンス $x_a$ です。漏れリアクタンス $x_l$ との和が<b>同期リアクタンス</b> $x_s=x_a+x_l$ になります。</p><p>同期電動機では電流の向きが逆なので、遅れ電流で<b>増磁</b>、進み電流で<b>減磁</b>になります。上の分類は発電機の場合です。</p></div>
+<p><a href="#rx-top">3Dで磁束の重なりを見る</a></p><p>この効果を電圧降下に置き換えたものが電機子反作用リアクタンス $x_a$ です。漏れリアクタンス $x_l$ との和が<b>同期リアクタンス</b> $x_s=x_a+x_l$ になります。</p><p>同期電動機では電流の向きが逆なので、遅れ電流で<b>増磁</b>、進み電流で<b>減磁</b>になります。上の分類は発電機の場合です。</p></div>
 <div class="wide ra" id="ra-box">
 <style>
 .ra{background:var(--pane);border-radius:8px;padding:18px}.ra .two{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}.ra h3{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.ra h3 small{font-size:14px;font-weight:400;color:var(--sub)}
@@ -335,14 +335,14 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div class="key">$$P=\frac{3VE_0}{x_s}\sin\delta$$ $$P=\frac{VE_0}{x_d}\sin\delta+\frac{V^2}{2}\left(\frac1{x_q}-\frac1{x_d}\right)\sin2\delta\ [\mathrm{p.u.}]$$</div>
 <p>下の式は突極機です。第2項の反作用トルク(リラクタンストルク)は、励磁がなくても生じます。最大出力の角度は90°より小さくなります。</p>
 <p>突極機の負荷角は二反作用理論から求めます。</p>$$\tan\delta=\frac{x_qI\cos\varphi}{V+x_qI\sin\varphi}$$
-<p>$\dfrac{dP}{d\delta}$ を<b>同期化力</b>といい、正の範囲で安定に運転できます。</p></div>
+<p>$\dfrac{dP}{d\delta}$ を<b>同期化力</b>といい、正の範囲で安定に運転できます。</p><p><a href="#lx-top">3Dで負荷角と「磁石のばね」を見る</a></p></div>
 <figure id="f-pd"></figure></section>
 
 <section class="th" id="t-angle" data-t="3つの角"><h2>負荷角、相差角、力率角は、比べる相手が違う</h2>
 <div><p>どれも位相のずれですが、何と何を比べるかが違います。迷ったら「どの2本の矢印の間か」に戻ります。</p>
 <h3>負荷角は、機械のずれ</h3><p>起電力 $\dot E_0$ は回転子の磁極の位置、端子電圧 $\dot V$ は固定子の回転磁界の位置を表します。負荷角 $\delta$ は、磁極が磁界より先に進んだ角です。負荷をかけるとゴムひもがねじれるように開き、その引っ張りがトルクになります。</p>
 <h3>相差角は、広い意味の言葉</h3><p>2つの電圧の位相差を広く指します。発電機の端子との間なら内部相差角で、負荷角と同じです。送電線や安定度の話では、$\dot E_0$ と遠くの母線の間の角 $\delta_0$ を指すことが多く、変圧器と送電線の分だけ大きくなります。</p>
-<h3>力率角は、電流の遅れ</h3><p>同じ場所の電圧と電流の位相差 $\varphi$ です。機械のねじれではなく、有効電力と無効電力の割合を表します。</p></div>
+<h3>力率角は、電流の遅れ</h3><p>同じ場所の電圧と電流の位相差 $\varphi$ です。機械のねじれではなく、有効電力と無効電力の割合を表します。</p><p><a href="#lx-top">3Dで3つの角を見分ける</a></p></div>
 <figure id="f-ang"></figure>
 <div class="wide"><div class="scroll"><table style="min-width:640px"><thead><tr><th></th><th>負荷角 δ(内部相差角)</th><th>相差角 δ₀(系統まで含む)</th><th>力率角 φ</th></tr></thead><tbody>
 <tr><th>比べる2つ</th><td>起電力 E₀ と端子電圧 V</td><td>起電力 E₀ と無限大母線の電圧</td><td>端子電圧 V と電流 I</td></tr><tr><th>たとえると</th><td>回転子と固定子をつなぐゴムひものねじれ</td><td>遠くの相手までつないだ、長いゴムひものねじれ</td><td>電圧の号令に対する、電流の遅れ</td></tr><tr><th>主に決めるもの</th><td>原動機の出力。励磁を強めると小さくなる</td><td>出力、励磁、送電線のリアクタンス</td><td>並列中は主に励磁。単独運転では負荷</td></tr><tr><th>分かること</th><td>同期を保つ余裕</td><td>送電できる限界と、事故時の安定度</td><td>無効電力の向きと大きさ、力率</td></tr><tr><th>注意する値</th><td>円筒機の定態の限界は90°</td><td>全体のリアクタンスで90°が限界。電線が長いほど余裕が減る</td><td>0°で力率1。進みが大きいと端部の過熱に注意</td></tr></tbody></table></div>
@@ -378,13 +378,13 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <figure id="f-droop"></figure></section>
 
 <section class="th" id="t-short" data-t="突発短絡"><h2>突発短絡電流は3段階で減衰する</h2>
-<div><p>無負荷運転中に端子が三相短絡すると、制動巻線と界磁巻線が磁束を保とうとするため、最初は小さいリアクタンスで大電流が流れます。</p>
+<div><p>無負荷運転中に端子が三相短絡すると、制動巻線と界磁巻線が磁束を保とうとするため、最初は小さいリアクタンスで大電流が流れます。</p><p><a href="#sx-top">3Dで磁束が押し出される様子を見る</a></p>
 <ul><li><b>初期過渡</b> $x_d''$:制動巻線が有効(数十ms)</li><li><b>過渡</b> $x_d'$:界磁巻線が有効(1〜2秒)</li><li><b>定常</b> $x_d$:持続短絡電流</li></ul>
 <div class="key">$$i_{ac}=\left(\tfrac1{x_d''}-\tfrac1{x_d'}\right)e^{-\frac{t}{T_d''}}+\left(\tfrac1{x_d'}-\tfrac1{x_d}\right)e^{-\frac{t}{T_d'}}+\tfrac1{x_d}$$</div><p>これは交流分の実効値です。電圧が零の瞬間に短絡した相では、直流分が最大になります。</p><p>三相の電圧は120°ずつずれているので、直流分が3相とも0になることはありません。3相の直流分の合計は、いつも0です。</p><p>遮断器が開くときに残っている電流は、初期の値より小さくなります。遮断器の選定では、開くまでの時間で減った交流分と、残っている直流分の両方を見ます。片対数で描くと、それぞれの成分の傾きから時定数を読み取れます。</p></div>
 <div><figure id="f-sc"></figure><div style="height:16px"></div><figure id="f-sc3"></figure><div style="height:16px"></div><figure id="f-scl"></figure></div></section>
 
 <section class="th" id="t-stable" data-t="安定度"><h2>加速面積より減速面積が大きければ同期を保てる</h2>
-<div><p>機械入力と電気出力の差が、回転子を加減速します。</p>
+<div><p>機械入力と電気出力の差が、回転子を加減速します。時間とともにゆれる動きは、<a href="#dy-top">「発電機の動的モデル」</a>の3Dで見られます。</p>
 <div class="key">$$\frac{2H}{\omega_0}\frac{d^2\delta}{dt^2}=P_m-P_e$$</div>
 <p>図は、2回線送電の1回線で三相短絡が起き、角度 $\delta_c$ で故障回線を遮断した場合です。故障中の出力は0としています。朱の加速面積と同じ面積を、青の減速側で取れれば安定です。</p>
 <p>安定度を高める対策は、高速遮断と再閉路、速応励磁、リアクタンスの低減(多回線化、直列コンデンサ)、慣性の増加、制動抵抗、高速バルブ制御などです。</p></div>
@@ -399,6 +399,9 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 
 <section class="th" id="t-forms" data-t="公式集"><h2>公式集</h2><div class="wide forms" id="forms"></div></section>
 </div></div><div class="band" id="iz-top"><div class="in" id="iz-in"></div></div>
+<div class="band" id="rx-top"><div class="in" id="rx-in"></div></div>
+<div class="band" id="lx-top"><div class="in" id="lx-in"></div></div>
+<div class="band" id="sx-top"><div class="in" id="sx-in"></div></div>
 </section>
 
 <!-- ======== 3 ======== -->
@@ -762,7 +765,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
 {const en=LANG==='en',both=['m3','lib','kit3d','vaneflow','relief'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim panel lab gl fc gov3d react valve valve3d is ds kaplan kit3d fr3d gw3d oil3d dt rv oilhead vaneflow vaneui vf3d gd pt bg bq sv ag cr pl ts bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr m3 nb sa ol vb nd cm sy cv fl cf dy as tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+const L=((en?'page ':'')+'lib audio runner velo hill air model theory sim panel lab gl fc gov3d react valve valve3d is ds kaplan kit3d fr3d gw3d oil3d dt rv oilhead vaneflow vaneui vf3d gd pt bg bq sv ag cr pl ts bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr m3 nb sa ol vb nd cm sy cv fl cf dy rx lx sx as tags one deck drill terms movie home exam').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 <script>// 日付と時刻。ホームのボタンの下に、スマホでも出す
 {const wd=LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','月','火','水','木','金','土'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const c=()=>{let e=document.getElementById('hm-ck');if(!e){const a=document.querySelector('#p-home .hm-b');if(!a)return;e=document.createElement('p');e.id='hm-ck';a.after(e)}const d=new Date(),t=d.toTimeString().slice(0,8),x=LANG==='en'?`${wd[d.getDay()]}, ${mo[d.getMonth()]} ${d.getDate()}  ${t}`:`${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}） ${t}`;if(e.textContent!==x)e.textContent=x};c();setInterval(c,1000)}</script>

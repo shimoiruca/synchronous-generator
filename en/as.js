@@ -4,6 +4,9 @@
 ['fc-top','Grid frequency control','Treats the whole grid as one rotating mass','Inertia constant 5 s, load characteristic 1%/%, droop 5%','Transmission line limits, swings between generators'],
 ['y-top','Synchronizing','Finds the current just after closing from the phase, voltage and frequency differences','Breaker closing time 0.1 s, connecting reactance 0.45','Details of the decay after closing'],
 ['xl-top','Excitation limiters','Compares the operating point with limit lines on the capability curve','Synchronous reactance 1.0, rated power factor 0.9','Saturation and the time delay of the limiters'],
+['rx-top','Armature reaction','Treats the field and armature flux as sine waves and adds them by direction and size','At a current of 1.00 the armature flux equals the field flux','Saturation, the difference in flux paths caused by saliency, leakage flux'],
+['lx-top','Load angle and the three angles','Power equation of a cylindrical machine, and phasor diagrams','Synchronous reactance 1.0, terminal or bus voltage 1.0','Resistance and saliency. The speed and decay of the swing are illustrative'],
+['sx-top','Flux during a sudden short circuit','Finds the AC current from an equation with two time constants','Synchronous reactance 1.0, time constants 0.035 s and 1.2 s','The DC component. The depth the flux reaches is illustrative'],
 ['dy-top','Swing equation','Holds the internal voltage constant and solves for angle and speed','Maximum power: 2.0 before, 0 during and 1.6 after the fault (pu)','Changes in the field and in turbine output'],
 ['dy-top','AVR and PSS','Linear model for small swings (K1 to K6)','Inertia constant 3.5 s, field time constant 2.4 s. High output with a long transmission line','Large disturbances, limiters, saturation']]],
 ['Water and machinery',[

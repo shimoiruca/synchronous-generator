@@ -27,7 +27,7 @@ function make(){const LB=[];M.forEach((m,mj)=>m.p.forEach((p,i)=>{const vs=p.v||
  k=K3(id,page,VW,LB);if(!k)return;C=build(k,M);M.forEach((m,j)=>m.g.visible=j===mi);btn();
  // 3Dの部品を押して選ぶ
  const ray=new k.T.Raycaster(),v=new k.T.Vector2(),cv=k.R.domElement;let d0=null;cv.addEventListener('pointerdown',e=>d0=[e.clientX,e.clientY]);cv.addEventListener('pointerup',e=>{if(!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6||quiz)return;const b=cv.getBoundingClientRect();v.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(v,k.cam);const h=ray.intersectObject(M[mi].g,true).find(h=>{for(let o=h.object;o;o=o.parent){if(!o.visible)return false}return h.object.userData.np!==1});if(!h)return pick(-1,false);let o=h.object;while(o&&o.userData.pi===undefined)o=o.parent;if(o)pick(o.userData.pi,false)});
- k.start(dt=>{if(dt&&play){const s=dt/Math.max(4,P.length*.75);T=goalT>T?Math.min(goalT,T+s):Math.max(goalT,T-s);if(T===goalT)play=false;sync();if(!play)ui()}
+ let lk='';k.start(dt=>{const sk=T+'|'+mi+(solo?sel:'');if(sk!==lk){lk=sk;k.need()}if(dt&&play){const s=dt/Math.max(4,P.length*.75);T=goalT>T?Math.min(goalT,T+s):Math.max(goalT,T-s);if(T===goalT)play=false;sync();if(!play)ui()}
   M.forEach((m,j)=>{if(j!==mi)return;m.am=m.p.map((_,i)=>amt(j,i));m.p.forEach((p,i)=>{const u=m.am[i];p.e2?p.e2(u):p.g.position.set(p.o[0]+p.e[0]*u,p.o[1]+p.e[1]*u,p.o[2]+p.e[2]*u);p.g.visible=!(solo&&sel>=0&&sel!==i)});m.tick?.(dt,T)});
   k.hot(C,sel>=0?P[sel].c:[])});k.view=M[mi].u[0];k.aim();k.snap()}
 // 部品の入れ物を作る。p.oは組み立てた位置

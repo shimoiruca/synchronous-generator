@@ -48,7 +48,8 @@ function build(){
  // 油室(上・下)
  const uO=lat(re(.28,.65,0,1),C.oilB,scene,false,C.oilB),lO=lat(re(.19,.65,0,1),C.oilR,scene,false,C.oilR);
  // 羽根5枚
- const rot=new T.Group();scene.add(rot);const BL=[];const bg=(()=>{const v=[],ix=[],nu=12,nv=16;for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,w=j/nv,r=1.12+u*1.82,ch=(1.15+1.15*u)*(1-.12*u*u),x=(w-.5)*ch,tw=(.62-.3*u),cb=.1*(1-(2*w-1)**2);v.push(x*Math.cos(tw)*.98,cb+x*Math.sin(tw),Math.sqrt(Math.max(.2,r*r-(x*Math.cos(tw))**2*.75)))}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;ix.push(a,b,a+1,b,b+1,a+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return g})();
+ const rot=new T.Group();scene.add(rot);const BL=[];// 根元は厚く(取付け部で丸みを付けて太くする)、先端へ向かって薄くなる翼形
+ const bg=REAL.foil(T,(u,v)=>{const w=1-v,r=1.12+u*1.82,ch=(1.15+1.15*u)*(1-.12*u*u),x=(w-.5)*ch,tw=.62-.3*u,cb=.1*(1-(2*w-1)**2),c=Math.cos(tw),n=Math.sin(tw);return[[x*c*.98,cb+x*n,Math.sqrt(Math.max(.2,r*r-(x*c)**2*.75))],[-n,c,0],(.2-.135*u)*(1+.45*Math.exp(-u/.07))]},16,24);
  for(let i=0;i<5;i++){const arm=new T.Group();arm.rotation.y=i*72*RAD+36*RAD;rot.add(arm);const bl=new T.Group();arm.add(bl);mesh(bg,C.blade,bl);cy(.3,.14,C.blade,bl,0,0,1.1,'z');cy(.13,.75,C.shaft,bl,0,0,.72,'z');const lv=new T.Group();lv.position.z=.46;bl.add(lv);bx(.46,.14,.12,C.link,lv,.19,0,0);cy(.06,.22,C.shaft,lv,.36,0,0,'z');const lk=bx(.08,1,.06,C.link,arm,0,0,.54);cy(.05,.3,C.shaft,arm,0,0,.54,'z');BL.push({bl,lk,arm})}
  // 油の粒: 送り経路Aと戻り経路B
  const cv=document.createElement('canvas');cv.width=cv.height=32;{const x=cv.getContext('2d');x.fillStyle='#fff';x.arc(16,16,15,0,7);x.fill()}const tex0=new T.CanvasTexture(cv);

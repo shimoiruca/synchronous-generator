@@ -75,6 +75,7 @@ Thyristor excitation|thyristor excitation|simulator|Voltage set by firing angle 
 Differential relay|differential relay|fault|Device number 87
 Guide vane (GV) opening and output|guide vane gv opening and output|w-power|Sets active power
 Pole|pole|rotor|Electromagnet of core and field coil
+Polarity (N and S poles)|polarity north south pole|rotor|Set by the direction of the field current
 Self-excitation|self-excitation|t-other|Leading current raises the voltage
 Dead-water core|dead-water core|w-swirl|Slow flow at the draft tube center
 Shear pin|shear pin|gate|Breaks first to protect the mechanism

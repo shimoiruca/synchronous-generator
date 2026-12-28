@@ -16,7 +16,7 @@ const stack=()=>{const h=TR.map(([n])=>{const d=dim(n),c=same?S3(n)*.8:1;return[
 
 function build(){const n1=()=>V().ns,d=()=>dim(n1()),on=[1,2,3];
  const LB=[...TR.map(([n,t],i)=>[`${t}(ns ${n})`,()=>{const c=same?S3(n)*.8:1,d=dim(n);return[(Math.max(d.rc,d.rb)+.2)*c,(SY[i]||0)-d.b0*c/2,0]},[0],()=>same?`出口径 ${(S3(n)/S3(180)*100).toFixed(0)}%`:n===80?'高落差':n===180?'中落差':'低落差']),['クラウン',()=>[d().rc*.55,.02,.1],on],['バンド',()=>{const p=curves(n1()).bd(.5);return[-p[0],p[1],.05]},on],['羽根の入口(外周)',()=>[-(d().rc+d().rb)/2,-d().b0/2,0],on,()=>'入口径 '+(D1(n1())*100).toFixed(0)+'%'],['ガイドベーンの高さ',()=>[(d().rb+.12),-d().b0/2,0],on,()=>'出口径の約'+(d().b0*100).toFixed(0)+'%',1],['羽根の出口',()=>[.3,-(d().b0+d().dep*.92),.1],on,()=>'出口径 100%'],['主軸',()=>[.1,.45,0],[1,2],null,1],['吸出し管へ',()=>[0,-(d().b0+d().dep+.35),0],[1,2],null,1]];
- k=K3('fr','runner',VW,LB);if(!k)return;const{T,mt,tr,mesh,grp,lat,cy}=k,C={cr:mt(0xcfd8d8,.5,.35),bl:mt(0xd98a48,.5,.35),bs:mt(0x9fb4b8,.5,.4),bt:tr(0xbfe0e2,.2),gv:tr(0x8fd0d8,.4),sh:mt(0xb9c5c6,.5,.35),dt:tr(0x9fc4c8,.13),rg:tr(0x8fb4b8,.18)};
+ k=K3('fr','runner',VW,LB);if(!k)return;const{T,mt,tr,mesh,grp,lat,cy}=k,C={cr:mt(0xcfd8d8,.5,.35),bl:mt(0xd6cdbd,.92,.27),bs:mt(0x9fb4b8,.5,.4),bt:tr(0xbfe0e2,.2),gv:tr(0x8fd0d8,.4),sh:mt(0xb9c5c6,.5,.35),dt:tr(0x9fc4c8,.13),rg:tr(0x8fb4b8,.18)};
  function make(ns,x,tri){const g=grp(k.scene,x),r=grp(g),st=grp(g),q=curves(ns),{d}=q,nb=Math.round(lerp(17,13,clamp((ns-60)/240,0,1))),W=lerp(1.2,.8,clamp((ns-60)/240,0,1));
   const cp=range(0,1,24,u=>q.cr(u)),bp=range(0,1,20,u=>q.bd(u));lat([...cp,[0,cp[24][1]],[0,.07],[d.rc,.07]],C.cr,r);const bn=lat([...bp,...[...bp].reverse().map(([a,y])=>[a+.035,y-.012])],C.bs,r);bn.userData.band=1;
   // 羽根: クラウンからバンドまでを結ぶ曲面。出口へ向かって回転と逆向きに寝かせる

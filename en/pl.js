@@ -23,7 +23,7 @@ function make(){
  const V=[['Overall',[0,0,0],8,[.6,.35,1.4],1.1],['Nozzle and needle valve',[2.2,-1.2,0],3.6,[.6,.4,1.2],1.05],['deflector',[1.6,-1.25,0],3.2,[.3,.6,1.2],1.05],['buckets',[0,-1.25,.0],2.6,[.2,-.2,1],1.05]];
  const LB=[['Runner',()=>[-.2,.6,.4],[0]],['buckets',()=>[-.5,-1.35,.2],[0,3]],['needle valve',()=>[2.6,-1.25,.3],[1],()=>Math.round(nd*100)+'%'],['Nozzle',()=>[3.2,-1.05,.3],[0,1]],['deflector',()=>[1.75,-.95,.3],[0,2],()=>dfl>.5?'In the jet':'Retracted'],['Jet',()=>[1.2,-1.4,.3],[0,1,2]],['Splitter',()=>[0,-1.62,.12],[3],null,1],['Main shaft',()=>[0,0,1.1],[0]]];
  k=K3('pw','runner',V,LB);if(!k)return;const{T,mt,tr,mesh,bx,cy,grp,lin,pts}=k;
- const R=grp(),st=mt(0xb9c4c6,.7,.3),bm=mt(0xc9a24a,.55,.35,{side:T.DoubleSide});
+ const R=grp(),st=mt(0xb9c4c6,.7,.3),bm=mt(0xd6cdbd,.92,.27,{side:T.DoubleSide});
  mesh(new T.CylinderGeometry(1.15,1.15,.25,48),st,R).rotation.x=Math.PI/2;cy(.15,2.4,mt(0xcfd8d8,.65,.28),k.scene,0,0,.8,'z');
  for(let i=0;i<18;i++){const a=i/18*Math.PI*2,g=grp(R);g.rotation.z=a;for(const s of[-1,1]){const h=mesh(new T.SphereGeometry(.2,16,10,0,Math.PI*2,0,Math.PI/2),bm,g,s*.13,1.38,0);h.rotation.set(0,0,Math.PI);h.scale.set(1,.7,.8);h.rotation.x=s*.25}bx(.03,.22,.3,bm,g,0,1.36,0)}
  const JY=-1.38;const nz=cy(.2,1.0,mt(0x6f8590,.5,.45),k.scene,3.2,JY,0,'x');mesh(new T.ConeGeometry(.2,.4,24),mt(0x6f8590,.5,.45),k.scene,2.5,JY,0).rotation.z=Math.PI/2;

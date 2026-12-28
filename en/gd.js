@@ -65,7 +65,7 @@ function make(){
   ['Top (outer end)',()=>[-.78,gy(-.78,1),.25],[2],()=>f2(st().to)+' mm'],['Top (inner end)',()=>[.78,gy(.78,1),.25],[2],()=>f2(st().ti)+' mm'],['Bottom (outer end)',()=>[-.78,gy(-.78,0),.25],[2],()=>f2(st().bo)+' mm'],['Bottom (inner end)',()=>[.78,gy(.78,0),.25],[2],()=>f2(st().bi)+' mm']];
  k=K3('gd','gate',V,LB);if(!k)return;const{T,mt,mesh,bx,cy,lat,re,grp}=k;
  const S0=45,SL=270,cap=mt(0xe2492f,.2,.55),M=(key,c,m,r)=>C[key]=mt(c,m,r);
- M('vane',0xc9a24a,.45,.4);M('plt',0xd9e4ea,.8,.25);M('bus',0xb87333,.75,.35);M('pack',0x22262a,.1,.85);M('nut',0xaab4bb,.85,.3);M('lock',0xd04a2a,.4,.5);M('box',0x6f8590,.45,.5);M('arm',0x8d9aa2,.6,.4);M('pin',0xe23b2a,.4,.45);M('ecc',0x4ab0e0,.5,.4);M('ring',0x617784,.4,.55);M('shim',0xd8dde2,.85,.3);
+ M('vane',0xd6cdbd,.92,.27);M('plt',0xd9e4ea,.8,.25);M('bus',0xb87333,.75,.35);M('pack',0x22262a,.1,.85);M('nut',0xaab4bb,.85,.3);M('lock',0xd04a2a,.4,.5);M('box',0x6f8590,.45,.5);M('arm',0x8d9aa2,.6,.4);M('pin',0xe23b2a,.4,.45);M('ecc',0x4ab0e0,.5,.4);M('ring',0x617784,.4,.55);M('shim',0xd8dde2,.85,.3);
  const cov=mt(0x7d97a0,.45,.45),stm=mt(0xcfd8d8,.65,.28);
  const G0=grp();lat([[.19,-.6],[1.3,-.6],[1.3,-.05],[.19,-.05]],C.ring,G0,cap,S0,SL);const bp=grp(G0,0,-.05,0);lat([[.19,0],[1.3,0],[1.3,.05],[.19,.05]],C.plt,bp,cap,S0,SL);
  lat(re(.12,.19,-.55,-.06),C.bus,G0,cap,S0,SL);lat([[0,-.68],[.34,-.68],[.34,-.6],[0,-.6]],C.ring,G0,cap,S0,SL);

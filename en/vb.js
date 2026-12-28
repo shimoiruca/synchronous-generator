@@ -19,7 +19,7 @@ make(k,s){const{T,mt,cy,bx,grp,mesh,lin,lat,H}=k,st=mt(0xc9d2d2,.7,.3),cu=mt(0xd
  const sg=new T.CylinderGeometry(.24,.24,7.4,24,60,false),sp=sg.attributes.position,s0=sp.array.slice(),sh=mesh(sg,st,k.scene,0,.2,0);const mk=bx(.05,1,.02,mt(0xff9a3a,.1,.5),R,0,0,.25);mk.visible=false;
  const ro=grp(R,0,2.1,0);cy(1.05,1.1,mt(0x4a6a78,.4,.45),ro,0,0,0,'y',40);for(let i=0;i<20;i++){const a=i/20*6.283,p=grp(ro);p.rotation.y=a;bx(.22,1.15,.18,i%2?mt(0xe2543a,.2,.5):mt(0x3a86e2,.2,.5),p,0,0,1.14)}const hv=mesh(new T.SphereGeometry(.2,18,14),mt(0xffd23a,.2,.4,{emissive:lin(0xff9a20),emissiveIntensity:.6}),ro,0,.45,1.12);
  const cp1=grp(R,0,-.36,0),cp2=grp(R,0,-.56,0);cy(.5,.18,cu,cp1,0,0,0);cy(.5,.18,cu,cp2,0,0,0);
- const rn=grp(R,0,-2.4,0);cy(.85,.14,mt(0xd2a63f,.55,.35),rn,0,.35,0);cy(.75,.1,mt(0xd2a63f,.55,.35),rn,0,-.45,0);for(let i=0;i<NB;i++){const a=i/NB*6.283,o=bx(.05,.75,.45,mt(0xe3bd62,.55,.35),rn,.6*Math.cos(a),-.05,.6*Math.sin(a));o.rotation.y=-a+.8}
+ const rn=grp(R,0,-2.4,0);cy(.85,.14,mt(0xd6cdbd,.92,.27),rn,0,.35,0);cy(.75,.1,mt(0xd6cdbd,.92,.27),rn,0,-.45,0);for(let i=0;i<NB;i++){const a=i/NB*6.283,o=bx(.05,.75,.45,mt(0xd6cdbd,.92,.27),rn,.6*Math.cos(a),-.05,.6*Math.sin(a));o.rotation.y=-a+.8}
  for(const y of[3.4,.6,-1.5]){lat([[.34,y-.22],[.62,y-.22],[.62,y+.22],[.34,y+.22]],br,k.scene,cut,40,280);lat([[.62,y-.06],[1.75,y-.06],[1.75,y+.06],[.62,y+.06]],mt(0x7f9aa5,.3,.5),k.scene,cut,95,170)}
  const sf=mt(0x8fa3ad,.35,.5,{});const stg=lat([[1.36,1.4],[1.75,1.4],[1.75,2.8],[1.36,2.8]],sf,k.scene,cut,95,170);
  lat([[.55,-4.6],[.62,-4.6],[.82,-3.05],[.75,-3.05]],br,k.scene,cut,70,220);for(const a of[0,90]){const p=grp(k.scene,0,-1.15,0);p.rotation.y=a*RAD+.6;cy(.05,.5,mt(0x36c98a,.2,.4),p,0,0,.55,'z')}

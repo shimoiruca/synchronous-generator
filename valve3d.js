@@ -8,9 +8,9 @@ function build(){
  try{R=GLV(T)}catch{$('v3-no').hidden=false;return}
  box.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,80),ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=2;
- scene.add(new T.HemisphereLight(0xe8fbff,0x5d7476,1.05));const a=new T.DirectionalLight(0xfff3e2,2);a.position.set(-5,9,8);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,1.1);b.position.set(6,5,-8);scene.add(b);
- const lin=h=>new T.Color(h).convertSRGBToLinear(),mt=(c,m=.3,r=.45,x={})=>new T.MeshStandardMaterial({color:lin(c),metalness:m,roughness:r,side:T.DoubleSide,...x});
- const C={pipe:mt(0x2f6672,.2,.6),body:mt(0x3a7885,.25,.5),cut:mt(0xdb3a20,.05,.7),fl:mt(0x9fb0b2,.5),disc:mt(0xd98a48,.5,.35),shaft:mt(0xd5dcdb,.7,.25),lever:mt(0x2f9e85,.2,.5),wt:mt(0x55666a,.5,.5),cyl:mt(0xe7ebe6,.1,.5),rod:mt(0xd5dcdb,.8,.2),base:mt(0xb9b6aa,0,.95),pin:mt(0xc9a227,.4,.4),seal:mt(0x333c3e,.1,.7),by:mt(0x3f7f8a,.3,.5),byv:mt(0x8fa3a5,.3,.4),oil:mt(0x8fa3a5,.2,.5),air:mt(0xaebcbd,.5,.4)};
+ const hm=new T.HemisphereLight(0xe8fbff,0x5d7476,1.05);scene.add(hm);const a=new T.DirectionalLight(0xfff3e2,2);a.position.set(-5,9,8);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,1.1);b.position.set(6,5,-8);scene.add(b);REAL.scene(T,scene,hm,a,b);
+ const lin=h=>new T.Color(h).convertSRGBToLinear(),mt=REAL.auto(T);
+ const C={pipe:mt(0x2f6672,.2,.6),body:mt(0x3a7885,.25,.5),cut:mt(0xdb3a20,.05,.7),fl:mt(0x9fb0b2,.5),disc:mt(0xd6cdbd,.92,.27),shaft:mt(0xd5dcdb,.7,.25),lever:mt(0x2f9e85,.2,.5),wt:mt(0x55666a,.5,.5),cyl:mt(0xe7ebe6,.1,.5),rod:mt(0xd5dcdb,.8,.2),base:mt(0xb9b6aa,0,.95),pin:mt(0xc9a227,.4,.4),seal:mt(0x333c3e,.1,.7),by:mt(0x3f7f8a,.3,.5),byv:mt(0x8fa3a5,.3,.4),oil:mt(0x8fa3a5,.2,.5),air:mt(0xaebcbd,.5,.4)};
  const mesh=(g,m,p=scene,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o},H=Math.PI/2;
  const bx=(w,h,d,m,p,x,y,z)=>mesh(new T.BoxGeometry(w,h,d),m,p,x,y,z),cy=(r,l,m,p,x,y,z,ax='y',r2=r,s=36)=>{const o=mesh(new T.CylinderGeometry(r2,r,l,s),m,p,x,y,z);if(ax==='x')o.rotation.z=H;if(ax==='z')o.rotation.x=H;return o};
  // x軸まわりの筒。手前上の120°を切り欠き、断面に朱色のふたを付ける。prof=[半径,x]

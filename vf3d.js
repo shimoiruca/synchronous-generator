@@ -12,7 +12,7 @@ function make(){if(k||!window.__vf?.S||box.clientWidth<50||box.clientHeight<50)r
  const V=[['全体',[0,0,0],10.5,[-.25,.75,1],1.05],['上から',[0,0,0],9.6,[0,1,.05],1.02],['羽根の間',[2.1,0,-1.6],4.4,[.35,.5,1],1.1],['横から',[0,0,0],9,[-.15,.12,1],1.05]];
  const LB=[['ステーベーン(固定)',()=>pos('s'),[0,1,2,3],()=>''],['ガイドベーン(可動)',()=>pos('g'),[0,1,2,3],()=>'開度 '+Math.round(window.__vf.gv*100)+'%'],['ガイドベーンの軸',()=>pos('a'),[0,2,3],()=>''],['上のリング',()=>[-2.6,.62,1.9],[0,3],()=>''],['下のリング',()=>[-3.3,-.6,.8],[0,3],()=>''],['ランナ',()=>[0,.2,1.2],[0,1,3],()=>Math.round(window.__vf.n*250)+' min⁻¹'],['渦巻ケーシングから',()=>[3.9,0,1.6],[0,1],()=>''],['ランナへ',()=>[1.2,-.1,-1.2],[1,2],()=>'']];
  k=K3('vz','gate',V,LB);if(!k)return;const{T,mt,mesh,lat,grp,lin}=k;
- const HB=.42,ring=mt(0x3f5560,.4,.55),top=mt(0x7d97a0,.45,.45,{transparent:true,opacity:.12,depthWrite:false,side:T.DoubleSide}),sv=mt(0x9aa6a8,.55,.35),gv=mt(0xe2902f,.4,.4),sh=mt(0xcfd8d8,.65,.28),rn=mt(0x8a6a2a,.5,.45);
+ const HB=.42,ring=mt(0x3f5560,.4,.55),top=mt(0x7d97a0,.45,.45,{transparent:true,opacity:.12,depthWrite:false,side:T.DoubleSide}),sv=mt(0x9aa6a8,.55,.35),gv=mt(0xe2902f,.4,.4),sh=mt(0xcfd8d8,.65,.28),rn=mt(0xd6cdbd,.92,.27);
  lat([[1.75,-HB],[4.1,-HB],[4.1,-HB-.16],[1.75,-HB-.16]],ring,k.scene);lat([[1.75,HB],[4.1,HB],[4.1,HB+.16],[1.75,HB+.16]],top,k.scene,null,60,240);
  // ランナ(中心): クラウンとバンドと羽根の目安
  const R=grp(k.scene);lat([[0,HB+.05],[1.62,HB+.05],[1.62,HB-.08],[0,HB-.08]],rn,R);lat([[1.55,-HB+.05],[1.65,-HB+.05],[1.4,-HB-.9],[1.3,-HB-.9]],rn,R);for(let i=0;i<13;i++){const g=grp(R);g.rotation.y=i*Math.PI*2/13;const b=mesh(new T.BoxGeometry(.04,HB*2-.1,.5),rn,g);b.position.set(0,0,1.35);b.rotation.y=.9}

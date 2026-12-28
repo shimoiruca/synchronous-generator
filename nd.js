@@ -14,7 +14,7 @@ ui(s){if(s.md===0)return{hide:['g','x','S','A','n'],b:[pt<3?'次の手順へ':nu
 V:[['試験片',[0,.2,0],8.4,[.35,.75,1],1.35],['断面',[0,-.1,0],8,[0,.12,1],1.35],['き裂の先',[-1.15,.2,.6],3.6,[.2,.35,1],1.2]],
 LB:s=>[['羽根',()=>[.1,1.5,0],[0,1]],['溶接部',()=>[-.55,.75,.4],[0,1]],['表面のき裂',()=>[-1.15,.52,.9],[0,1,2]],['内部のきず',()=>[1.45,-.28,1.05],[1],()=>s.md===2?'':null],['磁化器(ヨーク)',()=>[-1.15,1.75,-.2],[0],()=>s.md===1?'':null],['探触子',()=>[-2.2+s.x*.052,.75,.5],[0,1],()=>s.md===2?'':null],['力の向き',()=>[-2.5,1.3,.5],[0,2],()=>s.md===3?'くり返す':null]],
 make(k,s){const{T,mt,tr,bx,cy,grp,mesh,lin,H}=k,K=M3.kit(k),st=mt(0x9fb0b6,.55,.42),wd=mt(0xb98a4a,.45,.45),g=k.scene;
- const blk=st.clone();bx(5.4,1,2.4,blk,g,0,0,0);const bl=bx(.42,2.2,2.4,mt(0xc7a860,.5,.4),g,.15,1.6,0);for(const q of[-1,1])K.ext([[0,0],[.45,0],[0,.45]],2.4,wd,g,.15+q*.21,.5,0).scale.x=q;
+ const blk=st.clone();bx(5.4,1,2.4,blk,g,0,0,0);const bl=bx(.42,2.2,2.4,mt(0xd6cdbd,.92,.27),g,.15,1.6,0);for(const q of[-1,1])K.ext([[0,0],[.45,0],[0,.45]],2.4,wd,g,.15+q*.21,.5,0).scale.x=q;
  // き裂: 表面の線と、手前の切り口に見える深さ
  const crk=grp(g,-1.15,.5,0),ln=[[0,-1.0],[.05,-.6],[-.05,-.2],[.04,.25],[-.03,.6],[.02,1.2]],K3l=(w,m,y)=>{const o=grp(crk);for(let i=0;i<5;i++){const a=ln[i],b=ln[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),q=bx(w,.012,L+.03,m,o,(a[0]+b[0])/2,y,(a[1]+b[1])/2);q.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1])}return o};
  const black=mt(0x0a0d10,0,.9),red=mt(0xe01f2d,0,.7),c0=K3l(.022,black,.006),c1=K3l(.12,red,.022),face=grp(crk,0,0,1.205);const dp=mesh(new T.ConeGeometry(.03,1,8),black,face);const tip=mesh(new T.SphereGeometry(.09,16,12),mt(0xff6a3a,0,.4,{emissive:lin(0xff4a20),emissiveIntensity:1,transparent:true,opacity:.75}),face);

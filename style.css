@@ -386,3 +386,6 @@ button.gdh,label.gdh{outline:3px solid var(--amb);outline-offset:2px;border-radi
 @media(max-width:600px){.hm-3{flex:0 0 100%}.hm-3>svg{width:100%}#h3-st .tag a{padding:1px 7px;font-size:12.5px;display:block;min-height:0;border:0}#h3-st .tag a i{display:block;width:auto;height:auto;background:none;color:inherit;font-style:normal}#h3-st .tag a span{display:none}.hm-f>a.on span{color:var(--amb)}}
 /* 3Dモデルのページの全画面表示 */
 html.fs3{overflow:hidden}html.fs3 header.top{display:none}html.fs3 #one{display:grid;position:fixed;inset:0;z-index:60;height:100dvh;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;background:var(--bg)}html.fs3 #one-r{display:none}html.fs3 #one-l{position:relative;top:0;height:auto;box-shadow:none}html.fs3 #one-b{position:static}
+/* スライダーの上で横に動かした指は、画面のスクロールに使わない */
+input[type=range]{touch-action:pan-y}#one-b,#one-b input[type=range]{touch-action:none}
+@media(max-width:900px){#one-b{user-select:none;-webkit-user-select:none}#one-b input[type=range]{height:40px}}

@@ -30,7 +30,12 @@ function place(){const r=$('one-l').getBoundingClientRect(),W=Math.min(560,Math.
  if(wide())Object.assign(dlg.style,{left:Math.max(8,r.left+8)+'px',top:top+'px',width:W+'px',height:Math.min(innerHeight-top-12,820)+'px'});else dlg.removeAttribute('style');dlg.querySelector('.one-mv').textContent=up?'Down':'Up'}
 function open(t){shown=t;[...X.children].forEach(e=>e.hidden=t.ids.length?!t.ids.includes(e.id):e!==pb);dlg.querySelector('.one-h b').textContent=t.n+' explained';if(!dlg.open){dlg.show();place()}X.scrollTop=0}
 dlg.querySelector('.one-cl').onclick=()=>dlg.close();dlg.querySelector('.one-mv').onclick=()=>{up=!up;place()};dlg.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))dlg.close()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)dlg.close()});addEventListener('resize',()=>{if(dlg.open&&!wide())place()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)dlg.close()});
+// 3Dの全画面表示。ブラウザの全画面機能が使えない所(スマホや埋め込み)でも、ページいっぱいに広げる
+{const en=LANG==='en',fb=el(`<button type="button" id="one-f" aria-pressed="false"></button>`),lab=v=>{fb.textContent=v?(en?'Exit':'閉じる'):(en?'Full screen':'全画面');fb.setAttribute('aria-pressed',v)};lab(false);
+ const full=v=>{if(H.classList.contains('fs3')===v)return;H.classList.toggle('fs3',v);lab(v);if(v&&dlg.open)dlg.close();if(v)try{H.requestFullscreen?.().catch?.(()=>{})}catch{}else if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});dispatchEvent(new Event('resize'))};
+ fb.onclick=e=>{e.stopPropagation();full(!H.classList.contains('fs3'))};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)full(false)});addEventListener('keydown',e=>{if(e.key==='Escape')full(false)});addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#model')full(false)});
+ const o=onShow.model;onShow.model=()=>{o?.();$('stage').querySelector('.z3')?.append(fb)}}addEventListener('resize',()=>{if(dlg.open&&!wide())place()});
 {const hd=dlg.querySelector('.one-h');let d=null;hd.addEventListener('pointerdown',e=>{if(!wide()||e.target.closest('button'))return;const r=dlg.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};hd.setPointerCapture(e.pointerId)});
  hd.addEventListener('pointermove',e=>{if(!d)return;dlg.style.left=Math.min(innerWidth-120,Math.max(0,e.clientX-d.x))+'px';dlg.style.top=Math.min(innerHeight-60,Math.max(0,e.clientY-d.y))+'px'});hd.addEventListener('pointerup',()=>d=null)}
 function redraw(){dispatchEvent(new Event('resize'))}

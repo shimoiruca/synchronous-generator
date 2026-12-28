@@ -434,7 +434,7 @@ const tags=$('stage');let tagEls=[];
 view=i=>{const l=LEVELS[i];for(const[j,m]of mats.entries())for(const k in m){const on=!i||j===i,x=m[k];x.transparent=!on;x.opacity=on?1:.055;x.envMapIntensity=on?x.userData.e:.15;x.depthWrite=on;x.needsUpdate=true}
   for(const q of only)q.o.visible=!i||q.l===i;wind(0);shad(i);
   tagEls.forEach(e=>e.remove());tagEls=l.p.map(([n])=>{const e=document.createElement('div');e.className='tag';e.textContent=n;tags.append(e);return e});hk='';if(!run)swirl(0,$('m-gate').value/100);readout();
-  const k=Math.max(1,1.18/cam.aspect);goal.t.set(l.tx??0,l.y,l.tz??0);goal.p.set(-.5,i===5&&velTab()?.5:l.e??.36,.8).normalize().multiplyScalar(l.d*k).add(goal.t);goal.on=1;Z.moved=false;Z.base(l.d*k);Z.fit();if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0}};
+  const k=Math.max(!i&&document.documentElement.classList.contains("fs3")?1.34:1,1.18/cam.aspect);goal.t.set(l.tx??0,l.y,l.tz??0);goal.p.set(-.5,i===5&&velTab()?.5:l.e??.36,.8).normalize().multiplyScalar(l.d*k).add(goal.t);goal.on=1;Z.moved=false;Z.base(l.d*k);Z.fit();if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0}};
 ctl.addEventListener('start',()=>goal.on=0);
 new MutationObserver(()=>{if(level===5)view(5)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-tab']});const Z=zoom3d($('stage'),cam,ctl,()=>view(level));
 function size(){const w=stage.clientWidth,h=R.domElement.clientHeight;if(!w||!h){R.setSize(2,2,false);return}R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Z.moved)R.render(scene,cam);else view(level)}

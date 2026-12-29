@@ -391,3 +391,7 @@ input[type=range]{touch-action:pan-y}#one-b,#one-b input[type=range]{touch-actio
 @media(max-width:900px){#one-b{user-select:none;-webkit-user-select:none}#one-b input[type=range]{height:40px}}
 /* 比速度のつまみは、「比速度と形」の組だけで出す */
 #fb.off{display:none!important}
+/* 事故のページの3Dと、継電器の一覧 */
+#fp-st{height:clamp(250px,44vh,460px)}.a-rl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}.a-rl span{display:grid;justify-items:center;font-size:11px;line-height:1.25;padding:3px 2px;border:1px solid var(--line);border-radius:4px;color:var(--sub);text-align:center;overflow:hidden}.a-rl b{font-size:16px;color:var(--ink)}.a-rl .on{background:#ff6f57;border-color:#ff6f57;color:#1c0b07}.a-rl .on b{color:#1c0b07}@media(max-width:700px){#fp-st{height:min(70vw,320px)}.a-rl span{font-size:10px}.a-rl b{font-size:14px}}
+#fp-st .z3 button{background:#0c1826d9;color:#dfeaf2;border-color:#2a4358}
+@media(min-width:701px){#fp-vw{flex-wrap:nowrap;gap:4px}#fp-vw button{font-size:12px;padding:0 7px;min-height:32px;white-space:nowrap}#fp-st{height:clamp(230px,41vh,460px)}}

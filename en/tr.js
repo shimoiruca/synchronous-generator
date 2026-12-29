@@ -15,9 +15,9 @@ function ui(){[...$('tr-md').children].forEach((b,i)=>b.setAttribute('aria-press
  $('tr-r').innerHTML=md===0?[['Alarm (gas collection)',alarm()?'On':'None'],['Trip (oil surge)',trip()?'Operated':'None']].map(([p,q])=>`<div>${p}<b>${q}</b></div>`).join(''):md===1?[['Internal coolant circulation',cl<2?'Natural (temperature difference)':'pump'],['External coolant',cl<3?'Air':'water'],['Fans',cl===1||cl===2?'Operation':'None'],['Oil pump',cl>=2?'Operation':'None']].map(([p,q])=>`<div>${p}<b>${q}</b></div>`).join(''):'<div>View <b>Tank see-through</b></div>'}
 $('tr-md').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;md=+m;t=still?6:0;ST();if(k){k.lock=true;k.set([1,2,3][md])}};
 $('tr-s').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;if(md===0)s=+i;else cl=+i;t=still?6:0;ui();if(still&&k){pose(0);k.snap()}};
-let ukey='',pose=()=>{},UF={position:{y:.08}};
-function make(){const V=[['Overall',[.4,2.2,0],11.5,[-.75,.42,1],1.2],['Buchholz relay',[1,3.62,-.98],2.2,[.25,.3,-1],1.1],['Cooler',[2.3,1.6,0],6.8,[1,.35,.7],1.15],['Inside',[0,1.6,0],7.6,[-.4,.3,1],1.15]];
- const LB=[['HV bushings',()=>[0,4.7,-.2],[0]],['LV bushings',()=>[1,3.8,.6],[0]],['Conservator',()=>[-.8,4.95,-1.05],[0,1]],['Buchholz relay',()=>[1,3.72,-.98],[0,1],()=>md===0?trip()?'Trip':alarm()?'Alarm':'Normal':''],['Upper float (alarm)',()=>[.95,3.62+UF.position.y,-.98],[1]],['Lower baffle (trip)',()=>[1.1,3.64,-.98],[1]],['Gas',()=>[.95,3.8,-.98],[1],()=>gas()>.05?'':null],
+window.trView=i=>{if(!k)return;k.lock=true;k.set(i)};let ukey='',pose=()=>{},UF={position:{y:.08}};
+function make(){const V=[['Overall',[.4,2.2,0],11.5,[-.75,.42,1],1.2],['Buchholz relay',[1,3.64,-.98],1.5,[.22,.24,-1],1.1],['Cooler',[2.3,1.6,0],6.8,[1,.35,.7],1.15],['Inside',[0,1.6,0],7.6,[-.4,.3,1],1.15]];
+ const LB=[['HV bushings',()=>[0,4.7,-.2],[0]],['LV bushings',()=>[1,3.8,.6],[0]],['Conservator',()=>[-.8,4.95,-1.05],[0]],['Buchholz relay',()=>[1,3.72,-.98],[0,1],()=>md===0?trip()?'Trip':alarm()?'Alarm':'Normal':''],['Upper float (alarm)',()=>[.95,3.62+UF.position.y,-.98],[1]],['Lower baffle (trip)',()=>[1.1,3.64,-.98],[1]],['Gas',()=>[.95,3.8,-.98],[1],()=>gas()>.05?'':null],
   ['Breather',()=>[-2.2,2.1,-1.05],[0]],['Radiators',()=>[2.75,1.5,.75],[0,2],()=>md!==1||cl<3?'':null],['Fans',()=>[3.5,2.0,0],[0,2],()=>md===1&&(cl===1||cl===2)?'Operation':null],['Oil pump',()=>[2.75,.4,1.05],[0,2],()=>md===1&&cl>=2?'Operation':null],['Water cooler',()=>[2.6,1.2,.8],[0,2],()=>md===1&&cl===3?'':null],['Pressure relief device',()=>[-1.3,3.35,.3],[0]],['Core',()=>[0,1.55,.2],[3]],['LV winding (inner)',()=>[-1.42,1.5,.24],[3]],['HV winding (outer)',()=>[1.55,1.2,.42],[3]],['Oil thermometer',()=>[-2.13,2.2,.6],[0,3]]];
  k=K3('tr','yard',V,LB);if(!k)return;const{lin}=k,{UF:uf,FL,GS,OB,rad,fans,BL,pmp,wc}=TR3(k); // 3Dは tr3.js
  UF=uf;
@@ -37,5 +37,8 @@ function make(){const V=[['Overall',[.4,2.2,0],11.5,[-.75,.42,1],1.2],['Buchholz
   if(md===2)INS.forEach(l=>{for(let i=0;i<34;i++){const u=i/34+ph*.06,p=l.at(u),f=Math.max(0,Math.min(1,(p[1]-.4)/2.5));put(p,cold.clone().lerp(hot,f))}});
   if(md===0){if(s===1||s===3&&t<5)for(let i=0;i<22;i++){const u=(i/22+ph*.12)%1;if(u<Math.min(1,t/2))put(GASP.at(u*.999),wh)}if(s===2&&t>.3)for(let i=0;i<60;i++)put(SUR.at(i/60+ph*1.3),am);if(s===3)for(let i=0;i<6;i++){const y=.1-((ph*.8+i/6)%1)*.6;put([-1.9,y,1.12],am)}}
   for(;j<N;j++)P.put(j,0,-99,0,wh);P.up();const uk=[md,s,cl,alarm(),trip()].join();if(uk!==ukey){ukey=uk;ui()}};
- k.start(pose);window.__tr={k,set(m,i,tt){md=m;if(m===0)s=i;else cl=i;ST();t=tt??6;k.lock=true;k.set([1,2,3][m]);pose(0);k.snap()}}}
+ k.start(pose);
+ // 3D上の「ブッフホルツ継電器」の名札からも拡大できる
+ {const e=$('tr-st').querySelectorAll('.tag')[3];e.style.pointerEvents='auto';e.style.cursor='pointer';e.onclick=()=>{k.lock=true;k.set(k.view===1?0:1)}}
+ window.__tr={k,set(m,i,tt){md=m;if(m===0)s=i;else cl=i;ST();t=tt??6;k.lock=true;k.set([1,2,3][m]);pose(0);k.snap()}}}
 ST();let made=false;const go=()=>{if(!made&&cur==='yard'&&$('tr-st').clientWidth>50&&$('tr-st').clientHeight>50){made=true;make();k?.run()}};new ResizeObserver(go).observe($('tr-st'));const of=onShow.yard;onShow.yard=()=>{of?.();go();k?.run()}}

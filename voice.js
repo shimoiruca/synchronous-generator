@@ -1,5 +1,5 @@
 // ご意見のページ(日英で共通)。FORMにGoogleフォームの回答用URLを入れると、ページと入口が出る
-{const FORM='';
+{const FORM='https://docs.google.com/forms/d/e/1FAIpQLSf0JBvrJ_DD_2zjlbZ9zDdpdFR6JbElO2jEIGLDMpP80uEYTw/viewform';
 const L=(a,b)=>LANG==='en'?b:a,ls=document.querySelectorAll('.vo-a');
 if(!FORM)ls.forEach(a=>a.hidden=true);
 $('vo-in').innerHTML=`<p>${L('このサイトを直していくために、使ってみて気づいたことを教えてください。1つだけでも、短い文でもかまいません。','Tell us what you noticed while using this site so it can be improved. One short sentence is enough.')}</p>

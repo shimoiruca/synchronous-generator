@@ -52,88 +52,13 @@ $('bq-md').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;it=+m;
 $('bq-ty').onclick=e=>{const t=e.target.dataset.t;if(t===undefined)return;ty[it]=+t;pick()};
 $('bq-ac').onclick=e=>{const a=e.target.dataset.a;if(a===undefined)return;ac=+a;tm=0;if(it===3&&ac===1&&ty[3]!==1)sp=1;ui();if(still&&k)k.snap()};
 function make(){
- const V=[['スラスト軸受',[0,.3,0],5.2,[1,.55,1.3],1.05],['ガイド軸受',[0,0,0],4.2,[1,.8,1.3],1.05],['主軸封水装置',[0,-.1,0],3.6,[1,.7,1.3],1.05],['ブレーキとジャッキ',[-.3,.5,1.5],4.0,[1.3,.55,1],1.05]];
+ const V=[['スラスト軸受',[0,.35,0],5.6,[1,.5,1.3],1.05],['ガイド軸受',[0,0,0],4.2,[1,.8,1.3],1.05],['主軸封水装置',[0,-.1,0],3.6,[1,.7,1.3],1.05],['ブレーキとジャッキ',[-.2,.5,1.5],4.2,[1.3,.2,1],1.05]];
  const BX=-2.6,BZ=.3,SA=25*Math.PI/180,SX=Math.sin(SA),SZ=Math.cos(SA),on=(i,t)=>()=>it===i&&ty[i]===t?'':null,L=(n,p,i,t,v)=>[n,()=>p,[i],t<0?(v||null):()=>it===i&&ty[i]===t?(v?v():''):null];
  const LB=[L('カラー(回る)',[-1.1,.7,.5],0,-1),L('パッド',[1.2,.48,.5],0,-1,()=>'8枚'),L('ピボット(支点)',[.6,.25,.75],0,0),L('上のレバー',[.75,.22,.6],0,1),L('下のレバー',[-.75,.1,.6],0,1),L('ばね床',[.7,.18,.6],0,2),L('軸受の台',[-1.3,-.15,.5],0,-1),
   L('主軸',[0,1.2,.45],1,-1),L('パッド',[.55,.3,.2],1,0),L('調整ボルト',[.85,0,.3],1,0),L('油の槽',[-.8,-.5,.6],1,0),L('筒形の軸受',[.55,.3,.2],1,1),L('油の溝',[-.4,.1,.4],1,1),L('油の槽',[-.8,-.55,.5],1,1),L('樹脂の板',[.55,.3,.2],1,2),L('ステンレスのスリーブ',[-.45,.55,.1],1,2),L('潤滑の水',[-.5,-.5,.3],1,2),
   L('主軸',[0,1.0,.42],2,-1),L('カーボンリング',[.45,.25,.3],2,0),L('ガータばね',[.53,-.05,.2],2,0),L('封水の入口',[1.4*SX,-.2,1.4*SZ],2,0),L('ハウジングの溝',[.55*Math.sin(-.5),-.2,.55*Math.cos(-.5)],2,0),L('ランタンリングの穴',[.45*Math.sin(.2),-.13,.45*Math.cos(.2)],2,0,()=>'8か所'),L('川の水',[.4,-.8,.3],2,0),L('回るリング',[.7,-.33,.3],2,1),L('シールリング',[.6,-.18,.4],2,1),L('押しばね',[.65,0,.3],2,1),L('封水の入口',[1.4*SX,-.05,1.4*SZ],2,1),L('シールリングの外側を下りる',[.81*Math.sin(-.4),-.12,.81*Math.cos(-.4)],2,1),L('面の間へ',[.62*Math.sin(-.15),-.295,.62*Math.cos(-.15)],2,1),L('パッキン',[.47,-.5,.3],2,2),L('封水の入口',[1.4*SX,-.285,1.4*SZ],2,2),L('ランタンリング',[.45*Math.sin(-.3),-.285,.45*Math.cos(-.3)],2,2),L('パッキン押さえ',[.7,.15,.4],2,2),L('締め付けボルト',[.88,.5,.1],2,2),L('ふくらむシール',[.5,0,.3],2,3),L('空気',[1.3,0,.3],2,3),
   L('制動環',[-.6,.82,1.9],3,-1),L('ライニング',[.2,.56,1.85],3,0),L('ピストン',[.2,.3,1.85],3,0),L('戻しばね',[.2,.1,1.95],3,0),L('圧縮空気',[.6,-.3,1.8],3,0),L('ロックナット',[.25,.4,1.85],3,1),L('高圧の油',[.6,-.3,1.8],3,1),L('固定子の巻線',[-1.85,1.15,1.15],3,2),L('回転子の磁極',[-.4,1.3,1.95],3,2),L('短絡用の遮断器',[BX,2.05,BZ],3,2)];
- k=K3('bq','bearing',V,LB);if(!k)return;const{T,mt,tr,mesh,bx,cy,lat,re,grp,pts,lin}=k,RD=Math.PI/180;
- const cap=mt(0xb5604c,.2,.6),stl=mt(0x8d9aa2,.55,.4),sh=mt(0xcfd8d8,.65,.28),cu=()=>mt(0xb87333,.6,.38),blk=mt(0x22262a,.2,.8),G=[[],[],[],[]],IG=[];
- for(let i=0;i<4;i++){IG.push(grp());for(let j=0;j<IT[i].T.length;j++)G[i].push(grp(IG[i]))}
- const mark=(p,r,y,n,c=0x4d606b)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2;bx(.05,.03,.18,mt(c,.4,.5),p,r*Math.sin(a),y,r*Math.cos(a)).rotation.y=a}};
- const helix=(r,y0,y1,turns,tube,m,p)=>{const P=[];for(let i=0;i<=turns*24;i++){const a=i/24*Math.PI*2;P.push(new T.Vector3(r*Math.cos(a),y0+(y1-y0)*i/(turns*24),r*Math.sin(a)))}return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P),turns*24,tube,6),m,p)};
- // ── スラスト軸受 ──
- const I0=IG[0],RC=grp(I0);cy(.3,2.4,sh,I0,0,1.4,0);lat(re(.3,1.45,.58,.76),tr(0xcfd8d8,.16),RC);mark(RC,.95,.775,8);lat(re(.45,1.5,-.25,-.1),stl,I0,cap,40,280);
- const PD=[[],[],[]];
- const pad=(p,a,h,m)=>{const g=grp(p);g.rotation.y=a;const tg=grp(g,0,0,.95),inn=grp(tg,0,0,-.95);lat(re(.55,1.35,0,h),m,inn,null,-17,34);return{g,tg,inn}};
- for(let j=0;j<3;j++)for(let i=0;i<8;i++){const a=(i+.5)/8*Math.PI*2,m=cu(),P=pad(G[0][j],a,j===2?.1:.15,m);P.m=m;PD[j].push(P);
-  if(j===0){P.inn.position.y=.4;cy(.06,.48,stl,P.g,0,.13,.95);mesh(new T.SphereGeometry(.08,16,10),stl,P.g,0,.38,.95)}
-  if(j===1){P.inn.position.y=.4;cy(.06,.06,stl,P.tg,0,.37,0);P.up=bx(.5,.06,.14,mt(0x6f8590,.5,.4),P.g,0,.31,.95);const lg=grp(G[0][j]);lg.rotation.y=a+Math.PI/8;const fl=grp(lg,0,.17,.95);P.lo=bx(.5,.06,.14,mt(0x4d606b,.5,.4),fl,0,0,0);P.fl=fl;bx(.08,.12,.1,stl,lg,0,.05,.95)}
-  if(j===2){P.inn.position.y=.42;lat(re(.58,1.32,-.04,0),stl,P.inn,null,-16,32);P.sp=[];for(const r of[.7,.92,1.14])for(const d of[-.2,-.1,0,.1,.2]){const o=cy(.035,1,mt(0x8fa7ae,.6,.35),P.g,r*Math.sin(d),0,r*Math.cos(d)-.95+.95,'y',8);P.sp.push(o)}}}
- // ── ガイド軸受 ──
- const I1=IG[1],SH1=grp(I1);cy(.45,2.4,sh,SH1,0,0,0);mark(SH1,.455,.6,10,0x6f8590);
- // パッド形
- const GP=[];lat(re(.95,1.12,-.5,.45),tr(0x6f8590,.35),G[1][0],cap,40,280);lat(re(.5,1.12,-.6,-.5),tr(0x6f8590,.35),G[1][0]);const oil0=lat(re(.48,.95,-.5,-.1),tr(0xf2c94c,.18),G[1][0]);
- for(let i=0;i<8;i++){const a=(i+.5)/8*Math.PI*2,g=grp(G[1][0]);g.rotation.y=a;const s=grp(g),m=cu();lat(re(.47,.6,-.32,.32),m,s,null,-15,30);cy(.045,.38,stl,g,0,0,.79,'z');bx(.12,.12,.06,stl,g,0,0,.62);GP.push({s,m})}
- // 筒形
- lat(re(.47,.62,-.42,.42),tr(0xb87333,.45),G[1][1],null,2,176);lat(re(.47,.62,-.42,.42),tr(0xb87333,.45),G[1][1],null,182,176);lat(re(.62,.68,-.42,.42),stl,G[1][1],cap,40,280);lat(re(.46,1.0,-.75,-.6),tr(0x6f8590,.35),G[1][1]);const oil1=lat(re(.46,1.0,-.6,-.42),tr(0xf2c94c,.3),G[1][1]);
- for(let i=0;i<4;i++)helix(.468,-.42+i*0,.42,.5,.012,mt(0x7a4a1e,.4,.5),G[1][1]).rotation.y=i*Math.PI/2;
- // 水潤滑
- const SV=[];lat(re(.455,.47,-.5,.5),mt(0xe6ecee,.8,.2),G[1][2]);lat(re(.66,.8,-.5,.5),tr(0x6f8590,.35),G[1][2],cap,40,280);for(let i=0;i<14;i++){const a=i/14*Math.PI*2,m=mt(0x2a2f33,.1,.7);bx(.14,.9,.12,m,G[1][2],.56*Math.sin(a),0,.56*Math.cos(a)).rotation.y=a;SV.push(m)}
- // ── 主軸封水装置 ──
- const I2=IG[2],SH2=grp(I2);cy(.4,2.2,sh,SH2,0,.1,0);mark(SH2,.405,.7,10,0x6f8590);lat(re(.42,1.6,-.75,-.62),tr(0x7d97a0,.45),I2);
- // カーボンリング
- const CR=[];lat(re(.6,.85,-.6,.55),stl,G[2][0],cap,40,280);for(let r=0;r<3;r++){const y=-.48+r*.36;for(let s=0;s<6;s++){const m=mt(0x2c3034,.2,.75);lat(re(.4,.5,y,y+.2),m,G[2][0],null,s*60+2,56);CR.push(m)}mesh(new T.TorusGeometry(.51,.018,8,48),mt(0x9aa3aa,.7,.3),G[2][0],0,y+.1,0).rotation.x=Math.PI/2}
- const sw=(p,y,r0,r1,rg,rl)=>{const g=grp(p);g.rotation.y=SA;cy(.05,1.65-r0,tr(0x2f8fd8,.55),g,0,y,(1.65+r0)/2,'z');cy(.035,r0-r1,tr(0x2f8fd8,.7),g,0,y,(r0+r1)/2,'z');if(rg){lat(re(rg[0],rg[1],y-.05,y+.05),tr(0x2f8fd8,.4),p);lat(re(rl,rg[0],y-.07,y+.07),tr(0x9aa3aa,.45),p);for(let h=0;h<8;h++){const a=h/8*Math.PI*2+.2,o=grp(p);o.rotation.y=a;cy(.022,rg[0]-.39,mt(0x2f8fd8,.2,.4),o,0,y,(rg[0]+.39)/2,'z')}}};
- sw(G[2][0],-.2,.85,.6,[.5,.6],.41);
- // 端面シール
- const RR=grp(G[2][1]);lat(re(.4,.88,-.42,-.3),mt(0xcfd8d8,.7,.25),RR);mark(RR,.7,-.295,8);const FS=[];for(let s=0;s<6;s++){const m=mt(0x2c3034,.2,.75);lat(re(.5,.8,-.29,-.17),m,G[2][1],null,s*60+2,56);FS.push(m)}
- lat(re(.46,.88,.08,.2),stl,G[2][1],cap,40,280);lat(re(.82,.88,-.6,.08),tr(0x6f8590,.35),G[2][1]);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;helix(.035,-.17,.08,4,.008,mt(0x9aa3aa,.7,.3),G[2][1]).position.set(.65*Math.sin(a),0,.65*Math.cos(a))}sw(G[2][1],-.05,.88,.82);
- // グランドパッキン
- const PK=[];lat(re(.42,.78,-.62,.0),tr(0x6f8590,.4),G[2][2],cap,40,280);for(let r=0;r<4;r++){if(r===2)continue;const m=mt(0x8a6a3a,.1,.85);lat(re(.4,.56,-.6+r*.13,-.49+r*.13),m,G[2][2],cap,40,280);PK.push(m)}sw(G[2][2],-.285,.78,.56,[.47,.56],.41);
- const GF=grp(G[2][2]);lat(re(.41,.56,0,.18),stl,GF,cap,40,280);lat(re(.41,1.0,.18,.28),stl,GF,cap,40,280);for(const a of[Math.PI/2,-Math.PI/2])cy(.04,.9,mt(0x6f7a80,.7,.3),G[2][2],.9*Math.sin(a),-.05,.9*Math.cos(a));
- // 止水シール
- lat([[.42,-.3],[.75,-.3],[.75,.3],[.42,.3],[.42,.15],[.65,.15],[.65,-.15],[.42,-.15]],stl,G[2][3],cap,40,280);const TB=mesh(new T.TorusGeometry(.56,.07,12,48),mt(0x222428,.1,.8),G[2][3]);TB.rotation.x=Math.PI/2;cy(.04,.6,tr(0xe8f4f8,.6),G[2][3],1.05,0,0,'x');
- // ── ブレーキとジャッキ ──
- const I3=IG[3],RB=grp(I3);lat(re(1.55,2.05,.62,.74),mt(0x9aa3aa,.85,.3),RB);mark(RB,1.8,.745,24,0x5d6b72);lat(re(1.55,2.05,.74,1.3),tr(0x8d9aa2,.25),RB);
- const cyl=(p,col)=>{lat(re(.17,.21,-.35,.35),tr(0x8fa7ae,.3),p);lat(re(0,.21,-.4,-.35),stl,p);const ps=grp(p);cy(.165,.1,stl,ps,0,0,0);cy(.06,.4,stl,ps,0,.2,0);const sh=bx(.42,.05,.3,blk,ps,0,.44,0);bx(.42,.04,.3,stl,ps,0,.4,0);const fl=lat(re(0,.165,-.35,-.05),tr(col,.4),p);bx(.7,.08,.5,stl,p,0,-.44,0);return{ps,fl,sh}};
- const C0=grp(G[3][0],0,0,1.8),c0=cyl(C0,0xe8f4f8),SG=grp(C0,0,.33,0);helix(.12,-.26,0,5,.012,mt(0x9aa3aa,.7,.3),SG);cy(.04,.9,tr(0xe8f4f8,.6),G[3][0],.45,-.3,1.8,'x');
- const C1=grp(G[3][1],0,0,1.8),c1=cyl(C1,0xf2c94c);const NUT=mesh(new T.CylinderGeometry(.27,.27,.08,6),mt(0xe2a23b,.5,.4),C1,0,.4,0);cy(.04,.9,tr(0xf2c94c,.6),G[3][1],.45,-.3,1.8,'x');
- const C2=grp(G[3][2],0,0,1.8),c2=cyl(C2,0xe8f4f8);const ST=lat(re(2.15,2.45,.8,1.4),stl,G[3][2],cap,-100,80),CL=[];for(let i=0;i<9;i++){const a=(-96+i*9)*RD,m=mt(0xb87333,.6,.38);bx(.06,.62,.1,m,G[3][2],2.12*Math.sin(a),1.1,2.12*Math.cos(a)).rotation.y=a;CL.push(m)}
- const PL=grp(RB);for(let i=0;i<24;i++){const a=i/24*Math.PI*2;bx(.12,.5,.2,mt(i%2?0xe2492f:0x2f8fd8,.4,.5),PL,1.98*Math.sin(a),1.05,1.98*Math.cos(a)).rotation.y=a}
- const BRK=bx(.3,.18,.2,mt(0x4d606b,.5,.5),G[3][2],BX,1.95,BZ),BL=bx(.04,.18,.04,mt(0xe2a23b,.5,.4),G[3][2],BX,2.1,BZ);for(let i=0;i<3;i++){const o=mesh(new T.BoxGeometry(1,.02,.02),mt(0x6f7a80,.5,.4),G[3][2]);k.bar(o,[BX-.08+i*.08,1.86,BZ],[-2.05+i*.1,1.42,.85-i*.12])}
- k.show=()=>{PL.visible=ty[3]===2;IG.forEach((g,i)=>{g.visible=i===it;G[i].forEach((x,j)=>x.visible=j===ty[i])});};
- const pp=pts(400,.06),cb=lin(0x56bccb),cy_=lin(0xf2c94c),cr=lin(0x8a6a3a),cw=lin(0xe8f4f8),cs=lin(0xffb35c),hot=lin(0xe2492f),warm=lin(0xf28c28),blue=lin(0x2f8fd8),cool=lin(0x56bccb);let t=0,ang=0;
- const heat=(m,x)=>{m.emissive.copy(x>0?hot:new T.Color(0));m.emissiveIntensity=x*1.4;m.userData.x=x};
- const pipe=(y,r0)=>{for(let i=0;i<30;i++){const f=((i*.618)+t*.5)%1,r=1.6-f*(1.6-r0);put(r*SX,y,r*SZ,blue)}},flow=(y,rg,r0)=>{pipe(y,rg);for(let i=0;i<40;i++){const f=((i*.37)+t*.35)%1,sg=i%2?1:-1,a=SA+sg*f*Math.PI;put(rg*Math.sin(a),y,rg*Math.cos(a),blue)}for(let i=0;i<32;i++){const a=(i%8)/8*Math.PI*2+.2,f=((i*.29)+t*.6)%1,r=rg-f*(rg-.41);put(r*Math.sin(a),y,r*Math.cos(a),blue)}for(let i=0;i<50;i++){const f=((i*.37)+t*.4)%1,a=i*1.7,sg=i%2?1:-1;put(.405*Math.sin(a),y+sg*f*.4,.405*Math.cos(a),blue)}};let j=0,put;
- const upd=dt=>{t+=dt;tm+=dt;if(still&&!dt){tm=9;if(it===3)sp=ac?(ty[3]===2?.05:0):1}const tt=ty[it];j=0;put=(x,y,z,c)=>{if(j<400)pp.put(j++,x,y,z,c)};
-  if(it===0){ang+=dt*1.6;RC.rotation.y=ang;const th=ac?.03:0;RC.rotation.x=th;
-   PD[tt].forEach((P,i)=>{const a=(i+.5)/8*Math.PI*2,dy=-th*.95*Math.cos(a)*[0,1,.5][tt],L0=load(i);P.inn.position.y=(tt===2?.42:.4)+dy;P.tg.rotation.z=-.05;
-    const q=Math.max(0,Math.min(1,(L0-.6)/.8));P.m.color.copy(lin(0x2f8fd8)).lerp(lin(0xf2c94c),Math.min(1,q*2)).lerp(lin(0xe2492f),Math.max(0,q*2-1));
-    if(tt===1){P.up.position.y=.31+dy}
-    if(tt===1){const b=PD[1][(i+1)%8],ab=(i+1.5)/8*Math.PI*2,dyb=-th*.95*Math.cos(ab);P.fl.rotation.z=Math.atan2(dy-dyb,.5)*1.4}
-    if(tt===2){const h=.38+dy;P.sp.forEach((o,s)=>{o.scale.y=h;o.position.y=h/2})}});
-   for(let i=0;i<120;i++){const a=i*.31+ang,r=.6+((i*.37)%1)*.7;put(r*Math.sin(a),.57,r*Math.cos(a),cy_)}}
-  if(it===1){const spin=tt===1?ac:1;ang+=dt*2*spin;SH1.rotation.y=ang;let ox=0,oz=0;
-   if(tt===0){const c=[.02,.07,.008][ac];GP.forEach((P,i)=>{P.s.position.z=[0,.04,-.012][ac];heat(P.m,ac===2?.5+.5*Math.sin(t*4)**2:0)});ox=c*Math.cos(t*3.3);oz=c*Math.sin(t*3.3);SH1.position.set(ox,0,oz);oil0.visible=true;for(let i=0;i<80;i++){const a=i*.41+ang,r=.47+((i*.29)%1)*.45;put(r*Math.sin(a),-.15-((i*.17)%1)*.3,r*Math.cos(a),cy_)}}
-   else SH1.position.set(0,0,0);
-   if(tt===1&&ac)for(let i=0;i<120;i++){const f=((i*.618)+t*.35)%1,a=i%4*Math.PI/2+f*Math.PI+ang*.2;if(f<.85){put(.47*Math.cos(a),-.42+f/.85*.84,.47*Math.sin(a),cy_)}else{const g=(f-.85)/.15;put(.66*Math.cos(a),.42-g*.84,.66*Math.sin(a),cy_)}}
-   if(tt===2){SV.forEach(m=>heat(m,ac?Math.min(1,tm/1.5):0));if(!ac)for(let i=0;i<140;i++){const a=(Math.floor(i/10)+.5)/14*Math.PI*2,f=((i*.137)+t*.6)%1;put(.53*Math.sin(a),.5-f*1.0,.53*Math.cos(a),blue)}}}
-  if(it===2){const spin=tt===3?(ac?0:1):1;ang+=dt*2*spin;SH2.rotation.y=ang;
-   if(tt<2){const Ms=tt===0?CR:FS;Ms.forEach(m=>heat(m,ac?Math.min(1,tm/2)*.8:0));if(tt===1)RR.rotation.y=ang;
-    if(!ac){if(tt===0)flow(-.2,.55,.6);else{pipe(-.05,.82);for(let i=0;i<40;i++){const f=((i*.37)+t*.35)%1,sg=i%2?1:-1,a=SA+sg*f*Math.PI;put(.81*Math.sin(a),-.05-Math.min(1,f*3)*.12,.81*Math.cos(a),blue)}for(let i=0;i<40;i++){const a=i/40*Math.PI*2,f=((i*.29)+t*.5)%1,r=.8-f*.36;put(r*Math.sin(a),-.295,r*Math.cos(a),blue)}}}
-    for(let i=0;i<70;i++){const f=((i*.29)+t*.3)%1,a=i*2.1,top=ac?Math.min(.5,tm*.15):-.5;const y=-.95+f*(top+.95);put((.41+((i*.13)%1)*.05)*Math.sin(a),y,(.41+((i*.13)%1)*.05)*Math.cos(a),cr)}}
-   if(tt===2){GF.position.y=[.06,0,-.05][ac];PK.forEach(m=>heat(m,ac===2?Math.min(1,tm/2)*.8:0));flow(-.285,.52,.56);const nd=[60,10,0][ac];for(let i=0;i<nd;i++){const f=((i*.618)+t*.6)%1,a=i*2.4,r=.42+f*.5;put(r*Math.sin(a),.32-f*f*1.0,r*Math.cos(a),blue)}}
-   if(tt===3){const f=ac?Math.min(1,tm/1.5):0;TB.scale.set(1-.15*f,1-.15*f,1+.6*f);if(ac&&tm<2)for(let i=0;i<40;i++){const g=((i*.618)+t*.9)%1;put(1.35-g*.6,0,0,cw)}for(let i=0;i<50;i++){const g=((i*.29)+t*.3)%1,a=i*2.1,top=ac?-.25:.5;put(.41*Math.sin(a),-.95+g*(top+.95),.41*Math.cos(a),cr)}}}
-  if(it===3){let brake=0,lift=0;
-   if(tt===0){if(ac){sp=Math.max(0,sp-dt*.12);brake=1}const pz=brake?.15:0;c0.ps.position.y=pz;c0.fl.scale.y=brake?1.6:1;SG.scale.y=(.26-pz)/.26}
-   if(tt===1){if(ac){sp=0}lift=ac?Math.min(1,tm/1.2)*.1:0;if(ac===2)lift=.1;const pz=ac?.15+lift:0;c1.ps.position.y=pz;NUT.position.y=ac===2?.39+.19*(1-Math.min(1,tm)):.33+pz;c1.fl.scale.y=ac===1?1.8:1;c1.fl.visible=ac!==2}
-   if(tt===2){if(ac){if(sp>.12){sp=Math.max(0,sp-dt*.16);CL.forEach(m=>heat(m,.8));BL.rotation.z=0;BL.position.x=BX}else{sp=Math.max(0,sp-dt*.12);brake=1;CL.forEach(m=>heat(m,Math.max(0,(m.userData.x||0)-dt*.4)))}}else{CL.forEach(m=>heat(m,0));BL.rotation.z=.6;BL.position.x=BX+.05}c2.ps.position.y=brake?.15:0}
-   RB.position.y=lift;ang+=dt*1.2*sp;RB.rotation.y=ang;
-   if(brake&&sp>0)for(let i=0;i<60;i++){const u=((i*.29+t*3)%1),s=i%2?1:-1;put(s*u*.35,.6-u*.25,1.8+((i*.37)%1-.5)*.3,cs)}
-   if(ac&&tm<1.5&&tt!==2)for(let i=0;i<40;i++){const g=((i*.618)+t*.9)%1;put(.9-g*.7,-.3,1.8,tt===1?cy_:cw)}
-   if(Math.round(t*10)%3===0)ui()}
-  for(;j<400;j++)pp.put(j,0,-99,0,cb);pp.up()};
- k.show();k.start(upd);window.__bq={k,set(o){if('it'in o)it=o.it;if('ty'in o)ty[it]=o.ty;pick();if('ac'in o){ac=o.ac;tm=o.tm??0;ui();if(still)k.snap()}}}}
+ k=K3('bq','bearing',V,LB);if(!k)return;
+ // 3Dは bq3.js。選んだ方式と運転の状態だけを渡す
+ BQ3(k,{n:IT.map(x=>x.T.length),get it(){return it},ty,get ac(){return ac},get sp(){return sp},set sp(v){sp=v},get tm(){return tm},set tm(v){tm=v},load,ui});window.__bq={k,set(o){if('it'in o)it=o.it;if('ty'in o)ty[it]=o.ty;pick();if('ac'in o){ac=o.ac;tm=o.tm??0;ui();if(still)k.snap()}}}}
 ui();let made=false;const go=()=>{if(!made&&cur==='bearing'&&$('bq-st').clientWidth>50&&$('bq-st').clientHeight>50){made=true;make();k?.run()}};new ResizeObserver(go).observe($('bq-st'));const o=onShow.bearing;onShow.bearing=()=>{o?.();go();k?.run()}}

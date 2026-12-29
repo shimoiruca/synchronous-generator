@@ -19,13 +19,10 @@ function ui(){es=+$('ag-es').value;ed=+$('ag-ed').value;ov=+$('ag-ov').value;out
  const cx=150,cy=150,R=95,sc=4,P=[];for(let i=0;i<=72;i++){const p=i/72*Math.PI*2,v=gap(0,p),r=R+(v-G0)*sc;P.push(`${i?'L':'M'}${(cx+r*Math.sin(p)).toFixed(1)} ${(cy-r*Math.cos(p)).toFixed(1)}`)}
  $('ag-p').innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--sub)" stroke-dasharray="4 4"/><circle cx="${cx}" cy="${cy}" r="${R-10*sc}" fill="none" stroke="var(--grid)"/><path d="${P.join('')}Z" fill="none" stroke="var(--c1)" stroke-width="2.5"/><text x="${cx}" y="18" text-anchor="middle" font-size="13">センサ1の値(1回転)</text><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="12" class="s">点線=25 mm</text><text x="${cx}" y="292" text-anchor="middle" font-size="12" class="s">内側の円=15 mm、外へ広いほど空隙が大きい</text>`}
 ['ag-es','ag-ed','ag-ov'].forEach(i=>$(i).oninput=ui);$('ag-md').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;md=+m;ui();if(k){k.lock=true;k.set(md)}};
-function make(){const V=[['上から',[0,0,0],7.5,[0,1,.02],1.05],['斜めから',[0,0,0],7.5,[1,.8,1.2],1.05],['センサ',[0,.2,2.45],2.2,[.6,.6,1],1.05]];
+function make(){const V=[['上から',[0,0,0],7.5,[0,1,.02],1.05],['斜めから',[0,0,0],7.5,[1,.8,1.2],1.05],['センサ',[0,.1,2.3],2.5,[.45,1.15,-.8],1.05]];
  const SC=.02,R0=2.4,lab=i=>()=>{const th=i/SN*Math.PI*2;return[(R0+.22)*Math.sin(th),.45,(R0+.22)*Math.cos(th)]},val=i=>()=>gap(i/SN*Math.PI*2,ang).toFixed(1)+' mm';
  const LB=[['センサ1',lab(0),[0,1,2],val(0)],['センサ3',lab(2),[0,1],val(2)],['センサ5',lab(4),[0,1],val(4)],['センサ7',lab(6),[0,1],val(6)],['固定子',()=>[-2.2,.5,-1.4],[0,1]],['回転子の磁極',()=>[-1.2,.5,1.4],[0,1,2]]];
- k=K3('ag','bearing',V,LB);if(!k)return;const{T,mt,tr,mesh,bx,cy,lat,re,grp}=k;
- lat(re(R0,R0+.5,-.4,.4),mt(0x5d6b72,.6,.45),k.scene);const SNS=[];for(let s=0;s<SN;s++){const th=s/SN*Math.PI*2,m=mt(0x56bccb,.3,.3);m.emissive=new T.Color(0x56bccb);m.emissiveIntensity=.5;const o=bx(.18,.5,.03,m,k.scene,(R0-.015)*Math.sin(th),0,(R0-.015)*Math.cos(th));o.rotation.y=th}
- const RT=grp();lat(re(.3,1.6,-.38,.38),mt(0x6f7a80,.5,.45),RT);cy(.3,2,mt(0xcfd8d8,.6,.3),RT,0,0,0);const PL=[];for(let i=0;i<NP;i++){const g=grp(RT);g.rotation.y=i/NP*Math.PI*2;const p=bx(.42,.7,.6,mt(i%2?0x8a4a40:0x3d5a78,.35,.5),g,0,0,0);PL.push(p)}
- k.start(dt=>{ang+=dt*.8;RT.rotation.y=ang;RT.position.set(ed*SC*Math.sin(ang+.6),0,es*SC+ed*SC*Math.cos(ang+.6));
-  PL.forEach((p,i)=>{const a=i/NP*Math.PI*2,r=R0-G0*SC+ov*SC*Math.cos(2*a)-.3;p.position.set(0,0,r)})});
+ k=K3('ag','bearing',V,LB);if(!k)return;
+ AG3(k,{R0,SC,SN,NP,G0,o:()=>({es,ed,ov}),spin:x=>ang+=x}); // 3Dは bq3.js
  window.__ag={k,set(o){if('md'in o){md=o.md;k.set(md)}for(const q of['es','ed','ov'])if(q in o)$('ag-'+q).value=o[q];ui();if(still)k.snap()}}}
 ui();let made=false;const go=()=>{if(!made&&cur==='bearing'&&$('ag-st').clientWidth>50&&$('ag-st').clientHeight>50){made=true;make();k?.run()}};new ResizeObserver(go).observe($('ag-st'));const o=onShow.bearing;onShow.bearing=()=>{o?.();go();k?.run()}}

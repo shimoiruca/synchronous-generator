@@ -1,6 +1,6 @@
 // 詳しい3Dモデルの共通部品: 並べた部品、扇形、管、フランジ、ばね、磁極
 // 角度は度。手前(+z)が0で、x=r·sin、z=r·cos。S0〜S0+SLの範囲だけを作り、残りを切り開く
-function DT(k,S0=80,SL=250,W=k.scene){const{T,mt,mesh,lat,re,grp,rm,H}=k,D=Math.PI/180,PI=Math.PI,cap=mt(0xc93f2a,.05,.65);
+function DT(k,S0=80,SL=250,W=k.scene){const{T,mt,mesh,lat,re,grp,rm,H}=k,D=Math.PI/180,PI=Math.PI,cap=rm('cut');
 const P=(a,r,y)=>[r*Math.sin(a*D),y,r*Math.cos(a*D)],vis=(a,g=2)=>{a=((a%360)+360)%360;return a>S0+g&&a<S0+SL-g||a+360>S0+g&&a+360<S0+SL-g},ring=(n,o=0)=>range(0,n-1,n-1,i=>(i+o)*360/n);
 const BG=(w,h,d)=>new T.BoxGeometry(w,h,d),CG=(r,h,s=6)=>new T.CylinderGeometry(r,r,h,s),CZ=(r,h,s=10)=>CG(r,h,s).rotateX(H),CX=(r,h,s=10)=>CG(r,h,s).rotateZ(H);
 const inst=(g,m,l,par=W)=>{const o=new T.InstancedMesh(g,m,l.length),q=new T.Object3D();q.rotation.order='YXZ';l.forEach(([p,a=0,x=0,z=0],i)=>{q.position.set(...p);q.rotation.set(x*D,a*D,z*D);q.updateMatrix();o.setMatrixAt(i,q.matrix)});o.frustumCulled=false;par.add(o);return o};

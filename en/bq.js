@@ -56,5 +56,6 @@ function make(){
   L('Brake track',[-.6,.82,1.9],3,-1),L('Lining',[.2,.56,1.85],3,0),L('Piston',[.2,.3,1.85],3,0),L('Return spring',[.2,.1,1.95],3,0),L('Compressed air',[.6,-.3,1.8],3,0),L('Lock nut',[.25,.4,1.85],3,1),L('High-pressure oil',[.6,-.3,1.8],3,1),L('Stator winding',[-1.85,1.15,1.15],3,2),L('Rotor poles',[-.4,1.3,1.95],3,2),L('Shorting breaker',[BX,2.05,BZ],3,2)];
  k=K3('bq','bearing',V,LB);if(!k)return;
  // 3Dは bq3.js。選んだ方式と運転の状態だけを渡す
+ k.onview=i=>{if(i===it||!k.show)return;it=i;ac=0;sp=1;tm=0;ui();k.show()};
  BQ3(k,{n:IT.map(x=>x.T.length),get it(){return it},ty,get ac(){return ac},get sp(){return sp},set sp(v){sp=v},get tm(){return tm},set tm(v){tm=v},load,ui});window.__bq={k,set(o){if('it'in o)it=o.it;if('ty'in o)ty[it]=o.ty;pick();if('ac'in o){ac=o.ac;tm=o.tm??0;ui();if(still)k.snap()}}}}
 ui();let made=false;const go=()=>{if(!made&&cur==='bearing'&&$('bq-st').clientWidth>50&&$('bq-st').clientHeight>50){made=true;make();k?.run()}};new ResizeObserver(go).observe($('bq-st'));const o=onShow.bearing;onShow.bearing=()=>{o?.();go();k?.run()}}

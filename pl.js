@@ -22,24 +22,10 @@ function ui(){const M=MD[md];[...$('pw-md').children].forEach((b,i)=>b.setAttrib
  $('pw-r').innerHTML=[['噴流の速さ',cj().toFixed(0)+' m/s'],['バケットの速さ',u().toFixed(0)+' m/s'],['速度比 u/c',(u()/cj()).toFixed(2)],['流量(2本)',Q().toFixed(2)+' m³/s'],['出力',dfl>.5?'0(噴流をそらしている)':(9.8*Q()*HN*.9/1000).toFixed(1)+' MW'],['デフレクタ',dfl>.5?'噴流の前':'退避']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}
 $('pw-md').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;md=+m;if(md===2){tm=0;dfl=0}ui();if(k){k.lock=true;k.set([0,1,2][md])}};$('pw-n').oninput=e=>{nd=+e.target.value/100;ui()};$('pw-go').onclick=()=>{md=2;tm=0;dfl=0;nd=nd||.8;ui();k?.set(2)};
 function make(){
- const V=[['全体',[0,0,0],8,[.6,.35,1.4],1.1],['ノズルとニードル弁',[2.2,-1.2,0],3.6,[.6,.4,1.2],1.05],['デフレクタ',[1.6,-1.25,0],3.2,[.3,.6,1.2],1.05],['バケット',[0,-1.25,.0],2.6,[.2,-.2,1],1.05]];
- const LB=[['ランナ',()=>[-.2,.6,.4],[0]],['バケット',()=>[-.5,-1.35,.2],[0,3]],['ニードル弁',()=>[2.6,-1.25,.3],[1],()=>Math.round(nd*100)+'%'],['ノズル',()=>[3.2,-1.05,.3],[0,1]],['デフレクタ',()=>[1.75,-.95,.3],[0,2],()=>dfl>.5?'噴流の前':'退避'],['噴流',()=>[1.2,-1.4,.3],[0,1,2]],['スプリッタ',()=>[0,-1.62,.12],[3],null,1],['主軸',()=>[0,0,1.1],[0]]];
- k=K3('pw','runner',V,LB);if(!k)return;const{T,mt,tr,mesh,bx,cy,grp,lin,pts}=k;
- const R=grp(),st=mt(0xb9c4c6,.7,.3),bm=mt(0xd6cdbd,.92,.27,{side:T.DoubleSide});
- mesh(new T.CylinderGeometry(1.15,1.15,.25,48),st,R).rotation.x=Math.PI/2;cy(.15,2.4,mt(0xcfd8d8,.65,.28),k.scene,0,0,.8,'z');
- // バケット18個: 半球2つを並べ、外向きに開く
- for(let i=0;i<18;i++){const a=i/18*Math.PI*2,g=grp(R);g.rotation.z=a;for(const s of[-1,1]){const h=mesh(new T.SphereGeometry(.2,16,10,0,Math.PI*2,0,Math.PI/2),bm,g,s*.13,1.38,0);h.rotation.set(0,0,Math.PI);h.scale.set(1,.7,.8);h.rotation.x=s*.25}bx(.03,.22,.3,bm,g,0,1.36,0)}
- // ノズル、ニードル、デフレクタ(噴流は下側を右から左へ: ランナの下端 y=-1.38 を接線方向に打つ)
- const JY=-1.38;const nz=cy(.2,1.0,mt(0x6f8590,.5,.45),k.scene,3.2,JY,0,'x');mesh(new T.ConeGeometry(.2,.4,24),mt(0x6f8590,.5,.45),k.scene,2.5,JY,0).rotation.z=Math.PI/2;
- const ndl=mesh(new T.ConeGeometry(.09,.5,20),mt(0xe2a23b,.5,.4),k.scene,2.4,JY,0);ndl.rotation.z=Math.PI/2;
- cy(.35,2.2,tr(0x8fa7ae,.35),k.scene,4.8,JY,0,'x');
- const dg=grp(k.scene,2.0,JY+.75,0),df=bx(.12,.8,.36,mt(0xe2492f,.5,.4),dg,0,-.4,0);
- const jt=cy(.08,1.0,tr(0x9fe6ff,.55),k.scene,1.8,JY,0,'x');
- const pp=pts(300,.07),cw=lin(0x9fe6ff);let t=0,ang=0;
- const upd=dt=>{t+=dt;if(md===2){tm+=dt;dfl=Math.min(1,tm/.25);if(tm>.6)nd=Math.max(0,nd-dt*.12);if(Math.round(t*10)%3===0)ui()}else dfl=Math.max(0,dfl-dt*2);
-  dg.rotation.z=(1-dfl)*.9;const r=.04+.11*Math.sqrt(nd);ndl.position.x=2.25+(1-nd)*.15;jt.visible=nd>.02;jt.scale.set(r/.08,dfl>.5?.3:1,r/.08);jt.position.x=dfl>.5?2.15:1.8;
-  const sp=md===2&&nd<.05?Math.max(0,1-tm*.05):1;ang+=dt*3*sp;R.rotation.z=-ang;
-  let j=0;if(nd>.02)for(let i=0;i<300;i++){const f=((i*.618)+t*1.6)%1;let x,y,z;if(dfl>.5){x=2.3-f*1.4;y=JY-f*f*1.4;z=((i*.37)%1-.5)*.25}else if(f<.55){x=2.3-f/.55*2.2;y=JY+((i*.37)%1-.5)*r*1.4;z=((i*.53)%1-.5)*r*1.4}else{const g=(f-.55)/.45,s=i%2?1:-1;x=.1+g*.6;y=JY-.1-g*.4;z=s*(.18+g*.7)}pp.put(j++,x,y,z,cw)}
-  for(;j<300;j++)pp.put(j,0,-99,0,cw);pp.up()};
- k.start(upd);window.__pw={k,set(o){if('md'in o){md=o.md;if(md===2){tm=0;dfl=0}}if('nd'in o)nd=o.nd;ui()}}}
+ const V=[['全体',[1.45,-.2,0],12.5,[.35,.28,1.4],1.1],['ノズルとニードル弁',[2.75,-1.36,0],3.5,[.35,.6,1.2],1.05],['デフレクタ',[1.75,-1.2,0],3.6,[.45,.35,1.2],1.05],['バケット',[.1,-1.35,0],2.7,[1.15,.1,1],1.05]];
+ const LB=[['ランナ',()=>[-.5,.6,.12],[0]],['バケット',()=>[-.35,-1.36,.25],[0,3]],['ニードル弁',()=>[2.52,-1.3,.12],[1],()=>Math.round(nd*100)+'%'],['ノズル',()=>[3.3,-1.08,.2],[0,1]],['デフレクタ',()=>dfl>.5?[1.95,-1.25,.2]:[2.72,-.62,.2],[0,2],()=>dfl>.5?'噴流の前':'退避'],['噴流',()=>[1.1,-1.36,.1],[0,1,2]],['スプリッタ',()=>[.02,-1.42,.02],[3],null,1],['主軸',()=>[0,.1,.78],[0]]];
+ k=K3('pw','runner',V,LB);if(!k)return;
+ // 3Dは pl3.js。負荷遮断では、デフレクタが先に入り、ニードル弁があとからゆっくり閉じる
+ PL3(k,{get md(){return md},get nd(){return nd},get dfl(){return dfl},get tm(){return tm},step(dt,t){if(md===2){tm+=dt;dfl=Math.min(1,tm/.25);if(tm>.6)nd=Math.max(0,nd-dt*.12);if(Math.round(t*10)%3===0)ui()}else dfl=Math.max(0,dfl-dt*2)}});
+ window.__pw={k,set(o){if('md'in o){md=o.md;if(md===2){tm=0;dfl=0}}if('nd'in o)nd=o.nd;ui()}}}
 ui();let made=false;const go=()=>{if(!made&&cur==='runner'&&$('pw-st').clientWidth>50&&$('pw-st').clientHeight>50){made=true;make();k?.run()}};new ResizeObserver(go).observe($('pw-st'));const o=onShow.runner;onShow.runner=()=>{o?.();go();k?.run()}}

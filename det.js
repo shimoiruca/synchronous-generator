@@ -17,4 +17,7 @@ const fl=(p,q,r,g=W,m=zn)=>{const o=grp(g,...p);lat(re(r*.9,r*2,-r*.28,r*.28),m,
 const bolts=(r,y,n,s=.03,o=0,all=1,g=W,h=1.6)=>inst(CG(s,s*h),zn,ring(n,o).filter(a=>all||vis(a)).map(a=>[P(a,r,y)]),g);
 // 突極の磁極(+zを向く。底が原点): 鉄心、弧のついた磁極片、コイル
 const pole=(w,h,d,R,o={})=>{const half=o.half||w*.78/R,sg=sect(R-d*.24,R,half,h*.98);sg.translate(0,-h*.49,-R+d);return[[BG(w*.72,h*.96,d*.8).translate(0,0,d*.4),'lam'],[sg,'lam'],[BG(w*1.12,h*1.06,d*.12).translate(0,0,d*.14),'insu'],...range(0,3,3,i=>[BG(w*1.08,h*1.04,d*.115).translate(0,0,d*(.27+i*.14)),'cu'])]};
-return{T,D,PI,cap,P,vis,ring,BG,CG,CZ,CX,inst,cl,TB,tubeG,arc,sect,ext,helixG,seg,fl,bolts,pole,zn}}
+// フランシス水車のランナ(中心の高さy、入口の半径がおよそ0.585*q)
+const runner=(q,y,n,par,m,band,bm)=>{const cr=v=>[(.57-.4*Math.pow(v,.85))*q,y+(.13-.32*Math.pow(v,1.5))*q],bd=v=>[(.585-.14*Math.sin(v*H))*q,y+(-.13-.2*v)*q],g=grp(par);lat([[.05*q,y+.2*q],[.23*q,y+.2*q],[.23*q,y+.165*q],[.535*q,y+.165*q],[.574*q,y+.153*q],...range(0,1,16,cr),[.11*q,y-.27*q],[.016*q,y-.306*q],[.016*q,y+.2*q]],m,g);lat([...range(0,1,14,bd),...range(1,0,14,v=>[bd(v)[0]+.018*q,bd(v)[1]])],bm||m,g);
+ const pt=(u,v)=>{const c=cr(v),b=bd(v),f=.95*Math.pow(v,1.5)*(1-.2*u)-.2*Math.sin(v*2.4),r=c[0]+(b[0]-c[0])*u;return[r*Math.sin(-f),c[1]+(b[1]-c[1])*u,r*Math.cos(-f)]},X=a=>new T.Vector3(...a),e=.01;inst(REAL.foil(T,(u,v)=>{const a=X(pt(u,Math.min(1,v+e))).sub(X(pt(u,Math.max(0,v-e)))),b=X(pt(Math.min(1,u+e),v)).sub(X(pt(Math.max(0,u-e),v)));return[pt(u,v),a.cross(b).normalize().toArray(),.03*q]},8,18),m,ring(n).map(a=>[[0,0,0],a]),g);return g};
+return{runner,T,D,PI,cap,P,vis,ring,BG,CG,CZ,CX,inst,cl,TB,tubeG,arc,sect,ext,helixG,seg,fl,bolts,pole,zn}}

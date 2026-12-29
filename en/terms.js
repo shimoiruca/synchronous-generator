@@ -227,6 +227,8 @@ Economic load dispatch|EDC|fc-top|EDC; allocates output to follow the demand for
 Black start|black start|bs-top|Starting without outside power to restore the grid
 Ferranti effect|Ferranti|bs-top|Receiving-end voltage rise on a long unloaded line
 Buchholz relay|gas relay|tr-top|Detects transformer faults from gas and oil flow
+Conservator|oil expansion tank|tr-top|Tank above the transformer that takes up oil expansion
+Dehydrating breather|silica gel breather|tr-top|Dries the air entering the conservator
 Dissolved gas analysis|DGA|tr-top|Finds transformer problems from gases dissolved in oil
 Trash rake|trash rack cleaner|is-top|Machine that rakes debris off the trash rack
 Discharge warning|dam release warning|ds-top|Sirens and announcements downstream before a release

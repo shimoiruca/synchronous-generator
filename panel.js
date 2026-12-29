@@ -25,7 +25,7 @@ const q=()=>window.__s,ST=[
 ['「出力の設定(65P)」を80%まで上げる','並列しているので、回転は速くならず、出力が増えます。','u-p65',(s,u)=>s.cb&&u.p65>=75&&s.P>.7],
 ['「電圧の設定(90R)」を102%まで上げる','端子の電圧はわずかに上がるだけで、遅れの無効電力 Q が増えます。','u-v90',(s,u)=>s.cb&&u.v90>=102&&s.Q>.08]];
 let sel=null,st=-1,mark=null;const box=$('s-ex'),sv=$('plant'),NS='http://www.w3.org/2000/svg';
-const hint=()=>`<b>図の機器を押すと、意味が出ます。</b> 初めての方は、止まった状態から順に動かしてみてください。`;
+const hint=()=>`<b>図の機器や名札を押すと、意味が出ます。</b> 初めての方は、止まった状態から順に動かしてみてください。`;
 const put=h=>{if(box._h!==h)box.innerHTML=box._h=h};
 const render=()=>{for(const k in E)R[k].setAttribute('class','hz'+(k===sel?' on':''));if(mark){mark.classList.remove('gdh');mark=null}
  if(st>=0&&st<ST.length){const[a,b,t]=ST[st],e=E[t]?R[t]:$(t);mark=e.tagName==='INPUT'?e.closest('label'):e;mark.classList.add('gdh')}
@@ -33,10 +33,10 @@ const render=()=>{for(const k in E)R[k].setAttribute('class','hz'+(k===sel?' on'
  put((sel?`<div><b>${E[sel][0]}</b><br>${E[sel][2]}</div>`:st<0?`<div>${hint()}</div>`:'')+g+`<p><button type="button" id="s-gd">${st<0?'起動から並列まで練習する':'練習を終わる'}</button>${sel?'<button type="button" id="s-gx">説明を閉じる</button>':''}<a href="#nb-top">番号の意味を3Dで見る</a></p>`)};
 const R={};for(const k in E){const[x,y,w,h]=E[k][1],r=document.createElementNS(NS,'rect');for(const[a,b]of Object.entries({x,y,width:w,height:h,rx:6,tabindex:0,role:'button','aria-label':E[k][0]}))r.setAttribute(a,b);r.onclick=()=>{sel=sel===k?null:k;render()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}};sv.append(r);R[k]=r}
 box.onclick=e=>{if(e.target.id==='s-gd'){sel=null;if(st<0){st=0;q().stop0();q().msg('止まっている状態です。光っているボタンを押してください。')}else{st=-1}render()}else if(e.target.id==='s-gx'){sel=null;render()}};
-window.__pn=()=>{if(st<0||st>=ST.length)return;const{S,U}=q();let n=st;while(n<ST.length&&ST[n][3](S,U))n++;if(n!==st){st=n;render()}};
+window.__pnsel=k=>{sel=sel===k?null:k;render()};window.__pn=()=>{if(st<0||st>=ST.length)return;const{S,U}=q();let n=st;while(n<ST.length&&ST[n][3](S,U))n++;if(n!==st){st=n;render()}};
 $('s-reset').addEventListener('click',()=>{if(st>=0){st=-1;render()}});$('scen').addEventListener('click',()=>{if(st>=0){st=-1;render()}});
 render();
-$('sh-in').innerHTML=tex(`<div id="sh-a"><h2>運転盤の画面の見方</h2><p>「運転盤」の左の図は、<b>水が電気に変わる道</b>と、<b>それを調整する信号の道</b>を重ねたものです。</p><table><tbody><tr><th>太い線</th><td>力と電気の道。水圧管 → 水車 → 発電機 → 遮断器52 → 主変圧器 → 系統</td></tr><tr><th>赤い線</th><td>界磁の道。励磁用変圧器 → サイリスタブリッジ → 遮断器41 → 発電機の回転子</td></tr><tr><th>点線の矢印</th><td>信号。測った値と設定を調整器へ送り、調整器から指令を出す</td></tr></tbody></table>
+$('sh-in').innerHTML=tex(`<div id="sh-a"><h2>運転盤の画面の見方</h2><p>「運転盤」の左の図は、<b>水が電気に変わる道</b>と、<b>それを調整する信号の道</b>を重ねたものです。「3Dで見る」と「系統図で見る」で、同じ運転を2通りに見られます。</p><table><tbody><tr><th>太い線</th><td>力と電気の道。水圧管 → 水車 → 発電機 → 遮断器52 → 主変圧器 → 系統</td></tr><tr><th>赤い線</th><td>界磁の道。励磁用変圧器 → サイリスタブリッジ → 遮断器41 → 発電機の回転子</td></tr><tr><th>点線の矢印</th><td>信号。測った値と設定を調整器へ送り、調整器から指令を出す</td></tr><tr><th>橙と青</th><td>橙は「高い、上げる」、青は「低い、下げる」。変化のない所は緑か灰色。図の下の札は、左から右へ、原因から結果の順に並ぶ</td></tr></tbody></table>
 <h3>2つの輪に分けて見る</h3><table><thead><tr><th></th><th>速度と出力の輪</th><th>電圧の輪</th></tr></thead><tbody><tr><th>目標を決める</th><td>65P(出力の設定)</td><td>90R(電圧の設定)</td></tr><tr><th>測るもの</th><td>回転速度</td><td>端子の電圧</td></tr><tr><th>考える装置</th><td>調速機 GOV(65)</td><td>AVR(90)</td></tr><tr><th>動かすもの</th><td>ガイドベーン(水の量)</td><td>サイリスタの制御角(界磁電流)</td></tr><tr><th>並列中に変わるもの</th><td>有効電力 P</td><td>無効電力 Q</td></tr></tbody></table>
 <h3>「運転盤」の右のグラフ</h3><table><tbody><tr><th>周波数</th><td>回転の速さ。50 Hzから離れるほど、発電と負荷の釣り合いが崩れている</td></tr><tr><th>端子電圧 Vt と界磁電流 If</th><td>電圧が下がったとき、AVRが界磁電流を増やして戻す様子がわかる</td></tr><tr><th>有効電力 P と無効電力 Q</th><td>Pは仕事をする電力。Qは電圧を支える電力で、「遅れ」は系統へ送っている、「進み」は吸っている</td></tr><tr><th>開度と水圧</th><td>開度が動いた瞬間に、水圧が反対の向きに動く</td></tr></tbody></table></div>
 <div id="sh-b"><h2>操作すると、何が起こるか</h2><table><thead><tr><th>操作</th><th>系統に並列しているとき</th><th>単独運転のとき</th></tr></thead><tbody><tr><th>65Pを上げる</th><td>出力 P が増える。周波数は変わらない</td><td>周波数が上がる。出力は負荷で決まるので、ほとんど変わらない</td></tr><tr><th>90Rを上げる</th><td>遅れの無効電力 Q が増える。電圧は少しだけ上がる</td><td>電圧が上がる</td></tr><tr><th>41を切る</th><td>界磁を失うので、52も開いて切り離される</td><td>電圧が消え、送れなくなる</td></tr><tr><th>52を切る</th><td>負荷遮断。水の力が余り、回転が速くなる</td><td>同じく負荷がなくなり、回転が速くなる</td></tr></tbody></table>

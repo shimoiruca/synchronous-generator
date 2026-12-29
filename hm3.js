@@ -22,8 +22,8 @@ let k=null;const make=()=>{k=K3('h3','home',V,LB);if(!k)return;const{T,H,mt,tr,b
  // 殻に厚みを付ける: 外、内、切り口
  const shell=(f,r,th,m,mi,p,up,q0,q1,t0,t1,n)=>{const R=typeof r==='function'?r:()=>r;loft(f,cir(R),m,p,up,q0,q1,t0,t1,n);loft(f,cir(t=>R(t)-th),mi,p,up,q0,q1,t0,t1,n);for(const q of[q0,q1])loft(f,(t,u)=>{const v=R(t)-th*u;return[v*Math.cos(q*RAD),v*Math.sin(q*RAD)]},red,p,up,0,1/RAD,t0,t1,n,1)};
  // 地面と建屋。z=0で切った断面
- const D=3.2,ex=(pts,m,d=D,z=0,p=g)=>mesh(new T.ExtrudeGeometry(new T.Shape(pts.map(q=>new T.Vector2(...X(...q)))),{depth:d,bevelEnabled:false}),m,p,0,0,z-d);
- ex([[0,176],[96,176],[96,160],[120,160],[262,400],[262,620],[0,620]],[rock,gras]);ex([[262,386],[350,386],[350,470],[592,470],[592,386],[622,386],[622,346],[820,346],[820,620],[262,620]],[conc,concD],D,.015);
+ const D=3.2,ex=(pts,m,d=D,z=0,p=g,hl=[])=>{const s=new T.Shape(pts.map(q=>new T.Vector2(...X(...q))));s.holes=hl.map(q=>new T.Path(q.map(v=>new T.Vector2(...v))));return mesh(new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),m,p,0,0,z-d)};
+ ex([[0,176],[96,176],[96,160],[120,160],[262,400],[262,620],[0,620]],[rock,gras],D,0,g,[[[-6.95,1.3,.4],[-6.25,1.32,.48],[-5.8,1.36,.36]],[[-5.1,-1.2,.28],[-4.65,-1.18,.3]],[[-6.9,3.35,.12],[-6.3,3.3,.12],[-5.9,3.05,.12]]].map(p=>BURROW(k,p,0,mt(0x6b523b,0,1))));WILD(k,[{k:'den',s:1.05,x:-6.4,z:-.3,y:.9,a:'sleep'},{k:'anag',s:.62,x:-4.95,z:-.16,y:-1.47,a:'look'},{k:'mole',s:.4,x:-6.75,z:-.05,y:3.29,to:[-6.15,3.2],a:'dig'},{k:'kite',s:.55,x:-3.6,y:4.4,z:-1.2,to:[1.1,.9],a:'fly'}],()=>0);ex([[262,386],[350,386],[350,470],[592,470],[592,386],[622,386],[622,346],[820,346],[820,620],[262,620]],[conc,concD],D,.015);
  ex([[262,120],[318,120],[318,390],[262,390]],[conc,concD]);ex([[622,120],[660,120],[660,350],[622,350]],[conc,concD]);ex([[622,112],[820,112],[820,121],[622,121]],[conc,concD]);
  bx(9,5.5,.06,mt(0x55656b,0,.9),g,1.1,3.35,-D-.04);const win=mt(0xd8ecf5,0,.4,{emissive:lin(0x9cc8e0),emissiveIntensity:.35});for(const x of[3.6,4.6]){bx(.7,1,.04,win,g,x,3.6,-D+.01);bx(.03,1,.06,gry,g,x,3.6,-D+.02);bx(.7,.03,.06,gry,g,x,3.6,-D+.02)}
  // 斜面の木と手すり

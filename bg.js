@@ -6,7 +6,7 @@
 {n:'ガイド軸受',k:['gd'],t:'主軸のまわりにパッドを並べ、軸が横へ振れないように支えます。発電機の上と下、水車の上に置くことが多く、それぞれ<strong>上部ガイド軸受</strong>、<strong>下部ガイド軸受</strong>、<strong>水車ガイド軸受</strong>と呼びます。'},
 {n:'主軸封水装置',k:['seal'],t:'主軸が上カバーを貫く所から、水が発電機側へ漏れないように止めます。外から管で送ったきれいな水(<strong>封水</strong>)は、封水箱の中で軸のまわりを回り、リングとリングの間から軸に出て、リング(カーボンや樹脂)を冷やし、潤滑します。少し漏れた水は、排水管で抜きます。'},
 {n:'ブレーキとジャッキ',k:['brk'],t:'止めるときは、回転が定格の約3割まで下がってから、回転子の下面の<strong>制動環</strong>に、圧縮空気でブレーキのライニングを押し当てます。同じシリンダに高圧の油を送ると、回転子を少し持ち上げる<strong>ジャッキ</strong>になります。'}];
-let md=0,F=1.2,n=1,hp=0,k=null,C={},tb=0,brk=0,jk=0;
+let md=0,F=1.2,n=1,hp=0,k=null,tb=0,brk=0,jk=0;
 const st=()=>{const L=W+F,p=L/(NP*AP),h=(hp&&n<.15?25:0)+48*Math.sqrt(Math.max(n,.0001))*Math.sqrt(1.5/p),T=35+28*n*Math.sqrt(p/1.5)+(n<.15&&!hp?18*(1-n/.15):0);return{L,p,h,T}};
 $('bg-in').innerHTML=`<h1>軸受と主軸まわり</h1><p>回転部の重さと水の力を受ける軸受、水を止める封水装置、止めるときのブレーキを、主軸に沿って見ます。軸の振れを測って異常を見つけるしくみも扱います。</p><div id="bg-md" class="exm" role="group" aria-label="見る部分">${MD.map((m,i)=>`<button data-m="${i}">${m.n}</button>`).join('')}</div>
 <div class="v3"><div><div id="bg-st" class="exs"><svg id="bg-ln" aria-hidden="true"></svg><p id="bg-no" hidden style="padding:20px;color:#fff">このブラウザでは3D表示(WebGL)を使えません。説明と図は見られます。</p></div><div id="bg-vw" class="exv" role="group" aria-label="視点"></div></div>
@@ -40,45 +40,9 @@ function ui(){const M=MD[md],s=st();[...$('bg-md').children].forEach((b,i)=>b.se
 $('bg-md').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;md=+m;ui();if(k){k.lock=true;k.set([0,1,2,3,4][md])}};
 $('bg-f').oninput=e=>{F=+e.target.value;ui()};$('bg-n').oninput=e=>{n=+e.target.value/100;brk=0;ui()};$('bg-hp').onclick=()=>{hp=!hp;ui()};$('bg-j').onclick=()=>{jk=jk?0:1;if(jk){n=0;$('bg-n').value=0}ui()};
 $('bg-b').onclick=()=>{tb=1;if(n<.05)n=1;md=4;ui();k?.set(4)};
-function make(){
- const V=[['全体',[0,.6,0],14.2,[1,.3,1.5],1.1],['スラスト軸受',[0,3.05,0],4.2,[.7,.75,1.2],1.05],['ガイド軸受',[0,-1.2,0],4.5,[.8,.5,1.2],1.05],['主軸封水装置',[0,-2.05,0],3.6,[.8,.45,1.2],1.05],['ブレーキとジャッキ',[0,.75,0],6,[1,.35,1.2],1.05]];
- const LB=[['スラスト軸受',()=>[-1.3,3.05,.3],[0,1]],['スラストカラー(鏡板)',()=>[.9,3.15+jy(),.4],[1]],['パッド',()=>[.7,2.9,.5],[1],()=>`${NP}枚`],['油膜',()=>[-.5,2.99+jy()/2,.75],[1],()=>{const h=st().h;return h<3?'ほぼ0':Math.round(h)+' μm'}],['上部ガイド軸受',()=>[-.6,3.45,.2],[0,1],null,1],['下部ガイド軸受',()=>[-.7,.45,.3],[0,4],null,1],['水車ガイド軸受',()=>[-.75,-1.2,.3],[0,2]],['主軸封水装置',()=>[-.6,-2.05,.3],[0,3]],['封水(清水)',()=>[1.4,-1.75,.4],[3]],['封水が軸に出る所',()=>[.26*Math.sin(-.4),-2.0,.26*Math.cos(-.4)],[3]],['排水',()=>[-1.3,-2.35,.2],[3],null,1],['回転子',()=>[-2.1,1.7,.5],[0,4]],['ブレーキ',()=>[1.9,.75,.6],[0,4],()=>brk?'かけている':jk?'ジャッキ':'外れている'],['制動環',()=>[-1.9,.95,.6],[4],null,1],['ランナ',()=>[.9,-3.1,.4],[0],()=>'フランシス水車'],['主軸',()=>[.3,2.3,.3],[0],null,1],['荷重',()=>[0,4.6,0],[0,1],()=>st().L.toFixed(1)+' MN']];
- k=K3('bg','bearing',V,LB);if(!k)return;const{T,mt,tr,mesh,bx,cy,lat,re,grp,lin,pts}=k;
- const S0=40,SL=280,cap=mt(0xe2492f,.2,.55),M=(key,c,m,r)=>C[key]=mt(c,m,r);M('th',0xb87333,.7,.35);M('col',0xcfd8d8,.8,.25);M('gd',0xb87333,.7,.35);M('seal',0x22262a,.2,.8);M('brk',0xe2a23b,.4,.5);
- const R=grp(),sh=mt(0xcfd8d8,.65,.28),jy=()=>jk?.06*(Math.min(1,jt)):0;let jt=0;
- cy(.25,7.6,sh,R,0,.8,0);
- // ランナ(簡略)と上カバー
- {const sc=.72,Y0=-2.95,P=q=>q.map(([r,y])=>[r*sc,y*sc+Y0]),rm=mt(0xd6cdbd,.92,.27);lat(P([[.36,.66],[.66,.66],[.7,.44],[1.48,.44],[1.48,.3],[1.0,.28],[.66,.1],[.46,-.3],[.3,-.75],[.16,-.85],[.2,-.4],[.3,-.05],[.36,.3]]),rm,R);lat(P([[1.5,.2],[1.6,.2],[1.36,-.78],[1.26,-.78],[1.42,-.05]]),tr(0xb8b0a3,.4),R);
-  // 羽根13枚(クラウンとバンドの間のねじれた面)
-  const C0=[[1.48,.28],[.62,.06],[.36,-.55]],B0=[[1.5,.15],[1.42,-.35],[1.3,-.76]],nu=10,nv=4;for(let b=0;b<13;b++){const a0=b/13*Math.PI*2,v=[],ix=[];for(let i=0;i<=nu;i++){const u=i/nu,h=u<.5?u*2:(u-.5)*2,c=u<.5?[C0[0][0]+(C0[1][0]-C0[0][0])*h,C0[0][1]+(C0[1][1]-C0[0][1])*h]:[C0[1][0]+(C0[2][0]-C0[1][0])*h,C0[1][1]+(C0[2][1]-C0[1][1])*h],bb=[B0[0][0]+(B0[2][0]-B0[0][0])*u,B0[0][1]+(B0[2][1]-B0[0][1])*u],th=a0+u*.75;for(let j=0;j<=nv;j++){const w=j/nv,r=(c[0]+(bb[0]-c[0])*w)*sc,y=(c[1]+(bb[1]-c[1])*w)*sc+Y0,tt=th+w*.12;v.push(r*Math.sin(tt),y,r*Math.cos(tt))}}for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const q=i*(nv+1)+j;ix.push(q,q+nv+1,q+1,q+1,q+nv+1,q+nv+2)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();mesh(g,rm,R)}}lat(re(.3,1.9,-2.45,-2.3),tr(0x7d97a0,.4),k.scene,cap,S0,SL);
- // 主軸封水装置: 箱、リング、封水と排水の管
- lat([[.27,-2.3],[.55,-2.3],[.55,-1.85],[.27,-1.85]],mt(0x6f8590,.45,.45),k.scene,cap,S0,SL);for(let i=0;i<3;i++)lat(re(.25,.33,-2.22+i*.12,-2.15+i*.12),C.seal,k.scene,cap,S0,SL);
- const seg=(P,m)=>{for(let i=1;i<P.length;i++){const o=mesh(new T.BoxGeometry(1,.07,.07),m,k.scene);k.bar(o,P[i-1],P[i])}};const SW=[[1.6,-1.75,.3],[.6,-1.75,.3],[.45,-2.0,.2]],DR=[[-.45,-2.25,.2],[-1.4,-2.35,.2]];seg(SW,tr(0x2f8fd8,.35));seg(DR,tr(0x8fa7ae,.35));
- // 水車ガイド軸受
- lat([[.27,-1.4],[.75,-1.4],[.75,-1.0],[.27,-1.0]],tr(0x6f8590,.35),k.scene,cap,S0,SL);for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.2;if(a>S0*RAD&&a<(S0+SL)*RAD)bx(.06,.32,.2,C.gd,k.scene,.3*Math.sin(a),-1.2,.3*Math.cos(a)).rotation.y=a}
- // 発電機: 回転子、固定子、制動環、下部ブラケットとブレーキ、下部ガイド軸受
- const rot=grp(R);lat([[.25,1.0],[1.95,1.0],[1.95,2.4],[.25,2.4]],mt(0x8d9aa2,.5,.4),rot,cap,S0,SL);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;bx(.22,1.3,.06,mt(i%2?0xe2492f:0x2f8fd8,.4,.5),rot,1.97*Math.sin(a),1.7,1.97*Math.cos(a)).rotation.y=a}
- lat(re(1.6,1.95,.92,1.0),mt(0x9aa3aa,.85,.3),rot);lat(re(2.05,2.6,.95,2.45),tr(0x6f8590,.35),k.scene,cap,S0,SL);
- for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.4;const o=bx(2.4,.18,.25,tr(0x4d606b,.45),k.scene,1.2*Math.sin(a),.35,1.2*Math.cos(a));o.rotation.y=a+Math.PI/2}
- const BK=[];for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.2;cy(.12,.32,mt(0x4d606b,.5,.5),k.scene,1.78*Math.sin(a),.6,1.78*Math.cos(a));const p=cy(.13,.06,C.brk,k.scene,1.78*Math.sin(a),.8,1.78*Math.cos(a));BK.push(p)}
- lat([[.27,.3],[.7,.3],[.7,.62],[.27,.62]],tr(0x6f8590,.35),k.scene,cap,S0,SL);
- // 上部ブラケット、スラスト軸受(パッド、カラー)、上部ガイド軸受、油の槽
- for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.4;const o=bx(4.8,.16,.24,tr(0x4d606b,.3),k.scene,0,3.8,0);o.rotation.y=a}
- const col=grp(R);lat(re(.25,1.0,3.0,3.12),C.col,col,cap,S0,SL);lat(re(.25,.42,3.12,3.6),C.col,col);
- const film=lat(re(.4,.95,2.985,3.0),new T.MeshBasicMaterial({color:0xf2c94c,transparent:true,opacity:.8,side:T.DoubleSide}),k.scene);
- for(let i=0;i<NP;i++){const a=(i+.5)/NP*Math.PI*2,g=grp(k.scene);g.rotation.y=a;if(a<S0*RAD||a>(S0+SL)*RAD)continue;mesh(new T.CylinderGeometry(.95,.95,.13,8,1,false,-.32,.64),C.th,g,0,2.92,0).geometry.translate(0,0,0);bx(.16,.1,.16,mt(0x4d606b,.5,.5),g,0,2.81,.68)}
- lat([[1.05,2.7],[1.15,2.7],[1.15,3.55],[1.05,3.55]],tr(0x6f8590,.3),k.scene,cap,S0,SL);lat([[.43,2.7],[1.05,2.7],[1.05,2.75],[.43,2.75]],tr(0x6f8590,.3),k.scene);
- for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.2;if(a>S0*RAD&&a<(S0+SL)*RAD)bx(.06,.3,.18,C.gd,k.scene,.47*Math.sin(a),3.4,.47*Math.cos(a)).rotation.y=a}
- const oil=lat(re(.43,1.05,2.75,3.05),tr(0xf2c94c,.12),k.scene);
- const pp=pts(260,.1),cw=lin(0x56bccb),co=lin(0xf2c94c),cs=lin(0xffb35c);let t=0,ang=0;
- const along=(P,f)=>{const L=[];let tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(...P[i].map((v,j)=>v-P[i-1][j]));L.push(d);tot+=d}let x=f*tot;for(let i=0;i<L.length;i++){if(x<=L[i]){const u=x/L[i];return P[i].map((v,j)=>v+(P[i+1][j]-v)*u)}x-=L[i]}return P.at(-1)};
- const upd=dt=>{t+=dt;if(tb){n=Math.max(0,n-dt*(brk?.25:.08));if(n<.3&&n>0)brk=1;if(n<=0){tb=0;brk=0;n=0}$('bg-n').value=Math.round(n*100);if(Math.round(t*10)%3===0)ui()}
-  jt=jk?Math.min(1,jt+dt):Math.max(0,jt-dt);R.position.y=jy();ang+=dt*2.2*n;R.rotation.y=ang;
-  const s=st();film.material.color.copy(lin(s.h<3?0xe2492f:s.T>75?0xf28c28:0xf2c94c));film.scale.y=Math.max(.2,Math.min(2.5,s.h/40));
-  BK.forEach(o=>{o.position.y=brk||jk?.89+jy():.8;o.material.emissive?.copy(lin(brk?0x802010:0))});
-  let j=0;for(let i=0;i<26;i++){const p=along(SW,((i/26)+t*.4)%1);pp.put(j++,p[0],p[1],p[2],cw)}for(let i=0;i<8;i++){const p=along(DR,((i/8)+t*.3)%1);pp.put(j++,p[0],p[1],p[2],cw)}for(let i=0;i<24;i++){const f=((i*.37)+t*.35)%1,sg=i%2?1:-1,a=Math.atan2(.45,.2)+sg*f*Math.PI;pp.put(j++,.44*Math.sin(a),-2.0,.44*Math.cos(a),cw)}for(let i=0;i<24;i++){const a=(i%8)/8*Math.PI*2+.3,f=((i*.29)+t*.6)%1,r=.44-f*.18;pp.put(j++,r*Math.sin(a),-2.0,r*Math.cos(a),cw)}
-  if(n>.02||hp)for(let i=0;i<90;i++){const a=i*2.4+ang*(hp&&n<.15?.2:1),r=.45+((i*.37)%1)*.48;pp.put(j++,r*Math.sin(a),2.99+jy()/2,r*Math.cos(a),co)}
-  if(brk&&n>0)for(let i=0;i<40;i++){const a=(i%8)/8*Math.PI*2+.2,u=((i*.29+t*3)%1);pp.put(j++,1.78*Math.sin(a)+u*.3*Math.cos(a+ang),.92-u*.2,1.78*Math.cos(a)-u*.3*Math.sin(a+ang),cs)}
-  for(;j<260;j++)pp.put(j,0,-99,0,cw);pp.up();k.hot(C,MD[md].k)};
- k.start(upd);window.__bg={k,set(o){if('md'in o){md=o.md;k.set(md)}if('F'in o)F=o.F;if('n'in o)n=o.n;if('hp'in o)hp=o.hp;if('jk'in o)jk=o.jk;if('stop'in o)tb=1;ui()},st}}
+// 3Dは bg3.js。運転の状態だけを渡す
+function make(){const S={get n(){return n},get hp(){return hp},get brk(){return brk},get jk(){return jk},st,key:()=>MD[md].k,
+ // 停止の操作: 回転が3割まで下がったらブレーキをかける
+ step(dt,t){if(!tb)return;n=Math.max(0,n-dt*(brk?.25:.08));if(n<.3&&n>0)brk=1;if(n<=0){tb=0;brk=0;n=0}$('bg-n').value=Math.round(n*100);if(Math.round(t*10)%3===0)ui()}};
+ k=BG3(S);if(!k)return;window.__bg={k,set(o){if('md'in o){md=o.md;k.set(md)}if('F'in o)F=o.F;if('n'in o)n=o.n;if('hp'in o)hp=o.hp;if('jk'in o)jk=o.jk;if('stop'in o)tb=1;ui()},st}}
 ui();let made=false;const go=()=>{if(!made&&cur==='bearing'&&$('bg-st').clientWidth>50&&$('bg-st').clientHeight>50){made=true;make();k?.run()}};new ResizeObserver(go).observe($('bg-st'));const o=onShow.bearing;onShow.bearing=()=>{o?.();go();k?.run();orb();ui()};addEventListener('resize',()=>{if(cur==='bearing')orb()})}

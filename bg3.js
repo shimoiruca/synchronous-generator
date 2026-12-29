@@ -1,0 +1,84 @@
+// 「軸受と主軸まわり」の3D(日英で共通)。S:運転の状態(bg.js)
+// 角度aは手前(+z)を0とし、上から見て反時計回り。80°〜330°を作り、右手前を切り開いて中を見せる
+function BG3(S){const L=(a,b)=>LANG==='en'?b:a,D=Math.PI/180,PI=Math.PI,NP=8;let jt=0;const jy=()=>S.jk||jt>0?.06*jt:0,st=S.st,oc=h=>h<3?L('ほぼ0','Almost 0'):Math.round(h)+' μm';
+const V=[[L('全体','Overall'),[0,.85,0],15.6,[1,.3,1.5],1.05],[L('スラスト軸受','Thrust bearing'),[0,3.08,0],4.6,[.75,.2,1.2],1.05],[L('ガイド軸受','Guide bearing'),[0,-1.2,0],4.1,[.8,.5,1.2],1.05],[L('主軸封水装置','Shaft seal'),[.05,-2.05,.1],3.1,[.75,.42,1.2],1.05],[L('ブレーキとジャッキ','Brakes and jacks'),[.1,.72,.2],5.8,[1,.02,1.3],1.05]];
+const P=(a,r,y)=>[r*Math.sin(a*D),y,r*Math.cos(a*D)];
+const LB=[[L('スラスト軸受','Thrust bearing'),()=>P(-31,1.28,3.1),[0]],[L('スラストカラー(鏡板)','Thrust collar (runner plate)'),()=>P(52,1.0,3.06+jy()),[1]],[L('パッド','Pads'),()=>P(35,.97,2.92),[1],()=>L(NP+'枚',''+NP)],[L('油膜','Oil film'),()=>P(5,.98,2.99+jy()/2),[1],()=>oc(st().h)],[L('支持ねじ','Support screws'),()=>P(12,.7,2.8),[1],null,1],[L('油槽と冷却管','Oil tub and cooling coils'),()=>P(-31,1.14,3.0),[1]],[L('上部ガイド軸受','Upper guide bearing'),()=>P(-30,.56,3.44),[0,1]],
+[L('上部ブラケット','Upper bracket'),()=>P(-38,1.9,2.86),[0],null,1],[L('下部ガイド軸受','Lower guide bearing'),()=>P(20,.38,.5),[0,4],null,1],[L('下部ブラケット','Lower bracket'),()=>P(22,1.4,.3),[4],null,1],[L('水車ガイド軸受','Turbine guide bearing'),()=>P(-25,.36,-1.2),[0,2]],[L('すき間を決めるねじ','Clearance screws'),()=>P(-30,.56,-1.12),[2],null,1],[L('変位センサ(X、Y)','Proximity probes (X, Y)'),()=>P(62,.36,-.72),[2]],[L('上カバー','Head cover'),()=>P(-31,1.6,-2.36),[0,2],null,1],
+[L('主軸封水装置','Shaft seal'),()=>P(-28,.55,-2.0),[0]],[L('シールリング(カーボン)','Seal rings (carbon)'),()=>P(-20,.36,-1.95),[3],()=>L('3段','3 rows')],[L('封水(清水)','Seal water (clean)'),()=>[.95,-1.94,.57],[3]],[L('封水が軸に出る所','Where seal water reaches the shaft'),()=>P(28,.27,-2.02),[3]],[L('排水','Drain'),()=>[-.24,-2.14,.82],[3]],[L('止水シール(停止中)','Standstill seal (when stopped)'),()=>P(5,.42,-2.2),[3],()=>S.n<.01?L('ふくらんでいる','Inflated'):L('しぼんでいる','Deflated')],
+[L('回転子','Rotor'),()=>P(4,1.97,1.45),[0,4]],[L('ブレーキ','Brakes'),()=>P(66,1.72,.74),[0,4],()=>S.brk?L('かけている','On'):S.jk?L('ジャッキ','Jacking'):L('外れている','Off')],[L('制動環','Brake ring'),()=>P(22,1.9,.96+jy()),[4]],[L('ランナ','Runner'),()=>[.75,-3.1,.7],[0],()=>L('フランシス水車','Francis turbine')],[L('軸継手','Shaft coupling'),()=>P(40,.5,-.32),[0,2],null,1],[L('主軸','Main shaft'),()=>P(40,.25,.0),[0],null,1],[L('荷重','Load'),()=>[.1,4.85,0],[0],()=>st().L.toFixed(1)+' MN']];
+const k=K3('bg','bearing',V,LB);if(!k)return null;
+const{T,mt,tr,mesh,bx,cy,lat,re,grp,lin,pts,rm,H,scene:W}=k,S0=80,SL=250,cap=mt(0xc93f2a,.05,.65),paint=rm('paint'),cast=rm('cast'),steel=rm('steel'),zn=rm('zinc'),brz=rm('bronze'),shf=rm('shaft'),gry=rm('gray'),cu=rm('cu'),lam=rm('lam'),insu=rm('insu'),sst=mt(0xd6cdbd,.92,.27),dark=mt(0x2a3237,.4,.5),wm=mt(0xd3d0c6,.75,.33),yel=mt(0xe0b02c,.2,.45);
+const C={th:rm('steel'),col:rm('shaft'),gd:rm('steel'),seal:mt(0x33383d,.25,.62),brk:mt(0xb9822e,.1,.7)};
+const vis=(a,g=2)=>{a=((a%360)+360)%360;return a>S0+g&&a<S0+SL-g},ring=(n,o=0)=>range(0,n-1,n-1,i=>(i+o)*360/n),BG=(w,h,d)=>new T.BoxGeometry(w,h,d),CG=(r,h,s=6)=>new T.CylinderGeometry(r,r,h,s);
+const inst=(g,m,l,par=W)=>{const o=new T.InstancedMesh(g,m,l.length),q=new T.Object3D();l.forEach(([p,a=0],i)=>{q.position.set(...p);q.rotation.set(0,a*D,0);q.updateMatrix();o.setMatrixAt(i,q.matrix)});o.frustumCulled=false;par.add(o);return o};
+const cl=(p,m,g=W)=>lat(p,m,g,cap,S0,SL),TB=(p,r,m,g=W,n=40,s=8)=>mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q=>new T.Vector3(...q)),false,'catmullrom',.12),n,r,s),m,g),arc=(r,y,a0,a1,t,m,g=W)=>TB(range(a0,a1,30,a=>P(a,r,y)),t,m,g,60,8);
+const sect=(r0,r1,half,h)=>{const s=new T.Shape();s.absarc(0,0,r1,-half,half,false);s.absarc(0,0,r0,half,-half,true);const g=new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:10});g.rotateX(-H);g.rotateY(-H);return g};
+const R=grp();
+// ---- 主軸: 発電機の軸と水車の軸を、軸継手のボルトで結ぶ ----
+cy(.25,4.7,shf,R,0,2.05,0,'y',48);cy(.23,2.2,shf,R,0,-1.45,0,'y',48);lat([[.2,-.34],[.52,-.34],[.52,-.24],[.3,-.21],[.24,-.05],[.2,-.05]],shf,R);lat([[.2,-.36],[.52,-.36],[.52,-.46],[.3,-.49],[.22,-.66],[.2,-.66]],shf,R);inst(CG(.035,.34),zn,ring(14).map(a=>[P(a,.43,-.35)]),R);
+lat(re(.22,.29,-1.46,-.92),C.col,R);lat(re(.22,.262,-2.42,-1.72),sst,R);lat(re(.24,.31,.28,.78),C.col,R);
+// ---- 回転子: 腕、継鉄、16極の磁極、制動環 ----
+{const lz=rm('lamd');lat([[.25,.95],[.5,.95],[.5,1.1],[.42,1.2],[.42,2.2],[.5,2.3],[.5,2.45],[.25,2.45]],paint,R);inst(BG(.07,1.16,.96),paint,ring(8).map(a=>[P(a,.9,1.7),a]),R);for(const y of[1.12,2.28])inst(BG(.22,.05,.96),paint,ring(8).map(a=>[P(a,.9,y),a]),R);
+ lat(re(1.36,1.68,1.04,2.36),lz,R);inst(BG(.3,1.22,.2),lam,ring(16).map(a=>[P(a,1.78,1.7),a]),R);inst(BG(.42,1.34,.14),cu,ring(16).map(a=>[P(a,1.77,1.7),a]),R);inst(sect(1.87,1.97,.155,1.24),lam,ring(16).map(a=>[[0,1.08,0],a]),R);
+ for(const[o,c]of[[0,0xb0432c],[1,0x34709f]])inst(BG(.24,.24,.01),mt(c,.1,.5),range(0,7,7,i=>{const a=(i*2+o)*22.5;return[P(a,1.972,2.05),a]}),R);
+ for(const y of[1.02,2.38])lat(re(1.4,1.72,y-.015,y+.015),steel,R);inst(BG(.015,.13,.24),steel,ring(32).map(a=>[P(a,1.54,2.46),a+24]),R);
+ inst(sect(1.5,1.86,.178,.08),C.col,ring(16,.5).map(a=>[[0,.92,0],a]),R);inst(CG(.022,.05),zn,ring(32,.5).map(a=>[P(a,1.44,.99)]),R)}
+// ---- 固定子と枠。上部ブラケットの荷重は、枠を通って基礎へ伝わる ----
+cl(re(2.02,2.42,1.05,2.35),lam);inst(BG(.075,1.6,.09),insu,ring(60).filter(a=>vis(a)).map(a=>[P(a,2.035,1.7),a]));
+{const lp=s=>{const y=1.7+s*.78;return new T.TubeGeometry(new T.CatmullRomCurve3([P(0,2.05,y),P(1.5,2.07,y+s*.05),P(9,2.2,y+s*.2),P(17,2.3,y+s*.06),P(18,2.3,y)].map(q=>new T.Vector3(...q))),14,.034,6)};for(const s of[1,-1])inst(lp(s),insu,ring(60).filter(a=>vis(a)&&vis(a+18)).map(a=>[[0,0,0],a]))}
+for(const y of[1.0,2.4])cl(re(2.12,2.44,y-.045,y+.045),steel);cl(re(2.62,2.68,.42,2.66),paint);for(const y of[.45,1.15,1.7,2.25,2.63])cl(re(2.42,2.62,y-.022,y+.022),paint);cl(re(2.64,2.95,.42,.5),paint);inst(CG(.04,.1),zn,ring(24,.5).filter(a=>vis(a)).map(a=>[P(a,2.84,.54)]));
+// ---- 腕(H形鋼) ----
+const arms=(y,h,r0,r1,l)=>{const m=(r0+r1)/2,w=r1-r0;inst(BG(.05,h,w),paint,l.map(a=>[P(a,m,y),a]));for(const s of[-1,1])inst(BG(.26,.035,w),paint,l.map(a=>[P(a,m,y+s*h/2),a]));inst(BG(.24,h,.025),paint,l.flatMap(a=>[[P(a,r0+w*.35,y),a],[P(a,r0+w*.7,y),a]]))};
+arms(2.84,.3,1.3,2.66,ring(8,.5).filter(a=>vis(a,8)));inst(CG(.03,.09),zn,ring(8,.5).filter(a=>vis(a,8)).flatMap(a=>[-2,2].map(d=>[P(a+d,2.56,3.0)])));
+// ---- ガイド軸受: ホワイトメタルを張ったパッド、すき間を決めるねじ、支える輪 ----
+const guide=(y,rj,h,ro)=>{const l=ring(10,.5).filter(a=>vis(a,5));inst(sect(rj+.012,rj+.03,.27,h),wm,l.map(a=>[[0,y-h/2,0],a]));inst(sect(rj+.03,rj+.11,.27,h),C.gd,l.map(a=>[[0,y-h/2,0],a]));const sc=CG(.028,ro-rj-.1,10);sc.rotateX(H);inst(sc,zn,l.map(a=>[P(a,(rj+.11+ro)/2+.02,y),a]));const nt=CG(.055,.04);nt.rotateX(H);inst(nt,zn,l.flatMap(a=>[[P(a,ro-.03,y),a],[P(a,ro+.09,y),a]]));cl(re(ro,ro+.06,y-h/2-.02,y+h/2+.02),paint)};
+// ---- スラスト軸受: 油槽、パッド、支持ねじ、カラー、冷却管 ----
+cl([[.32,2.62],[1.3,2.62],[1.3,3.66],[1.23,3.66],[1.23,2.7],[.32,2.7]],paint);cl(re(.3,.33,2.62,3.27),steel);cl(re(.5,.94,2.7,2.76),cast);
+{const lp=ring(NP,.5).filter(a=>vis(a,10)||a<S0-22||a>S0+SL+20),show=ring(NP,.5);const a1=.325,pad=sect(.42,.97,a1,.1),wmt=sect(.42,.97,a1,.022);inst(pad,C.th,show.map(a=>[[0,2.865,0],a]));inst(wmt,wm,show.map(a=>[[0,2.965,0],a]));
+ inst(new T.SphereGeometry(.075,16,8),steel,show.map(a=>[P(a,.7,2.84)]));inst(CG(.06,.16,20),zn,show.map(a=>[P(a,.7,2.77)]));inst(CG(.105,.045),zn,show.map(a=>[P(a,.7,2.78)]));inst(BG(.09,.17,.05),cast,show.map(a=>[P(a,1.02,2.82),a]));
+ inst(CG(.05,.004,18),dark,show.map(a=>[P(a,.7,2.989)]));const hpT=mt(0xc06a32,.9,.35);C.hp=hpT;arc(1.06,2.75,0,359.9,.016,hpT);for(const a of show)TB([P(a+4,1.06,2.75),P(a+4,.98,2.8),P(a+3,.93,2.9)],.011,hpT,W,12,6);
+ const rt=mt(0x2f6fb0,.1,.5);for(const a of show.filter(a=>vis(a,4)))TB([P(a-6,.96,2.9),P(a-6,1.05,2.95),P(a-6,1.1,3.3),P(a-6,1.2,3.5)],.008,rt,W,16,5)}
+const film=lat(re(.43,.96,2.988,3.0),new T.MeshBasicMaterial({color:0xf2c94c,transparent:true,opacity:.8,side:T.DoubleSide}),W);
+// カラーは軸に焼きばめした推力頭の下に付き、軸と一緒に回る。右手前の一部を切って断面を見せる
+lat(re(.38,1.0,3.0,3.1),C.col,R);lat([[.38,3.1],[.98,3.1],[.96,3.17],[.56,3.23],[.47,3.3],[.47,3.64],[.25,3.64],[.25,3.32],[.38,3.32]],shf,R);lat(re(.25,.36,3.64,3.71),steel,R);inst(CG(.028,.05),zn,ring(16).map(a=>[P(a,.88,3.18)]),R);
+guide(3.44,.47,.26,.74);inst(BG(.05,.62,.1),paint,ring(5,.5).filter(a=>vis(a,8)).map(a=>[P(a,1.14,3.35),a]));cl(re(.8,1.23,3.28,3.32),paint);
+for(let i=0;i<5;i++)arc(1.15,2.8+i*.085,S0+2,S0+SL-2,.026,cu);for(const[a,y]of[[140,2.8],[152,3.14]]){const d=[Math.sin(a*D),0,Math.cos(a*D)];const o=lat(re(.05,.11,-.025,.025),zn,W);o.position.set(...P(a,1.36,y));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(...d));TB([P(a,1.16,y),P(a,1.7,y)],.045,gry,W,6,12)}
+cl(re(.42,1.32,3.66,3.7),steel);inst(CG(.026,.05),zn,ring(28).filter(a=>vis(a)).map(a=>[P(a,1.26,3.72)]));lat(re(.44,1.23,2.71,3.24),tr(0xe8a83a,.13),W,null,S0,SL);
+{const g=grp(W,...P(-31,1.35,3.12));g.rotation.y=-31*D;cy(.018,.42,tr(0xcfe6ec,.5),g,0,0,.03,'y',12);cy(.013,.24,mt(0xe8a83a,.1,.4),g,0,-.08,.03,'y',10);for(const y of[-.23,.23])bx(.06,.05,.1,zn,g,0,y,0)}
+// スリップリングとブラシ、荷重の矢印
+for(const y of[4.0,4.18]){lat(re(.25,.34,y-.045,y+.045),brz,R);inst(BG(.08,.08,.14),dark,[150,205,260].map(a=>[P(a,.42,y),a]))}inst(CG(.018,.62),steel,[150,205,260].map(a=>[P(a,.53,4.0)]));cl(re(.5,.56,3.7,3.74),steel);
+const ld=grp(W,0,4.45,0),am=mt(0xf2c94c,.1,.5);cy(.05,.5,am,ld,0,.5,0,'y',16);const ah=mesh(new T.ConeGeometry(.13,.26,20),am,ld,0,.16,0);ah.rotation.x=PI;
+// ---- 下部ブラケット、下部ガイド軸受、ブレーキ ----
+arms(.26,.24,.86,2.66,ring(8,.5));cl([[.34,.14],[.9,.14],[.9,.62],[.85,.62],[.85,.2],[.34,.2]],paint);cl(re(.34,.36,.2,.5),steel);guide(.5,.31,.26,.56);cl(re(.36,.92,.66,.69),steel);lat(re(.37,.85,.21,.46),tr(0xe8a83a,.13),W,null,S0,SL);
+const BA=ring(8,.5),BR=1.68,pis=inst(CG(.1,.2,24),shf,BA.map(a=>[P(a,BR,.66)])),lin1=inst(BG(.34,.05,.24),steel,BA.map(a=>[P(a,BR,.77),a])),lin2=inst(BG(.32,.045,.22),C.brk,BA.map(a=>[P(a,BR,.815),a]));
+{inst(CG(.17,.24,28),cast,BA.map(a=>[P(a,BR,.51)]));inst(CG(.2,.035,28),cast,BA.map(a=>[P(a,BR,.41)]));inst(CG(.19,.03,28),zn,BA.map(a=>[P(a,BR,.635)]));inst(CG(.018,.3),zn,BA.flatMap(a=>[-7,7].map(d=>[P(a+d,BR,.62)])));inst(BG(.07,.09,.07),yel,BA.map(a=>[P(a+9,BR+.06,.6),a]));
+ const air=mt(0x4a86b4,.3,.4),oil=mt(0xb8452e,.3,.4);arc(2.02,.47,0,359.9,.028,air);arc(1.36,.47,0,359.9,.022,oil);for(const a of BA){TB([P(a,2.02,.47),P(a,1.84,.47)],.02,air,W,4,8);TB([P(a,1.36,.47),P(a,1.52,.47)],.016,oil,W,4,8)}}
+// ---- 水車ガイド軸受: 上カバーの上の円すい形の台に載る ----
+cl([[1.02,-2.28],[1.2,-2.28],[1.2,-2.23],[1.06,-2.23],[.88,-1.56],[.88,-.98],[.94,-.98],[.94,-.93],[.82,-.93],[.82,-1.5],[.33,-1.5],[.33,-1.56],[.82,-1.56],[.99,-2.2]],paint);cl(re(.31,.34,-1.56,-1.14),steel);guide(-1.2,.29,.34,.56);cl(re(.34,.9,-.93,-.89),steel);inst(CG(.024,.05),zn,ring(20).filter(a=>vis(a)).map(a=>[P(a,.84,-.87)]));lat(re(.35,.82,-1.49,-1.12),tr(0xe8a83a,.14),W,null,S0,SL);inst(BG(.045,.22,.2),paint,ring(12,.5).filter(a=>vis(a,4)).map(a=>[P(a,.72,-1.39),a]));for(let i=0;i<3;i++)arc(.76,-1.44+i*.07,S0+2,S0+SL-2,.02,cu);inst(CG(.03,.06),zn,ring(24).filter(a=>vis(a)).map(a=>[P(a,1.14,-2.2)]));
+// 軸振れの変位センサ(90°ずらして2個)
+for(const a of[62,152]){const g=grp(W,...P(a,.44,-.72));g.rotation.y=a*D;cy(.026,.26,zn,g,0,0,0,'z',14);cy(.018,.03,dark,g,0,0,-.14,'z',12);bx(.1,.06,.05,yel,g,0,0,.05);bx(.05,.2,.05,steel,g,0,-.1,.05);TB([[0,0,.13],[0,.03,.3],[.05,-.1,.42]],.01,dark,g,12,6)}
+// ---- 上カバーとランナ ----
+cl([[.3,-2.28],[1.95,-2.28],[1.95,-2.44],[1.25,-2.44],[1.2,-2.52],[.5,-2.52],[.46,-2.42],[.3,-2.42]],paint);{const g=new T.ExtrudeGeometry(new T.Shape([[1.2,-2.28],[1.9,-2.28],[1.9,-2.2],[1.26,-1.98],[1.2,-1.98]].map(p=>new T.Vector2(...p))),{depth:.04,bevelEnabled:false});g.translate(0,0,-.02);inst(g,paint,ring(20,.5).filter(a=>vis(a)).map(a=>[[0,0,0],a-90]))}inst(CG(.035,.08),zn,ring(36).filter(a=>vis(a)).map(a=>[P(a,1.86,-2.25)]));
+{const ty=-2.95,q=1.83,cr=v=>[(.57-.4*Math.pow(v,.85))*q,ty+(.13-.32*Math.pow(v,1.5))*q],bd=v=>[(.585-.14*Math.sin(v*H))*q,ty+(-.13-.2*v)*q];lat([[.1,ty+.36],[.42,ty+.36],[.42,ty+.3],[.98,ty+.3],[1.05,ty+.28],...range(0,1,16,cr),[.2,ty-.5],[.03,ty-.56],[.03,ty+.36]],sst,R);inst(CG(.03,.05),zn,ring(12).map(a=>[P(a,.34,ty+.38)]),R);lat([...range(0,1,14,bd),...range(1,0,14,v=>[bd(v)[0]+.03,bd(v)[1]])],tr(0xd6cdbd,.35),R);
+ const pt=(u,v)=>{const c=cr(v),b=bd(v),f=.95*Math.pow(v,1.5)*(1-.2*u)-.2*Math.sin(v*2.4),r=c[0]+(b[0]-c[0])*u;return[r*Math.sin(-f),c[1]+(b[1]-c[1])*u,r*Math.cos(-f)]},X=a=>new T.Vector3(...a),g=REAL.foil(T,(u,v)=>{const e=.01,a=X(pt(u,Math.min(1,v+e))).sub(X(pt(u,Math.max(0,v-e)))),b=X(pt(Math.min(1,u+e),v)).sub(X(pt(Math.max(0,u-e),v)));return[pt(u,v),a.cross(b).normalize().toArray(),.055]},8,20);inst(g,sst,ring(13).map(a=>[[0,0,0],a]),R)}
+// ---- 主軸封水装置: 3段のカーボンリング(割りリングをばねで締める)、封水を配る輪、止水シール ----
+cl([[.3,-2.28],[.66,-2.28],[.66,-2.22],[.52,-2.22],[.52,-1.8],[.6,-1.8],[.6,-1.74],[.3,-1.74],[.3,-1.8],[.46,-1.8],[.46,-2.1],[.3,-2.1],[.3,-2.13],[.46,-2.13],[.46,-2.25],[.3,-2.25]],gry);
+for(const y of[-1.86,-1.94,-2.065]){inst(sect(.266,.4,.25,.052),C.seal,ring(12,.5).filter(a=>vis(a)).map(a=>[[0,y-.026,0],a]));arc(.41,y,S0+1,S0+SL-1,.011,brz)}for(const y of[-1.9,-1.98])cl(re(.31,.46,y-.008,y+.008),steel);cl([[.31,-2.04],[.46,-2.04],[.46,-1.99],[.31,-1.99],[.31,-2.0],[.42,-2.0],[.42,-2.03],[.31,-2.03]],brz);
+const infl=cl([[.3,-2.24],[.45,-2.24],[.45,-2.15],[.3,-2.15],[.3,-2.17],[.42,-2.17],[.42,-2.22],[.3,-2.22]],mt(0x1b1e21,0,.7));inst(CG(.026,.05),zn,ring(16).filter(a=>vis(a)).map(a=>[P(a,.56,-1.715)]));inst(CG(.026,.05),zn,ring(16).filter(a=>vis(a)).map(a=>[P(a,.6,-2.2)]));
+const SW=[[1.75,-1.93,1.05],[1.0,-1.93,.6],[.7,-2.0,.42],[.42,-2.015,.25]],DR=[[-.1,-2.12,.5],[-.3,-2.15,.95],[-.5,-2.18,1.5]];
+{const pg=tr(0xa9cfe0,.36),seg=(p,r,m)=>{for(let i=1;i<p.length;i++){const A=new T.Vector3(...p[i-1]),B=new T.Vector3(...p[i]),o=mesh(CG(r,A.distanceTo(B),18),m,W);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize())}},fl=(p,q,r)=>{const o=lat(re(r*.95,r*1.9,-.016,.016),zn,W);o.position.set(...p);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(...q).sub(new T.Vector3(...p)).normalize())};seg(SW,.04,pg);seg(DR,.05,tr(0x8fa7ae,.36));fl([1.3,-1.93,.78],SW[1],.04);fl([.62,-2.004,.37],SW[2],.04);fl([-.2,-2.135,.72],DR[2],.05);const v=grp(W,1.5,-1.93,.9);v.rotation.y=-.54;cy(.065,.12,brz,v,0,0,0,'x',18);cy(.012,.12,shf,v,0,.1,0);cy(.06,.015,mt(0xc0402c,.2,.4),v,0,.17,0,'y',20)}
+
+// ---- 動き ----
+const NQ=360,pp=pts(NQ,.085),cw=lin(0x56bccb),co=lin(0xf2c94c),cs=lin(0xffb35c),chp=lin(0xff8a4a);let t=0,ang=0,py=null;const q=new T.Object3D();
+const along=(p,f)=>{const l=[];let tot=0;for(let i=1;i<p.length;i++){const d=Math.hypot(...p[i].map((v,j)=>v-p[i-1][j]));l.push(d);tot+=d}let x=f*tot;for(let i=0;i<l.length;i++){if(x<=l[i])return p[i].map((v,j)=>v+(p[i+1][j]-v)*x/l[i]);x-=l[i]}return p.at(-1)},lift=(o,y,rot)=>{BA.forEach((a,i)=>{q.position.set(...P(a,BR,y));q.rotation.set(0,rot?a*D:0,0);q.updateMatrix();o.setMatrixAt(i,q.matrix)});o.instanceMatrix.needsUpdate=true};
+k.start(dt=>{t+=dt;S.step(dt,t);const n=S.n,hp=S.hp,brk=S.brk,s=st();jt=S.jk?Math.min(1,jt+dt):Math.max(0,jt-dt);const j0=.06*jt;R.position.y=j0;ang+=dt*2.2*n;R.rotation.y=ang;
+ film.material.color.copy(lin(s.h<3?0xe2492f:s.T>75?0xf28c28:0xf2c94c));const lh=.012*Math.max(.25,Math.min(1.6,s.h/40));film.scale.y=lh/.012;film.position.y=2.988*(1-film.scale.y);
+ const up=(brk?.082:S.jk?.082+j0:0);if(py===null||Math.abs(py-up)>1e-4){py=py===null?up:py+(up-py)*Math.min(1,(dt||1)*6);lift(pis,.66+py);lift(lin1,.77+py,1);lift(lin2,.815+py,1)}
+ const z=.7+s.L*.12;ld.scale.set(1,z,1);ah.scale.y=1/z;infl.scale.set(n<.01?.985:1,1,n<.01?.985:1);
+ let j=0;const put=(p,c)=>{if(j<NQ)pp.put(j++,p[0],p[1],p[2],c)};
+ for(let i=0;i<22;i++)put(along(SW,((i/22)+t*.35)%1),cw);for(let i=0;i<30;i++){const f=((i*.37)+t*.3)%1;put(P(59+(i%2?1:-1)*f*180,.44,-2.015),cw)}for(let i=0;i<40;i++){const f=((i*.29)+t*.55)%1;put(P((i%10)*36+18,.44-f*.17,-2.015),cw)}for(let i=0;i<24;i++){const f=((i*.31)+t*.35)%1;put(P((i%12)*30+6,.275,-2.015+(i%2?f*.2:-f*.2)),cw)}for(let i=0;i<10;i++)put(along(DR,((i/10)+t*.28)%1),cw);
+ if(n>.02||hp)for(let i=0;i<90;i++){const a=i*137.5+ang/D*(hp&&n<.15?.2:.5),r=.45+((i*.37)%1)*.5;put(P(a,r,2.995+j0/2),co)}
+ if(hp)for(let i=0;i<40;i++){const f=((i*.27)+t*.9)%1,a=(i%8+.5)*45;put(f<.5?P(a+3,.98-f*.3,2.8+f*.2):P(a+(i-20)*.6*(f-.5),.7+((i*.41)%1-.5)*.5*(f-.5)*2,2.995),chp)}
+ if(brk&&n>0)for(let i=0;i<48;i++){const a=(i%8+.5)*45,u=(i*.29+t*3)%1;put([P(a,BR,0)[0]+u*.35*Math.cos(a*D),.92-u*.22,P(a,BR,0)[2]-u*.35*Math.sin(a*D)],cs)}
+ for(;j<NQ;j++)pp.put(j,0,-99,0,cw);pp.up();k.hot(C,S.key().filter(x=>x!=='seal').concat(hp?['hp']:[]))});return k}

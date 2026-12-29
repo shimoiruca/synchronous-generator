@@ -15,29 +15,12 @@ function ui(){[...$('tr-md').children].forEach((b,i)=>b.setAttribute('aria-press
  $('tr-r').innerHTML=md===0?[['Alarm (gas collection)',alarm()?'On':'None'],['Trip (oil surge)',trip()?'Operated':'None']].map(([p,q])=>`<div>${p}<b>${q}</b></div>`).join(''):md===1?[['Internal coolant circulation',cl<2?'Natural (temperature difference)':'pump'],['External coolant',cl<3?'Air':'water'],['Fans',cl===1||cl===2?'Operation':'None'],['Oil pump',cl>=2?'Operation':'None']].map(([p,q])=>`<div>${p}<b>${q}</b></div>`).join(''):'<div>View <b>Tank see-through</b></div>'}
 $('tr-md').onclick=e=>{const m=e.target.dataset.m;if(m===undefined)return;md=+m;t=still?6:0;ST();if(k){k.lock=true;k.set([1,2,3][md])}};
 $('tr-s').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;if(md===0)s=+i;else cl=+i;t=still?6:0;ui();if(still&&k){pose(0);k.snap()}};
-let pose=()=>{};
-function make(){const V=[['Overall',[.4,2.2,0],11.5,[-.75,.45,1],1.2],['Buchholz relay',[1,3.62,-.98],2.2,[.25,.3,-1],1.1],['Cooler',[2.3,1.6,0],6.8,[1,.35,.7],1.15],['Inside',[0,1.6,0],7.6,[-.4,.3,1],1.15]];
+let ukey='',pose=()=>{},UF={position:{y:.08}};
+function make(){const V=[['Overall',[.4,2.2,0],11.5,[-.75,.42,1],1.2],['Buchholz relay',[1,3.62,-.98],2.2,[.25,.3,-1],1.1],['Cooler',[2.3,1.6,0],6.8,[1,.35,.7],1.15],['Inside',[0,1.6,0],7.6,[-.4,.3,1],1.15]];
  const LB=[['HV bushings',()=>[0,4.7,-.2],[0]],['LV bushings',()=>[1,3.8,.6],[0]],['Conservator',()=>[-.8,4.95,-1.05],[0,1]],['Buchholz relay',()=>[1,3.72,-.98],[0,1],()=>md===0?trip()?'Trip':alarm()?'Alarm':'Normal':''],['Upper float (alarm)',()=>[.95,3.62+UF.position.y,-.98],[1]],['Lower baffle (trip)',()=>[1.1,3.64,-.98],[1]],['Gas',()=>[.95,3.8,-.98],[1],()=>gas()>.05?'':null],
-  ['Breather',()=>[-2.2,2.1,-1.05],[0]],['Radiators',()=>[2.75,1.5,.75],[0,2],()=>md!==1||cl<3?'':null],['Fans',()=>[3.5,2.0,0],[0,2],()=>md===1&&(cl===1||cl===2)?'Operation':null],['Oil pump',()=>[2.4,.2,1.1],[0,2],()=>md===1&&cl>=2?'Operation':null],['Water cooler',()=>[2.6,1.2,.8],[0,2],()=>md===1&&cl===3?'':null],['Pressure relief device',()=>[-1.3,3.35,.3],[0]],['Core',()=>[0,2.75,0],[3]],['LV winding (inner)',()=>[-1.2,1.5,.5],[3]],['HV winding (outer)',()=>[1.2,1.2,.8],[3]],['Oil thermometer',()=>[-2.05,2.2,.6],[0,3]]];
- k=K3('tr','yard',V,LB);if(!k)return;const{T,mt,tr,mesh,bx,cy,grp,H,lin}=k;
- const M={tk:mt(0x7f9496,.4,.5),sh:mt(0x6f8486,.4,.5),tank:mt(0x7f9496,.4,.5),cov:mt(0x6f8486,.4,.5),por:mt(0x8c4a2e,.1,.35),cap:mt(0xc8d0d0,.8,.25),bus:mt(0xb8c2c4,.7,.3),core:mt(0x5b6a70,.5,.45),lv:mt(0xc8743a,.55,.4),hv:mt(0xa86a3a,.35,.5),ins:mt(0xd8c890,.05,.7),rad:mt(0x8fa3a5,.35,.5),fan:mt(0x3a4a50,.3,.5),pump:mt(0x3f6f9e,.3,.45),wat:mt(0x3d8fd6,.2,.4),sil:mt(0x6a7fd8,.1,.5),red:mt(0xd94a2a,.2,.4),win:tr(0xcfe8ee,.25),glass:tr(0xa8c8d0,.18)};
- const shell=grp();const tk=bx(4,3,2.2,M.tk,shell,0,1.5,0);bx(4.2,.12,2.4,M.sh,shell,0,3.06,0);for(const x of[-1.5,-.5,.5,1.5])for(const z of[-1.13,1.13])bx(.12,2.6,.06,M.sh,shell,x,1.5,z);bx(4.2,.12,2.4,M.sh,shell,0,.06,0);
- const ghost=[M.tk,M.sh];let ukey='';
- const inner=grp();for(const x of[-1.2,0,1.2]){bx(.46,2.3,.46,M.core,inner,x,1.55,0);const lv=mesh(new T.CylinderGeometry(.5,.5,1.8,32,1,true),M.lv,inner,x,1.55,0);mesh(new T.CylinderGeometry(.56,.56,1.8,32,1,true),M.ins,inner,x,1.55,0);const hv=mesh(new T.CylinderGeometry(.7,.7,1.9,36,1,true),M.hv,inner,x,1.55,0);for(const y of[.6,2.5])mesh(new T.RingGeometry(.3,.7,36),M.hv,inner,x,y,0).rotation.x=-H}
- for(const y of[.28,2.85])bx(3.0,.4,.46,M.core,inner,0,y,0);
- const bush=(x,y,z,h,r,n)=>{cy(r,h,M.por,k.scene,x,y+h/2,z);for(let i=0;i<n;i++)cy(r+.1,.04,M.por,k.scene,x,y+.15+i*(h-.3)/(n-1),z);cy(r*.6,.14,M.cap,k.scene,x,y+h+.07,z)};
- for(const x of[-1.2,0,1.2])bush(x,3.12,-.2,1.5,.13,9);for(const x of[-1,0,1]){bush(x,3.12,.6,.55,.16,3);const d=cy(.24,1.6,M.bus,k.scene,x,3.9,1.4,'z')}bush(1.75,3.12,.6,.45,.1,3);
- cy(.42,2.4,M.tank,k.scene,-.4,4.55,-1.05,'x');for(const x of[-1.4,.6])bx(.12,1.05,.12,M.cov,k.scene,x,3.6,-1.05);for(const x of[-1.6,.8]){const e=mesh(new T.SphereGeometry(.42,24,12,0,Math.PI*2,0,H),M.tank,k.scene,x,4.55,-1.05);e.rotation.z=x<0?H:-H;e.scale.y=.35}
- const pipe=(pts,r,m)=>{const c=new T.CurvePath();for(let i=1;i<pts.length;i++)c.add(new T.LineCurve3(new T.Vector3(...pts[i-1]),new T.Vector3(...pts[i])));return mesh(new T.TubeGeometry(c,pts.length*6,r,10),m,k.scene)};
- const PIPE=[[1.4,3.1,-.98],[1.4,3.58,-.98],[.55,3.66,-.98],[.45,3.66,-.98],[.45,4.2,-1.0]];pipe(PIPE,.07,M.cov);
- const RL=grp(k.scene,1.0,3.62,-.98);bx(.44,.32,.3,M.glass,RL,0,0,0);for(const x of[-.24,.24])cy(.12,.04,M.cov,RL,x,0,0,'x');bx(.2,.05,.2,M.cov,RL,0,.19,0);cy(.03,.12,M.red,RL,.06,.27,0);
- const GS=bx(.42,.01,.28,mt(0xf2fbff,.05,.3,{transparent:true,opacity:.75}),RL,0,.15,0),UF=mesh(new T.SphereGeometry(.05,16,12),M.cap,RL,-.05,.08,0),FL=grp(RL,.1,.13,0);bx(.02,.22,.18,M.red,FL,0,-.11,0);
- pipe([[-1.6,4.55,-1.05],[-2.2,4.55,-1.05],[-2.2,2.45,-1.05]],.04,M.cov);cy(.12,.5,M.sil,k.scene,-2.2,2.15,-1.05);
- cy(.16,.14,M.cov,k.scene,-1.3,3.19,.3);mesh(new T.SphereGeometry(.15,18,10,0,Math.PI*2,0,H),M.red,k.scene,-1.3,3.26,.3);{const g=cy(.16,.05,M.cap,k.scene,-2.03,2.2,.6,'x');}
- const rad=grp();for(let i=0;i<6;i++)bx(1.0,2.2,.05,M.rad,rad,2.75,1.5,-.75+i*.3);for(const y of[2.7,.35]){cy(.09,1.85,M.rad,rad,2.35,y,0,'z');cy(.08,.32,M.rad,rad,2.13,y,0,'x')}
- const fans=grp(),BL=[];for(const y of[1,2]){const f=grp(fans,3.45,y,0);cy(.42,.12,M.fan,f,0,0,0,'x');const b=grp(f);for(let i=0;i<5;i++){const q=bx(.03,.36,.1,M.cap,b,.07,0,0);q.position.y=0;q.geometry.translate(0,.18,0);q.rotation.x=i*2*Math.PI/5}BL.push(b)}
- const pmp=grp(k.scene,2.4,.2,1.05);bx(.32,.26,.3,M.pump,pmp,0,0,0);cy(.11,.32,M.pump,pmp,.25,0,0,'x');
- const wc=grp();cy(.34,1.4,M.tank,wc,2.6,1.2,.1,'z');wc.add(pipe([[2.0,2.7,-.4],[2.6,2.7,-.4],[2.6,1.54,-.4]],.07,M.cov));wc.add(pipe([[2.6,.86,.6],[2.6,.35,.6],[2.0,.35,.6]],.07,M.cov));wc.add(pipe([[2.6,1.2,.85],[3.6,1.2,.85]],.06,M.wat));wc.add(pipe([[2.6,1.2,-.65],[3.6,1.2,-.65]],.06,M.wat));
+  ['Breather',()=>[-2.2,2.1,-1.05],[0]],['Radiators',()=>[2.75,1.5,.75],[0,2],()=>md!==1||cl<3?'':null],['Fans',()=>[3.5,2.0,0],[0,2],()=>md===1&&(cl===1||cl===2)?'Operation':null],['Oil pump',()=>[2.75,.4,1.05],[0,2],()=>md===1&&cl>=2?'Operation':null],['Water cooler',()=>[2.6,1.2,.8],[0,2],()=>md===1&&cl===3?'':null],['Pressure relief device',()=>[-1.3,3.35,.3],[0]],['Core',()=>[0,1.55,.2],[3]],['LV winding (inner)',()=>[-1.42,1.5,.24],[3]],['HV winding (outer)',()=>[1.55,1.2,.42],[3]],['Oil thermometer',()=>[-2.13,2.2,.6],[0,3]]];
+ k=K3('tr','yard',V,LB);if(!k)return;const{lin}=k,{UF:uf,FL,GS,OB,rad,fans,BL,pmp,wc}=TR3(k); // 3Dは tr3.js
+ UF=uf;
  const N=520,P=k.pts(N,.13),hot=lin(0xff7a3a),cold=lin(0x3aa0ff),wh=lin(0xffffff),am=lin(0xffc23a),wb=lin(0x6fc3ff);
  const seg=pts=>{const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(...pts[i].map((v,j)=>v-pts[i-1][j])));return{pts,L,T:L.at(-1),at(u){const e=((u%1)+1)%1*this.T;let i=1;while(i<pts.length-1&&L[i]<e)i++;const f=(e-L[i-1])/(L[i]-L[i-1]||1),a=pts[i-1],b=pts[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}}};
  const LOOP=[-.75,-.45,-.15,.15,.45,.75].map(z=>seg([[1.2,.6,z*.6],[1.2,2.7,z*.6],[1.8,2.85,z*.6],[2.35,2.7,z],[2.75,2.55,z],[2.75,.5,z],[2.35,.35,z],[1.8,.35,z*.6],[1.2,.6,z*.6]]));
@@ -45,9 +28,9 @@ function make(){const V=[['Overall',[.4,2.2,0],11.5,[-.75,.45,1],1.2],['Buchholz
  const INS=[-1.2,0,1.2].flatMap(x=>[-.35,.35].map(z=>seg([[x+.6,.5,z],[x+.6,2.7,z],[x,2.95,z],[x-.6,2.7,z],[x-.6,.5,z],[x,.4,z],[x+.6,.5,z]])));
  const GASP=seg([[.62,1.7,.2],[.62,2.95,.2],[1.4,2.98,-.9],[1.4,3.58,-.98],[1.0,3.64,-.98]]),SUR=seg([[1.4,3.0,-.98],[1.4,3.58,-.98],[.55,3.66,-.98],[.45,3.66,-.98],[.45,4.2,-1]]),WAT=[seg([[3.6,1.2,.85],[2.6,1.2,.85],[2.6,1.2,-.65],[3.6,1.2,-.65]])];
  let ph=0;
- pose=dt=>{t+=dt;ph+=dt;const g=gas();shell.children.forEach(o=>{o.visible=true});{const op=md===2?.16:.38;for(const m of ghost)if(m.opacity!==op){m.transparent=true;m.opacity=op;m.depthWrite=false;m.needsUpdate=true}}inner.visible=true;
+ pose=dt=>{t+=dt;ph+=dt;const g=gas();
   rad.visible=cl<3||md!==1;fans.visible=md===1&&(cl===1||cl===2);pmp.visible=md===1&&cl>=2;wc.visible=md===1&&cl===3;if(md!==1){rad.visible=true;fans.visible=false;pmp.visible=false;wc.visible=false}
-  GS.scale.y=Math.max(.01,g*9);GS.position.y=.16-g*.045;UF.position.y=.08-(alarm()?.07:g*.06);FL.rotation.z=trip()?-1.1:0;
+  GS.scale.y=Math.max(.01,g*9);GS.position.y=.16-g*.045;OB.scale.y=1-g*.29;OB.position.y=-g*.045;UF.position.y=.08-(alarm()?.07:g*.06);FL.rotation.z=trip()?-1.1:0;
   for(const b of BL)b.rotation.x+=fans.visible?dt*18:0;
   let j=0;const put=(p,c)=>P.put(j++,p[0],p[1],p[2],c);
   if(md===1){const ls=cl===3?LOOPW:LOOP,sp=cl>=2?.32:.09,n=cl===3?60:40;ls.forEach((l,li)=>{for(let i=0;i<n;i++){const u=i/n+ph*sp*(1+li*.03),p=l.at(u),f=Math.max(0,Math.min(1,(p[1]-.4)/2.4));put(p,cold.clone().lerp(hot,(p[0]<1.9?f:f*.6+.0)*(p[0]>2.5?.45:1)))}});if(cl===3)for(let i=0;i<40;i++)put(WAT[0].at(i/40+ph*.25),wb)}

@@ -15,6 +15,10 @@ const K={conc:[`float a=rn(vRP*1.3)*.5+rn(vRP*4.7)*.3+rn(vRP*17.)*.2;float s=rn(
  tape:[`float t=(vRP.y+vRP.z+vRP.x*.3)*22.;diffuseColor.rgb*=.86+.2*rn(vRP*5.);diffuseColor.rgb*=1.-.3*smoothstep(.36,.5,abs(fract(t)-.5))*rk(t);`,`roughnessFactor*=.9+.25*rn(vRP*9.);`],
  lam:[`float t=vRP.y*46.;diffuseColor.rgb*=.8+.2*rn(vRP*4.);diffuseColor.rgb*=1.-.4*smoothstep(.34,.5,abs(fract(t)-.5))*rk(t);`,`roughnessFactor*=.9+.3*rn(vRP*8.);`]};
 K.metal=[`diffuseColor.rgb*=.9+.12*rn(vRP*4.)+.06*rn(vRP*38.);`,`roughnessFactor*=.85+.32*rn(vRP*6.);`];K.conc2=[K.conc[0].split('float jy')[0],''];
+// 地形: 草地(頂点の色に細かいむら)、岩の断面(ななめの地層と割れ目)、砂利
+K.grass=[`float ga=rn(vRP*2.1)*.45+rn(vRP*9.)*.35+rn(vRP*37.)*.2;diffuseColor.rgb*=.6+.8*ga;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,1.04,.78),smoothstep(.55,.8,rn(vRP*3.3+7.)));`,''];
+K.rock=[`vec3 rq=vRP+.5*vec3(rn(vRP*.9),rn(vRP*.9+5.),0.);float ry=rq.y+rq.x*.28;float rb=rn(vec3(ry*3.2,rq.x*.35,vRP.z*.5));float rg=rn(vRP*7.)*.6+rn(vRP*26.)*.4;float rc=1.-smoothstep(.0,.05,abs(fract(ry*1.7)-.5)*(.6+rn(vRP*4.)));float rv=1.-smoothstep(.0,.035,abs(rn(vRP*2.3)-.5));diffuseColor.rgb*=(.55+.55*rb)*(.72+.56*rg);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.34,.24,.15)*(.5+rg),smoothstep(.55,.75,rb)*.45);diffuseColor.rgb*=1.-.45*rc*rk(ry*1.7)-.14*rv;`,''];
+K.peb=[`float pa=rn(vRP*22.),pb=rn(vRP*51.),pc=rn(vRP*3.);diffuseColor.rgb*=.5+.7*pa*pb+.5*pc;`,''];
 for(const x of'yz')K['lam'+x]=K.lam.map(s=>s.replace('vRP.y*46.','vRP.'+x+'*20.').replace('1.-.4*','1.-.55*'));
 const mat=(m,k)=>{const[c,r]=K[k];m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRP=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+N).replace('#include <color_fragment>','#include <color_fragment>\nif(opacity>.5){'+c+'}').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(opacity>.5){'+r+'}')};m.customProgramCacheKey=()=>'real-'+k;return m};
 // 影は動くたびに計算せず、needを呼んだときだけ作り直す(軽くするため)

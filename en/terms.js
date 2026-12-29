@@ -160,7 +160,9 @@ Adjusting shims|adjusting shims collar|gd-top|Stacked under a collar to set the 
 Contact gap|contact gap vane closing|gd-top|Between vanes when closed
 Facing plate|facing plate wear plate|gd-top|Plate facing the vane ends
 Squeeze|squeeze servomotor closing|gd-top|Servomotor pushes on after full closing
-Inter-blade vortex|inter-blade vortex part load|rd-top|Vortex between blades at part load
+Inter-blade vortex|inter-blade vortex part load|iv-top|Vortex between blades at part load
+Dead-water region|dead water stagnant separation region|iv-top|Water that hardly moves inside separated flow
+Splitter blade|splitter blade runner|iv-top|Short blade added on the inlet side
 Balance hole outlet erosion|balance hole outlet cavitation erosion|rd-top|Around the holes under the crown
 Pumped storage|pumped storage hydro|pt-top|Stores power between two ponds
 Pump-turbine|pump-turbine reversible|pt-top|Works as turbine and pump

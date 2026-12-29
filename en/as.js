@@ -14,6 +14,7 @@
 ['lr-top','Load rejection test','Simplified formula for water hammer; speed from the acceleration time constant','Waterway length 400 m, velocity 3.5 m/s, head 100 m, time constant 8 s','Changes in turbine characteristics'],
 ['t-inertia','Flywheel effect','Finds the inertia constant from the rotational energy','100 MVA, 300 min⁻¹, inertia constant 3.0 s','—'],
 ['model','Flow in the 3D model','Finds the strength of the swirl from the velocity triangles','Head 100 m, 250 min⁻¹, swirl-free opening 85%','No numerical flow analysis is done. The vortex shape is schematic'],
+['iv-top','Inter-blade vortex','Angle error from the inlet velocity triangle','One turbine with no angle error and no outlet swirl at the design point','The flow itself is not calculated; the size of the dead water and vortex is schematic'],
 ['dp-top','Draft tube pressure pulsation','Takes the vortex frequency as about 0.28 times rotation, varying with flow','250 min⁻¹','The amplitude is schematic, fitted to published ranges'],
 ['cf-top','Scaling from model to prototype','Formula in the form of IEC 60193 (1999)','Reference Reynolds number 7×10⁶, exponent 0.16','Surface roughness (included in newer standards)'],
 ['cv-top','Surge tank','Oscillation formula with a small friction term','Headrace 2000 m, cross-section 8 m²','Motion on the penstock side, loss at a restricted orifice'],

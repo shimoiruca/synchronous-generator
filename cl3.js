@@ -47,3 +47,17 @@ function DY3(k){const{T,mt,mesh,bx,cy,lat,re,grp,lin,rm,H}=k,d=DT(k),{D,PI,P,rin
  // 制御の箱(前面の表示、つまみ、端子)
  const box=y=>{const g=grp(k.scene,2.95,y,0),cab=mt(0xcfd6d3,.12,.42),bk=mt(0x22313a,.2,.6);bx(.75,.5,.4,cab,g);bx(.69,.44,.02,bk,g,0,0,.205);bx(.34,.17,.012,mt(0x0d2a22,0,.3),g,-.12,.08,.22);inst(BG(.022,.05,.01),mt(0x7dffd9,0,.4,{emissive:lin(0x7dffd9),emissiveIntensity:.8}),range(0,6,6,i=>[[-.24+i*.04,.06+.02*Math.sin(i*1.4),.23]]),g);inst(CZ(.035,.05,20),cab,[-.24,-.1,.04].map(x=>[[x,-.11,.235]]),g);for(const s of[-1,1])bx(.03,.3,.06,stl,g,s*.33,0,.24);inst(BG(.03,.05,.05),mt(0x4a8a5a,.1,.6),range(0,9,9,i=>[[-.27+i*.06,-.27,.12]]),g);const l=mesh(new T.SphereGeometry(.045,14,10),mt(0x36c98a,0,.4,{emissive:lin(0x36ff9a),emissiveIntensity:1}),g,.2,.08,.23);return[g,l]};
  return{Rt,box}}
+// ── ガイドベーンとステーベーンの流れ: 上下のリング、ランナ、羽根(vf3d.js) ──
+// ガイドベーンはステンレス、ステーベーンは塗装。動く部品(レバーと調速リング)だけ黄色にして見分ける
+function GV3(k,HB){const{T,mt,mesh,lat,re,grp,rm,cy}=k,d=DT(k),{D,PI,cap,P,ring,BG,CG,inst,ext,bolts,zn}=d,W=k.scene,sst=mt(0xd6cdbd,.92,.27),paint=mt(0x3f7486,.35,.42),cast=rm('cast'),stl=rm('steel'),sh=rm('shaft'),brz=rm('bronze'),ye=mt(0xe0a52c,.2,.42);
+ // 下のリング(床になる面はみがいた鋼)
+ lat(re(1.75,3.05,-HB-.18,-HB),stl,W);lat(re(3.05,4.15,-HB-.22,-HB),paint,W);lat(re(4.15,4.4,-HB-.3,-HB-.2),cast,W);bolts(4.28,-HB-.18,40,.04);
+ // 上のリング: 手前を大きく切り開き、奥だけを残す
+ const S0=118,SL=196,vis=a=>a>S0+3&&a<S0+SL-3;lat([[1.75,HB],[3.05,HB],[3.05,HB+.2],[2.0,HB+.2],[2.0,HB+.3],[1.75,HB+.3]],cast,W,cap,S0,SL);lat(re(3.05,4.15,HB,HB+.24),paint,W,cap,S0,SL);inst(CG(.04,.1),zn,ring(40,.5).filter(vis).flatMap(a=>[[P(a,4.0,HB+.28)],[P(a,2.92,HB+.24)]]),W);
+ const R=grp(W);{const q=grp(R);q.scale.x=-1;d.runner(2.8,.0,13,q,sst)}cy(.3,2.0,sh,R,0,1.45,0,'y',48);lat([[.3,.42],[.62,.42],[.62,.56],[.42,.62],[.3,.75]],sh,R);inst(CG(.045,.08),zn,ring(12).map(a=>[P(a,.52,.6)]),R);
+ lat([[.3,.55],[.62,.55],[.62,.6],[.3,.6]],stl,R).visible=false;
+ // 流れの計算と同じ断面の羽根を、1枚の形から並べる
+ const vanes=(G,S,ex)=>{for(const b of S.B){const s=b.k==='s',xy=s?b.p.map(([a,t])=>[Math.exp(a)*Math.cos(t),Math.exp(a)*Math.sin(t)]):b.xy;if(!xy)continue;const at=range(0,S.N-1,S.N-1,i=>[[0,0,0],i*360/S.N]);inst(ex(xy),s?paint:sst,at,G);if(s)continue;
+   const[cx,cy0]=b.c,al=(S.o?.al||0)-.5,ro=(q,y)=>at.map(([,a])=>{const c=Math.cos(a*D),e=Math.sin(a*D);return[[q[0]*c-q[1]*e,y,-(q[0]*e+q[1]*c)],a]});inst(CG(.055,.86,20),sh,ro(b.c,HB+.43),G);inst(CG(.1,.1,24),brz,ro(b.c,HB+.05),G);inst(CG(.055,.1,20),sh,ro(b.c,-HB-.05),G);
+   const L=.42,ex_=[cx+L*Math.cos(al),cy0+L*Math.sin(al)],arm=ext([[-.09,-.1],[.06,-.1],[L,-.045],[L+.05,0],[L,.045],[.06,.1],[-.09,.1],[-.13,0]],.07).rotateX(-PI/2).rotateY(al);inst(arm,ye,ro(b.c,HB+.72).map(([p,a])=>[p,a]),G);inst(CG(.075,.06),zn,ro(b.c,HB+.8),G);inst(CG(.035,.16,14),sh,ro(ex_,HB+.76),G);const r=Math.hypot(...ex_);lat(re(r-.09,r+.09,HB+.8,HB+.86),ye,G)}};
+ return{R,vanes}}

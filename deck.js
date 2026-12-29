@@ -64,7 +64,7 @@ build('yard',[{g:'主回路と保護',id:'mc-top',L:'mc-st',m:'mc-md',t:[['図�
 // 主変圧器: 右のタブを選ぶと、3Dもその部分に寄る
 for(const[n,v]of[['tr-f',1],['tr-b',2]]){const c=$(n).closest('.dk-c');new ResizeObserver(()=>{if(c.clientWidth)window.trView?.(v)}).observe(c)}
 {const c=$('tr-g').closest('.dk-c');new ResizeObserver(()=>{if(c.clientWidth)window.trMode?.(3)}).observe(c)}
-build('water',[{g:'水路と土木設備',id:'cv-top',L:'cv-st',m:'cv-md',t:tabs('cv',['設備の役目','沈砂池','保守で見る所','参考資料'])},{g:'川の水と発電電力量',id:'fl-top',L:'fl-st',m:'fl-md',t:tabs('fl',['流況曲線の見方','参考資料'])},{g:'取水口とスクリーン',id:'is-top',L:'is-st',m:'is-md',t:tabs('is',['除じん機と監視','参考資料'])},{g:'放流と下流の安全',id:'ds-top',t:[['下流の水位',[[...$('ds-in').children].filter(e=>!e.id),$('ds-a')]],['放流の前に行うこと',$('ds-b')],['参考資料',$('ds-e')]]}]);
+build('water',[{g:'水路と土木設備',id:'cv-top',L:'cv-st',m:'cv-md',t:tabs('cv',['設備の役目','沈砂池','保守で見る所','参考資料'])},{g:'ダムの種類',id:'dm-top',L:'dm-st',m:'dm-md',t:tabs('dm',['型式の比べ方','力のつり合い','設備と見る所','参考資料'])},{g:'川の水と発電電力量',id:'fl-top',L:'fl-st',m:'fl-md',t:tabs('fl',['流況曲線の見方','参考資料'])},{g:'取水口とスクリーン',id:'is-top',L:'is-st',m:'is-md',t:tabs('is',['除じん機と監視','参考資料'])},{g:'放流と下流の安全',id:'ds-top',t:[['下流の水位',[[...$('ds-in').children].filter(e=>!e.id),$('ds-a')]],['放流の前に行うこと',$('ds-b')],['参考資料',$('ds-e')]]}]);
 // 狭い画面では、説明の欄を図のすぐ下に置く
 {const m=matchMedia('(max-width:960px)'),x=$('s-ex'),f=()=>m.matches?$('s-msg').before(x):$('s-start').closest('.ops').after(x);f();m.addEventListener?.('change',f)}
 build('numbers',[{g:'番号を覚える',t:[['番号の読み方',$('nu-a')],['役目で覚える',$('nu-b')],['一問一答',$('nu-c')],['番号の一覧',$('nu-d')]]},{g:'番号と機器(3D)',id:'nb-top',L:'nb-st',m:'nb-md',t:[['3Dと操作',side('nb-st',$('nb-r'))],['番号の意味',$('nb-1')],['設定を動かすと',$('nb-2')],['参考資料',$('nb-3')]]}]);

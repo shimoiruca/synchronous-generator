@@ -273,6 +273,14 @@ Disconnector|disconnector|sy-top|Isolates a circuit when no current flows
 Surge arrester|surge arrester|sy-top|Limits lightning voltage to protect equipment
 Residual voltage|residual voltage|sy-top|Voltage across an arrester while it conducts
 Gas-insulated switchgear|gas-insulated switchgear|sy-top|GIS. Devices housed in insulating gas
+Gravity dam|concrete gravity dam|dm-top|Resists water with its own weight
+Arch dam|concrete arch dam|dm-top|Sends water force into both banks
+Hollow gravity dam|cellular gravity dam|dm-top|Gravity dam with cavities
+Buttress dam|buttress|dm-top|Slab held by buttresses
+Rockfill dam|fill dam, core|dm-top|Piled rock with an earth core
+Earthfill dam|earth dam|dm-top|Dam built of soil
+Uplift|uplift pressure|dm-top|Seepage pushing the dam up
+Spillway|spillway|dm-top|Passes floods safely
 Sand trap|sand trap|cv-top|Slows the flow so that sand settles
 Headrace|headrace|cv-top|Waterway carrying water from the intake
 Flow-duration curve|flow-duration curve|fl-top|Daily flows of a year sorted by size

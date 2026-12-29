@@ -813,4 +813,9 @@ try{N=+localStorage.getItem(K)||0}catch{}
 // 取得に失敗したら、間をあけて3回までやり直す
 const get=(k=0)=>fetch(U,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const v=j&&+j.value;if(!(v>0))throw 0;N=v;try{localStorage.setItem(K,v)}catch{}paint()}).catch(()=>{if(k<3)setTimeout(()=>get(k+1),3000*(k+1))});
 if(!N)get();paint();setInterval(paint,1000)}}</script>
+<script>// 閲覧数(GitHub Pagesのときだけ)。GoatCounterで、開いたページごとに数える
+if(location.hostname==='shimoiruca.github.io'){const en=LANG==='en';let last='';window.goatcounter={no_onload:true};
+const hit=()=>{const g=window.goatcounter,p=typeof cur==='string'?cur:'';if(!g?.count||!p||p===last)return;last=p;const a=document.querySelector(`header.top a[href="#${p}"]`);g.count({path:`/synchronous-generator/${en?'en/':''}${p}`,title:(en?'[EN] ':'')+(p==='home'?(en?'Home':'ホーム'):(a?.firstChild?.textContent.trim()||p))})};
+const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://shimoiruca.goatcounter.com/count';s.onload=()=>{hit();let n=0;const t=setInterval(()=>{hit();if(last||++n>40)clearInterval(t)},500)};document.head.append(s);addEventListener('hashchange',()=>setTimeout(hit,300));
+const note=()=>{const p=document.querySelector('.hm-n')||document.querySelector('footer.band p');if(p&&!p.querySelector('.gc'))p.insertAdjacentHTML('beforeend',`<span class="gc"> ${en?'This site counts page views with GoatCounter. It uses no cookies and stores no personal data.':'閲覧数を数えるために、GoatCounterを使っています。Cookieは使わず、個人のデータは保存しません。'}</span>`)};note();setTimeout(note,3000)}</script>
 </body></html>

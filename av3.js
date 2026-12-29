@@ -62,7 +62,7 @@ for(let i=0;i<3;i++){const z=-.32+i*.12;TB([[1.24,1.15,z],[1.55,1.15,z],[2.0,1.1
 const tn=grp(W,2.42,.88,-.3),win=[];bx(1.05,.05,1,mt(0x4f6d52,0,.95),tn);bx(1.05,.012,.16,mt(0x4a5054,0,.9),tn,0,.03,.33);const hs=(x,z,w,h,c)=>{const o=grp(tn,x,.03,z);bx(w,h,w,mt(c,.02,.85),o,0,h/2,0);bx(w+.03,.02,w+.03,mt(0x59646a,.1,.7),o,0,h+.01,0);bx(w*.3,.05,w*.3,mt(0x8b979c,.3,.5),o,w*.15,h+.04,-w*.1);const m=mt(0xffe08a,0,.6,{emissive:lin(0xffc850),emissiveIntensity:1}),n=Math.max(2,Math.floor(w/.085)),L=[];for(let i=0;i<n;i++)for(let j=0;j<Math.floor(h/.095);j++){L.push([[(i-(n-1)/2)*w*.86/n,.07+j*.095,w/2+.003]]);}inst(BG(.035,.05,.008),m,L,o);inst(BG(.008,.05,.035),m,L.map(([p])=>[[w/2+.003,p[1],p[0]]]),o);win.push(m)};hs(-.3,.1,.26,.42,0x8fa3a9);hs(.08,-.14,.28,.66,0x74899a);hs(.34,.12,.22,.34,0xa58b7a);for(const[x,z]of[[-.45,.42],[-.1,.45],[.2,.44],[.45,-.35],[-.45,-.3]]){cy(.012,.06,mt(0x6b4a2f,0,.9),tn,x,.05,z,'y',6);mesh(new T.ConeGeometry(.05,.14,10),mt(0x3f6b3a,0,.95),tn,x,.14,z)}
 // ---- 動き ----
 let gt=0;
-return{Ro,fc,CA,CG:CG2,win,
+return{Ro,fc,CA,CG:CG2,win,cabn,
 // 開き a(0〜1)。羽根、アーム、リンク、調速リング、サーボモータの棒をそろえて動かす
 pose(a){const dr=.95*a*LA/.92;RG.rotation.y=-dr;for(const v of GV){v.g.rotation.y=-v.f+H-.12-a*.95;const h=v.f-.45+a*.95,p=P(v.f,.68,0);v.ar.rotation.y=-h;k.bar(v.l,[p[0]+LA*Math.cos(h),-.68,p[2]+LA*Math.sin(h)],P(v.f+.13+dr,.92,-.68))}k.bar(rod,[-1.24,-.74,.72],P(2.1+dr,1.0,-.74))},
 // サイリスタの点弧。順に1個ずつ光る(見てわかるように遅くしている)

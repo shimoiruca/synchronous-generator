@@ -5,7 +5,7 @@ function newState(){return{t:0,w:0,d:0,g:0,q:0,eq:0,vm:0,xi:0,vr:0,alpha:120,ui:
   E:0,Vt:0,P:0,Q:0,If:0,efd:0,h:1,ev:[]}}
 const satu=e=>e>.8?.45*(e-.8)**2:0;
 function simStep(S,U,dt){
-  const ws=U.fs/50,vi=S.fault>0?0:1,E=S.eq*S.w;let Id=0,Iq=0,Vq=E,Vd=0;
+  const ws=U.fs/50,vi=S.fault>0?0:U.vb||1,E=S.eq*S.w;let Id=0,Iq=0,Vq=E,Vd=0;
   if(S.cb&&U.mode==='grid'){Id=(E-vi*Math.cos(S.d))/(M.x1+M.xe);Iq=vi*Math.sin(S.d)/(M.xq+M.xe);Vq=E-M.x1*Id;Vd=M.xq*Iq}
   else if(S.cb){const G=U.lp/100,B=U.lq/100,k=M.xq*G/(1+M.xq*B);Vq=E/(1+M.x1*B+M.x1*G*k);Vd=k*Vq;Id=G*Vd+B*Vq;Iq=G*Vq-B*Vd}
   S.Vt=Math.hypot(Vd,Vq);S.P=Vd*Id+Vq*Iq;S.Q=Vq*Id-Vd*Iq;S.I=Math.hypot(Id,Iq);S.If=S.eq+(M.xd-M.x1)*Id+satu(S.eq);

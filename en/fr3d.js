@@ -19,7 +19,7 @@ function build(){const n1=()=>V().ns,d=()=>dim(n1()),on=[1,2,3];
   lat([[rg-.08,.0],[rg+.16,0],[rg+.16,.025],[rg-.08,.025]],C.rg,st);lat([[d.rb+.05,-d.b0-.025],[rg+.16,-d.b0-.025],[rg+.16,-d.b0],[d.rb+.05,-d.b0]],C.rg,st);const y0=-(d.b0+d.dep);if(!tri)lat([[.54,y0-.01],[.6,y0-.55],[.61,y0-.55],[.55,y0-.01]],C.dt,st);
   const N=tri?260:520;return{g,r,st,q,ns,rg,bn,N,P:range(1,N,N-1,()=>({s:Math.random()*2.1-.5,v:Math.random(),a:Math.random()*6.28})),cu:op(ns,100,20)}}
  const S3=n=>ku(n)/n/(ku(180)/180);window.__S3=S3;trio=TR.map(([n],i)=>make(n,0,1));
- const pt=k.pts(1400,.046),c1=k.lin(0x4aa3e0),c2=k.lin(0xffe14d),cc=new T.Color();let ns0=0;
+ const pt=k.wpts(1400,.046),c1=k.lin(0x4aa3e0),c2=k.lin(0xffe14d),cc=new T.Color();let ns0=0;
  const free=o=>{o.g.traverse(m=>m.geometry?.dispose());k.scene.remove(o.g)};
  const step=dt=>{stack();const ns=n1(),single=k.view>0;if(ns!==ns0){if(S1)free(S1);S1=make(ns,0);ns0=ns}S1.g.visible=single;trio.forEach(o=>o.g.visible=!single);let j=0;
   for(const o of single?[S1]:trio){const sc=!single&&same?S3(o.ns)*.8:1;o.g.scale.setScalar(sc);const oy=single?0:SY[trio.indexOf(o)];o.g.position.y=oy;o.bn.material=solid?C.bs:C.bt;const w=.55+o.ns/230,{d}=o.q;o.r.rotation.y+=dt*w;

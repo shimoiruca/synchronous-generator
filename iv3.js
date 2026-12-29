@@ -33,7 +33,7 @@ function IV3(k,s,S){const{T,mt,tr,mesh,bx,cy,grp,lat,re,rm,lin,pts,H}=k,d=DT(k,8
   if(st>=3&&A>.25){AR.push(arrow(t=>at(.78-.42*t,.06,fs(.1)),0x8f9bff,.026));AR.push(arrow(t=>at(.74-.4*t,.3,fs(.07)),0x8f9bff,.022))}
   if(st>=4&&A>.25){AR.push(arrow(t=>at(.22+.5*t,.12,fs(.78)),0xffb03a,.03));AR.push(arrow(t=>at(.22+.5*t,.42,fs(.74)),0xffb03a,.024))}};
  // ── 粒 ──
- const N=1500,P=pts(N,.07),R=[...Array(N)].map((_,i)=>[(i*.618034)%1,(i*.754878)%1,(i*.56984)%1]),c0=lin(0x5a6cf0),c1=lin(0x6fe0e8),c2=lin(0xffd24a),c3=lin(0xff7a2a),cc=new T.Color(),col=v=>v<.4?cc.copy(c0).lerp(c1,v/.4):v<.75?cc.copy(c1).lerp(c2,(v-.4)/.35):cc.copy(c2).lerp(c3,clamp((v-.75)/.3,0,1)),wc=lin(0xf2ffff);let t=0,A=0,B=0;const lab={A:()=>A,B:()=>B,at,fs:q=>fs(q),ctr,thick};
+ const N=1500,P=k.wpts(N,.07),R=[...Array(N)].map((_,i)=>[(i*.618034)%1,(i*.754878)%1,(i*.56984)%1]),c0=lin(0x5a6cf0),c1=lin(0x6fe0e8),c2=lin(0xffd24a),c3=lin(0xff7a2a),cc=new T.Color(),col=v=>v<.4?cc.copy(c0).lerp(c1,v/.4):v<.75?cc.copy(c1).lerp(c2,(v-.4)/.35):cc.copy(c2).lerp(c3,clamp((v-.75)/.3,0,1)),wc=lin(0xf2ffff);let t=0,A=0,B=0;const lab={A:()=>A,B:()=>B,at,fs:q=>fs(q),ctr,thick};
  lab.upd=dt=>{t+=dt;ph+=dt;const v=S.val(),st=S.stage(),e=dt?1-Math.exp(-dt*3):1;M=v.i<0?1:0;sl+=(clamp(v.sl,-1.7,1.7)-sl)*e;A+=((st>=2?v.S:0)-A)*e;B+=((st>=5?v.S:0)-B)*e;spl.visible=s.md===2;
   dead.visible=A>.03;if(dead.visible)dead.set((a,b)=>{const V=.01+a*.86,u=b*.82;return at(V,u,fs(thick(V,u,A)+.02))});
   // 芯は伸びて、しっぽがちぎれ、出口へ流れていく

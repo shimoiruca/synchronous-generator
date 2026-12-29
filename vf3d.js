@@ -21,7 +21,7 @@ function make(){if(k||!window.__vf?.S||box.clientWidth<50||box.clientHeight<50)r
   for(const b of S.B){let xy=b.k==='s'?b.p.map(([s,t])=>[Math.exp(s)*Math.cos(t),Math.exp(s)*Math.sin(t)]):b.xy;if(!xy)continue;const n=b.k==='s'?N:N;{const i=2,a=i*per,c=Math.cos(a),s=Math.sin(a),q=xy.map(([x,y])=>[x*c-y*s,x*s+y*c]);if(b.k==='g')last.a=[b.c[0]*c-b.c[1]*s,-(b.c[0]*s+b.c[1]*c)];const m=q[q.length>>1];last[b.k==='s'?'s':'g']=[m[0],-m[1]]}}vanes(G,S,ext);
   ver=S};
  // 粒: 外周から入れ、2次元の流れの場で進める。高さは保つ
- const NP=1800,pts=k.pts(NP,.16),PR=new Float32Array(NP*3),o=[0,0],c0=new T.Color(0x2f6bd8),c1=new T.Color(0x52e0c8),c2=new T.Color(0xfff25a),c3=new T.Color(0xff5a2a),cc=new T.Color();
+ const NP=1800,pts=k.wpts(NP,.16,{w:.16,len:2}),PR=new Float32Array(NP*3),o=[0,0],c0=new T.Color(0x2f6bd8),c1=new T.Color(0x52e0c8),c2=new T.Color(0xfff25a),c3=new T.Color(0xff5a2a),cc=new T.Color();
  const seed=i=>{PR[i*3]=3.75+Math.random()*.04;PR[i*3+1]=Math.random()*Math.PI*2;PR[i*3+2]=(Math.random()*2-1)*HB*.85};for(let i=0;i<NP;i++){seed(i);PR[i*3]=1.78+Math.random()*1.97}
  const col=v=>{const t=Math.max(0,Math.min(1,v));return t<.33?cc.copy(c0).lerp(c1,t/.33):t<.66?cc.copy(c1).lerp(c2,(t-.33)/.33):cc.copy(c2).lerp(c3,(t-.66)/.34)};
  const upd=dt=>{const f=window.__vf;if(!f?.F)return;if(f.S!==ver)rebuild();f.spin();R.rotation.y-=dt*.6*f.n;const fq=f.qf,h=Math.min(dt,.05)*.55*fq;for(let i=0;i<NP;i++){let r=PR[i*3],a=PR[i*3+1];f.smp(r,a,o);const cr=o[0]/r,ct=o[1]/r;r+=h*cr;a+=h*ct/r;if(r<1.76||!isFinite(r)){seed(i);continue}PR[i*3]=r;PR[i*3+1]=a;const sp=Math.hypot(cr,ct)*fq;pts.put(i,r*Math.cos(a),PR[i*3+2],-r*Math.sin(a),col((sp-.25)/1.1))}pts.up()};

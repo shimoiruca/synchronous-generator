@@ -49,7 +49,7 @@ function build(){let ob=[0,0,0];const F=pf(J),W=(r,a,y)=>{const p=P(r,a);return[
   // バンドのシールの輪、吸出し管の入口
   lat(re(1.3,1.36,-.3,-.18),Bz,rg);lat([[1.36,-.92],[1.45,-.92],[1.62,-1.75],[1.54,-1.75]],C.cov,k.scene,C.cut,cs,cl)}
  const wd=cy(.1,1.15,C.wood,k.scene,0,0,0);
- const NP=900,pt=k.pts(NP,.05),wc=k.lin(0x7fd0f5),pp=range(1,NP,NP-1,()=>({r:1.3+Math.random()*2.3,a:Math.random()*6.28,y:Math.random()*.84-.42}));
+ const NP=900,pt=k.wpts(NP,.05),wc=k.lin(0x7fd0f5),pp=range(1,NP,NP-1,()=>({r:1.3+Math.random()*2.3,a:Math.random()*6.28,y:Math.random()*.84-.42}));
  const pose=dt=>{const g0=g;if(dt){const sp=jam?.11:.3,ac=clamp((tg-g)*3,-sp,sp);vel+=(ac-vel)*(1-Math.exp(-dt*8));g=clamp(g+vel*dt,0,1);if(play){tm+=dt;if(tm>4.6){if(st<STEP.length-1)set(st+1);else{play=false;ui()}}}else if(!hand&&!jam&&Math.abs(g-tg)<.01){tm+=dt;if(tm>1){tm=0;tg=tg>.5?.08:.95}}}else vel=0;
   if(jam){const lag=aj-alp(g);if(dt){if(js===0&&lag>1*RAD){js=1;ui()}if(!brk&&lag>5*RAD){brk=true;SND.hit('ng')}if(js===1&&lag>10*RAD){js=2;k.lock||k.set(4);ui()}if(js===2&&g<.01){js=3;ui()}}}
   const ps=psi(g);ring.rotation.y=ps;U.forEach((u,i)=>{const e=i===J?ec:0,bn=arm(ps,e),b=i===J&&jam&&alp(g)<aj?aj-AM:bn,c=P(RP,u.f),t=P(LA,u.f+bn),tp=[c[0]+t[0],c[1]+t[1]],q=P(RR,u.f+E0+ps);u.v.rotation.y=u.f+H+AM+b;u.ar.rotation.y=u.f+b;const st=i===J&&jam&&!brk?P(LA,u.f+b):t,T1=[c[0]+st[0],c[1]+st[1]];k.bar(u.l,[T1[0],1.67,-T1[1]],[q[0],1.67,-q[1]]);u.p2.position.set(T1[0],1.71,-T1[1]);if(i===J)u.ep.rotation.y=ec*40});

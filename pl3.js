@@ -30,7 +30,7 @@ function PL3(k,S){const{T,mt,tr,mesh,bx,cy,lat,re,grp,lin,pts,rm}=k,d=DT(k),{D,P
  // 導水の管: 1本を2本に分ける
  {const co=Math.cos(A2),si=Math.sin(A2),at=(x,y)=>[x*co-y*si,x*si+y*co,0],E1=[X0+1.8,JY,0],E2=at(X0+1.8,JY),F2=at(X0+2.35,JY);d.TB([E2,F2,[F2[0]+.75,F2[1]+.5,0],[F2[0]+1.35,F2[1]+.1,0],[5.35,1.6,0],[5.45,0,0],[5.75,-1.05,0],[6.1,-1.32,0]],.37,paint,W,70,28);cy(.4,2.6,paint,W,E1[0]+1.3,JY,0,'x',36);const f=(x,y)=>{const o=lat(re(.36,.5,-.04,.04),stl,W);o.position.set(x,y,0);return o};f(E1[0]+.05,JY).rotation.z=-PI/2;const f2=f(E2[0]+.03,E2[1]+.05);f2.rotation.z=A2-PI/2;f(6.55,JY).rotation.z=-PI/2;bx(.5,.95,.7,con,W,5.1,-2.25,0);bx(.6,.12,.8,stl,W,5.1,-1.78,0)}
  // ── 動き ──
- const NP=620,pp=pts(NP,.055),cw=lin(0x9fe6ff);let t=0,ang=0;
+ const NP=620,pp=k.wpts(NP,.055,{mist:.7,w:.32,ms:8,mo:.16}),cw=lin(0x9fe6ff);let t=0,ang=0;
  k.start(dt=>{t+=dt;S.step(dt,t);const{nd,dfl,md,tm}=S,r=.018+.092*Math.sqrt(nd),on=nd>.02;
   for(const n of noz){n.ndl.position.y=-.27+.25*nd;n.sp.scale.y=(1.44-(1.1+n.ndl.position.y))/.3;n.sp.position.y=1.1+n.ndl.position.y;n.dg.rotation.z=(1-dfl)*1.5;n.jt.visible=on;const a=X0+.02,b=dfl>.5?X0-.26:.12;n.jt.scale.set(r/.1,a-b,r/.1);n.jt.position.x=(a+b)/2}
   const sp=md===2&&nd<.05?Math.max(0,1-tm*.05):1;ang+=dt*3*sp;R.rotation.z=-ang;

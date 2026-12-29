@@ -327,7 +327,7 @@ ring(6,'draft',[[1.3,-1.02],[1.36,-1.02],[1.66,-2.8],[1.6,-2.8]]);ring(5,'cast',
  for(const z of[-2.85,2.85])st.add(BXG(.2,6.9,.2),X+.5,-2.8,z);st.add(BXG(.12,2.6,5.5),X+.5,-1.0,0);for(const y of[-1.95,-1.0,-.05])dk.add(BXG(.2,.1,5.5),X+.5,y,0);
  st.add(BXG(.4,.3,6.1),X+.5,.65,0);dk.add(CG(.18,1.3,14),X+.5,.95,0,0,H);for(const z of[-.5,.5])dk.add(CG(.012,.35,5),X+.5,.47,z);
  cb.make(6,'conc',fixed);nf.make(6,'conc',fullG);st.make(6,'steel',fixed);dk.make(6,'dark',fixed);
- const wm=new T.MeshStandardMaterial({color:new T.Color(0x1f8fd6).convertSRGBToLinear(),transparent:true,opacity:.62,roughness:.7,metalness:0,depthWrite:false,side:T.DoubleSide}),w=mesh(BXG(4.4,.03,5.6),wm,scene,X+2.5,-3.15,0);only.push({o:w,l:6})}
+ const wm=new T.MeshStandardMaterial({color:new T.Color(0x1f8fd6).convertSRGBToLinear(),transparent:true,opacity:.62,roughness:.7,metalness:0,depthWrite:false,side:T.DoubleSide}),w=mesh(BXG(4.4,.03,5.6),WTR.mat(wm,{s:2.2}),scene,X+2.5,-3.15,0);only.push({o:w,l:6})}
 // ---- ドラフト給気管 ----
 // 管壁の左(a=π-.1)から差し込む。主軸中心の形だけは回転部の下端から出す
 COL.air=[0xe08f3a,.4,.4,'paint'];COL.hole=[0x13262a,.1,.8,'paint'];
@@ -374,7 +374,7 @@ const DL=range(0,1,80,u=>{const c=draft.getPoint(u),n=draft.getTangent(u);return
 function dpos(s,q,f){if(s<.35){const z=Math.max(0,s)/.35;return at((1.2+.35*z)*q,f,-1-1.8*z)}const u=Math.min(1,(s-.35)/.65),d=DL[Math.round(u*80)],h=q*(1.5-.3*u);return[d[0]-d[3]*h*Math.cos(f),d[1]+d[2]*h*Math.cos(f),-(1.5+u)*q*Math.sin(f)]}
 const rad=s=>s<.35?1.2+s:1.55+.4*(s-.35),core=(h,s)=>h.rc*Math.min(1,s/.05)*(s<.45?1:Math.max(0,1-(s-.45)/.35));
 const TAIL=6,NF=innerWidth<700?600:1000,NR=innerWidth<700?1000:1700,NC=innerWidth<700?700:1300;
-const fl=cloud(NF*TAIL,.07),vr=cloud(NR,.085),dc=cloud(NC,.08),NB=innerWidth<700?600:1100,ab=cloud(NB,.075),bp=range(1,NB,NB-1,()=>({s:9,q:0,f:0,h:Math.random(),n:0})),CA=lin(0xffffff),rnd=Math.random;
+const fl=cloud(NF*TAIL,.07),vr=cloud(NR,.085),dc=cloud(NC,.08),NB=innerWidth<700?600:1100,ab=cloud(NB,.075),bp=range(1,NB,NB-1,()=>({s:9,q:0,f:0,h:Math.random(),n:0})),CA=lin(0xffffff),rnd=Math.random;WTR.trail(T,fl,{size:.07,stride:TAIL,len:.8,w:.34});
 const fp=range(1,NF,NF-1,()=>({s:rnd(),h:rnd(),f:rnd()*6.3})),vp=range(1,NR,NR-1,()=>({t:rnd(),f:rnd()*6.3,h:rnd(),n:Math.floor(rnd()*3)})),cp=range(1,NC,NC-1,()=>({s:rnd(),h:rnd(),f:rnd()*6.3}));
 const CR=lin(0xff7a52),CV=lin(0xc9a6ff),BG=lin(0x1c333b);let prec=0,ph3=0;
 const wedge=p=>cut&&p[0]<0&&p[2]>0; // 断面表示では手前の点を省き、中心を見えるようにする
@@ -395,6 +395,14 @@ function swirl(dt,g){const h=hydro(g),ar=airOf(g),ak=ar.k,real=dt*$('m-slow').va
   ab.visible=water.visible&&seen()&&ar.qa>.02;if(ab.visible){const nb=NB*Math.min(1,.12+ar.qa/2.6),pull=h.zone===2?.6:3.5,sim=(a,d)=>{a.s+=d*h.cm2*.16*(.55+.5*a.h)*(a.q<h.rc?.55:1);const tq=Math.max(.05,h.rc*.85)*Math.sqrt(a.h);a.q+=(tq-a.q)*Math.min(1,d*pull*6);a.f+=d*h.cu2*ar.sw/(Math.max(.25,a.q)*1.4)},born=a=>{const[y,r,f]=AO[AIR.t]();a.s=(-1-y)/1.8*.35;a.q=r/rad(a.s);a.f=f+(AIR.t===4?rotor.rotation.y:0);a.t=AIR.t};
     for(let i=0;i<NB;i++){const a=bp[i];if(i>nb){ab.put(i,OFF,CA);a.s=9;continue}if(a.s>.78||a.t!==AIR.t){born(a);const d=rnd()*.5;for(let k=0;k<12;k++)sim(a,d/12)}else sim(a,real);const p=dpos(a.s,a.q,a.f);ab.put(i,a.s>.9?OFF:p,CA,.75+.25*a.h)}ab.done()}
   fl.visible=water.visible&&seen()}
+WTR.trail(T,water,{size:.075,w:.34,len:.9});
+// リアルな水: 水圧管・ケーシング・吸出し管を満たす水。断面表示では手前を切り取る
+const wCP=[new T.Plane(new T.Vector3(1,0,0),0),new T.Plane(new T.Vector3(0,0,-1),0)],WBI=[],WBO=[],f2=2*Math.PI;
+WBI.push(WTR.body(T,(u,v)=>[PX-.87*Math.cos(v*f2),PY+.87*Math.sin(v*f2),7.9-7.9*u],20,32,7.9,scene,{op:.34}));
+WBI.push(WTR.body(T,(u,v)=>{const a=u*f2*.99,t=v*f2,r=Rs(a)*.955;return at(Math.max(2.16,Rc(a)-r*Math.cos(t)),a,.1+r*Math.sin(t))},90,32,15,scene,{op:.34}));
+for(const a of[Math.PI,Q]){const e=WTR.body(T,(u,v)=>{const t=v*f2,r=Rs(a)*.955*u;return at(Math.max(2.16,Rc(a)-r*Math.cos(t)),a,.1+r*Math.sin(t))},6,32,.6,scene,{op:.3,sp:0});e.userData.cap=1;WBI.push(e)}
+WBO.push(WTR.body(T,(u,v)=>dpos(u,.985,v*f2),70,40,9,scene,{op:.2}));
+const wbody=g=>{const tr=water.children[0];if(tr)tr.material.uniforms.op.value=level===6?.18:.9;const A=water.visible&&(level===0||level===5),B=water.visible&&(level===0||level===6),p=cut?wCP:null;for(const e of WBI){e.visible=A&&(!e.userData.cap||cut);if(!e.userData.cap){e.material.clippingPlanes=p;e.material.clipIntersection=true;e.userData.sp=run?.3+2.4*g:0}}for(const e of WBO){e.visible=B;e.material.clippingPlanes=p;e.material.clipIntersection=true;e.userData.sp=run?.2+1.6*g:0}};
 const seen=()=>level===0||level===6;
 // ランナ出口の速度ベクトル(小窓の速度三角形と同じ色)
 const vec=new T.Group();scene.add(vec);const mkV=c=>{const m=new T.MeshBasicMaterial({color:lin(c),depthTest:false}),o=new T.Group();o.s=mesh(new T.CylinderGeometry(.022,.022,1,10),m,o);o.h=mesh(new T.ConeGeometry(.065,.17,14),m,o);o.s.renderOrder=o.h.renderOrder=10;vec.add(o);return o},VU=mkV(0x2fd0a6),VW=mkV(0xff9a52),VC=mkV(0x6cc0ff),UP=new T.Vector3(0,1,0);
@@ -436,7 +444,7 @@ view=i=>{const l=LEVELS[i];for(const[j,m]of mats.entries())for(const k in m){con
   tagEls.forEach(e=>e.remove());tagEls=l.p.map(([n])=>{const e=document.createElement('div');e.className='tag';e.textContent=n;tags.append(e);return e});hk='';if(!run)swirl(0,$('m-gate').value/100);readout();
   const k=Math.max(!i&&document.documentElement.classList.contains("fs3")?1.34:1,1.18/cam.aspect);goal.t.set(l.tx??0,l.y,l.tz??0);goal.p.set(-.5,i===5&&velTab()?.5:l.e??.36,.8).normalize().multiplyScalar(l.d*k).add(goal.t);goal.on=1;Z.moved=false;Z.base(l.d*k);Z.fit();if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0}};
 ctl.addEventListener('start',()=>goal.on=0);
-new MutationObserver(()=>{if(level===5)view(5)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-tab']});const Z=zoom3d($('stage'),cam,ctl,()=>view(level));
+new MutationObserver(()=>{if(level===5)view(5)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-tab']});const Z=zoom3d($('stage'),cam,ctl,()=>view(level));WTR.btn($('stage'));
 function size(){const w=stage.clientWidth,h=R.domElement.clientHeight;if(!w||!h){R.setSize(2,2,false);return}R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Z.moved)R.render(scene,cam);else view(level)}
 new ResizeObserver(size).observe(stage);
 const v3=new T.Vector3();
@@ -449,7 +457,7 @@ let last=0;function frame(t){if(cur!=='model'){last=0;return}requestAnimationFra
   if(run){rotor.rotation.y+=dt*(hz/12)*2*Math.PI*$('m-slow').value/100;wind(dt);if(water.visible){flow(dt,$('m-gate').value/100);if(seen())swirl(dt,$('m-gate').value/100);else fl.visible=vr.visible=dc.visible=ab.visible=false}}
   {const g=$('m-gate').value/100,h=hydro(g);const ak=airOf(g).k;SND.set(run?{flow:water.visible?.25+.6*h.qr:0,hum:.7,speed:hz/50,rope:ak*(h.zone===1?Math.min(1,.4+h.S*.4):h.zone===0?.5:h.zone===3?.35:0)}:{})}
   if(goal.on){const k=1-Math.exp(-dt*4.5);cam.position.lerp(goal.p,k);ctl.target.lerp(goal.t,k);if(cam.position.distanceTo(goal.p)<.01)goal.on=0}
-  readout();ctl.update();R.render(scene,cam);labels()}
+  wbody($('m-gate').value/100);readout();ctl.update();R.render(scene,cam);labels()}
 onShow.model=()=>{REAL.need();size();rel();dispatchEvent(new Event('resize'));requestAnimationFrame(frame)};
 cam.position.set(-7,9,13);flow(0,.8);swirl(0,.8);
 airPipe();window.__m={rot(x){run=false},wd,cam,ctl,goal,draw(i){setLevel(i);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;flow(0,$('m-gate').value/100);wind(0);swirl(0,$('m-gate').value/100);if(!seen())fl.visible=vr.visible=dc.visible=ab.visible=false;readout();ctl.update();R.render(scene,cam);labels()},shot(p,t){cam.position.set(...p);ctl.target.set(...t);ctl.update();R.render(scene,cam);labels()}};

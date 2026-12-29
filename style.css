@@ -405,3 +405,5 @@ input[type=range]{touch-action:pan-y}#one-b,#one-b input[type=range]{touch-actio
 .pn-r>span b{display:block;color:#fff;font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.pn-r>span+span::before{content:"➜";position:absolute;left:-14.5px;top:50%;transform:translateY(-50%);font-size:12px;color:#5f8d92}.pn-r>.up{background:#ffa53a2e;border-color:#ffb347}.pn-r>.dn{background:#4bb4ff2b;border-color:#5cc3ff}.pn-r>.up b{color:#ffd08a}.pn-r>.dn b{color:#a6deff}.pn-r>.up+span::before{color:#ffb347}.pn-r>.dn+span::before{color:#5cc3ff}
 #pn-say{margin:6px 0 0;font-size:14px;line-height:1.5;min-height:3em;max-width:none}
 @media(max-width:900px){#pn-st{height:330px}.pn-r{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 13px}.pn-r>b{grid-column:1/-1}.pn-r>span{padding:2px 2px;font-size:11.5px}.pn-r>span b{font-size:12.5px}.pn-r>span+span::before{left:-12.5px}.pn-t .exv{border:0;padding:0}}
+
+.z3 button{white-space:nowrap}.wtb{font-size:13px!important}

@@ -50,7 +50,7 @@ function build(){
  // ---- 水の粒 ----
  const N=2600,g=new T.BufferGeometry(),P=new Float32Array(N*3),K=new Float32Array(N*3);g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('color',new T.BufferAttribute(K,3));
  const cv=document.createElement('canvas');cv.width=cv.height=32;{const x=cv.getContext('2d');x.fillStyle='#fff';x.arc(16,16,15,0,7);x.fill()}
- const pts=new T.Points(g,new T.PointsMaterial({size:.075,map:new T.CanvasTexture(cv),alphaTest:.4,transparent:true,vertexColors:true,depthWrite:false,toneMapped:false}));pts.frustumCulled=false;scene.add(pts);
+ const pts=new T.Points(g,new T.PointsMaterial({size:.075,map:new T.CanvasTexture(cv),alphaTest:.4,transparent:true,vertexColors:true,depthWrite:false,toneMapped:false}));pts.frustumCulled=false;scene.add(pts);WTR.trail(T,pts,{size:.075});
  const q=range(1,N,N-1,()=>({x:-4.5+9*Math.random(),r:Math.sqrt(Math.random())*.93,f:Math.random()*6.283,k:Math.random()})),LO=lin(0x2b5f86),HI=lin(0x8fe6ff),BP=lin(0xfff0a8),c0=new T.Color();
  function water(dt,S,ty){const r=TYPES[ty].r,hb=ty==='ro'?1.4:ty==='gt'?.16:.5,ang=(1-S.o)*H;for(let i=0;i<N;i++){const w=q[i];let X,Y,Z,hide=false;
    if(i<260){w.x+=dt*(S.by>.05&&S.eq<.995?1.5:0);if(w.x>4.5)w.x=-4.5;const t=(w.x+4.5)/9,p=bc.getPoint(t);X=p.x+(w.k-.5)*.12;Y=p.y+.14*Math.cos(w.f);Z=p.z+.14*Math.sin(w.f);hide=!(S.by>.05&&S.eq<.995);c0.copy(BP)}
@@ -79,7 +79,7 @@ function build(){
   const pu=still?.5:.5+.5*Math.sin(time*6.5),hot=new Set(act.flatMap(k=>GL[k]||[]));for(const k in C){const m=C[k];m.emissive.copy(hot.has(m)?glow:blk);m.emissiveIntensity=hot.has(m)?.15+.6*pu:0}
   C.seal.color.copy(lin(S.seal>.5?0xd1341b:0x333c3e));water(dt,S,ty)}
  function aim(){const[,p,t,d]=VW[view],gt=lastT==='gt',k=Math.max(1,1.35/cam.aspect);goal.t.set(...t);if(gt&&view!==3)goal.t.y+=view===1?.9:1.3;if(gt&&view===2){goal.t.set(0,3,0)}goal.p.set(...p).normalize().multiplyScalar(d*k*(gt&&view!==3?1.2:1)).add(goal.t);goal.on=1;Z.moved=false;Z.base(goal.p.distanceTo(goal.t));Z.fit();if(still){cam.position.copy(goal.p);ctl.target.copy(goal.t);goal.on=0;once()}}
- ctl.addEventListener('start',()=>goal.on=0);const Z=zoom3d(box,cam,ctl,()=>aim());
+ ctl.addEventListener('start',()=>goal.on=0);const Z=zoom3d(box,cam,ctl,()=>aim());WTR.btn(box);
  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w){R.setSize(2,2,false);return}R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Z.moved){R.render(scene,cam);return}aim()};
  const once=()=>{const s=__v.st();ctl.update();R.render(scene,cam);labels(s.S,s.ty,s.act)};
  new ResizeObserver(size).observe(box);cam.position.set(-5,5,9);size();set=aim;let last=0;

@@ -96,7 +96,7 @@ const vs=valve(-3.02,1.75,.75,.24),ve=valve(3.05,1.75,-.77,.14),vc=valve(2.3,1.1
 const ym=mt(0xf2c94c,.1,.5),arw=grp(W,0,5.2,0);mesh(new T.TorusGeometry(.78,.04,8,48,PI*1.5),ym,arw).rotation.x=H;const tip=mesh(new T.ConeGeometry(.12,.28,18),ym,arw);
 
 // ---- 水と空気の粒。水の道は1本ずつ決めておき、発電では順に、揚水では逆に進む ----
-const NP=innerWidth<700?520:900,pp=pts(NP,.1),cw=lin(0x9fe6ff),cair=lin(0xfff2b0),ccool=lin(0x56bccb),onC=lin(0x3fbf6f),offC=lin(0xe2492f),rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)},Q=range(0,NP-1,NP-1,i=>({s:rnd(i),e:rnd(i+.31),h:rnd(i+.57),f:rnd(i+.83)*2*PI}));
+const NP=innerWidth<700?520:900,pp=k.wpts(NP,.1),cw=lin(0x9fe6ff),cair=lin(0xfff2b0),ccool=lin(0x56bccb),onC=lin(0x3fbf6f),offC=lin(0xe2492f),rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)},Q=range(0,NP-1,NP-1,i=>({s:rnd(i),e:rnd(i+.31),h:rnd(i+.57),f:rnd(i+.83)*2*PI}));
 const path=(q,s)=>{const rr=.84*Math.sqrt(q.h);if(s<.16){const x=6.5*(1-s/.16);return[x,R0*rr*Math.sin(q.f),-C0-R0*rr*Math.cos(q.f)]}
  const aE=PI+q.e*2*PI*.96;if(s<.5){const g=(s-.16)/.34,a=PI+(aE-PI)*Math.min(1,g*1.25),p=(a-PI)/(2*PI),z=Math.max(0,(g-.75)/.25),r=Rc(p)-Rs(p)*rr*Math.cos(q.f)*-1;return at(a+z*.3,r*(1-z)+1.7*z,Rs(p)*rr*Math.sin(q.f)*(1-z)+(q.h-.5)*.32*z)}
  if(s<.6){const g=(s-.5)/.1;return at(aE+.3+.42*g,1.7-.45*g,(q.h-.5)*(.32-.04*g))}

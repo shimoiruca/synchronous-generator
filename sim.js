@@ -27,7 +27,7 @@ function simStep(S,U,dt){
     const e=raw-sg*(S.u||0);const un=uP+S.ui;if(!((S.pset+un>lim&&e>0)||(S.pset+un<0&&e<0)))S.ui+=U.kis*(S.cb&&U.mode==='grid'?6:1)*e*dt;S.u=clamp(un,-S.pset,lim-S.pset);cmd=S.pset+S.u}else{S.u=0;S.ui=0}
   S.cmd=cmd;S.g=clamp(S.g+clamp((cmd-S.g)/.15,-1/U.tc,.12)*dt,0,1.05);
   // --- 水圧管と水車 ---
-  if(S.g<.01){S.q+=(S.g-S.q)*Math.min(1,dt/.05);S.h=1}else{const n=40,hh=dt/n;let q=S.q;for(let i=0,k=S.g<.1?8:1,s=dt/k;i<k;i++)q+=(1-(q/S.g)**2)*s/U.tw;S.q=clamp(q,0,S.g*1.7);S.h=(S.q/S.g)**2}
+  if(S.g<.01){S.q+=(S.g-S.q)*Math.min(1,dt/.05);S.h=1}else{const n=40,hh=dt/n;let q=S.q;for(let i=0,k=S.g<.1?8:1,s=dt/k;i<k;i++)q+=((U.hd||1)-(q/S.g)**2)*s/U.tw;S.q=clamp(q,0,S.g*1.7);S.h=(S.q/S.g)**2}
   const Tm=M.At*S.h*S.q*Math.max(0,1.9-.9*S.w),Te=S.cb?S.P/Math.max(S.w,.1):0;
   const brk=!S.on&&S.w>0?(S.w<.3?.12:.02):0;S.Pm=Tm*S.w;
   S.w=Math.max(0,S.w+(Tm-M.loss*S.w**1.5-Te-brk-(S.cb?(U.mode==='grid'?20*(S.w-ws):1*(S.w-1)):0))*dt/(2*M.H));

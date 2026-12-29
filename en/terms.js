@@ -292,6 +292,8 @@ Float charging|float charge|dc-top|Keeps the battery full in use
 Automatic power factor regulator|APFR, PF controller|ap-top|Moves 90R to hold the power factor
 Automatic reactive power regulator|AQR, var controller|ap-top|Moves 90R to hold reactive power
 PSVR|power system voltage regulator|ap-top|Holds the sending-end voltage
+Automatic power regulator|device 91|ep-top|Moves 65P to hold the power
+Automatic load regulator|ALR|ep-top|Matches the output to a target
 Trip coil|trip coil|dc-top|Magnet that opens a breaker
 Crossflow turbine|Banki, Ossberger|xw-top|Water crosses a drum runner twice
 Small hydro|micro hydro|xw-top|Generation on canals and small streams

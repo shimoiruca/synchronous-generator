@@ -457,7 +457,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <svg viewBox="0 0 504 310" id="bd-gov" role="img" aria-label="調速機のブロック線図"></svg></div>
 <p class="bdg"><span><i class="n1"></i>いま働いている</span><span><i class="n2"></i>休んでいる</span><span><i class="n3"></i>止めている</span></p><div id="bd-gov-b" class="exm" role="group" aria-label="GOVのブロック図の操作"></div><p id="bd-gov-n" class="say" role="status"></p><p>油が羽根を動かす様子は<a href="#go-top">「調速機」のページ</a>で、回る重さの働きは<a href="#iz-top">はずみ車効果</a>で見られます。</p><h3>PIDは、3つの見方を足したもの</h3><table><thead><tr><th>記号</th><th>見ているもの</th><th>自動車の運転なら</th><th>強くしすぎると</th></tr></thead><tbody><tr><th>P 比例</th><td>いまの差</td><td>遅いほど、強く踏む</td><td>踏みすぎて、速くなったり遅くなったりをくり返す</td></tr><tr><th>I 積分</th><td>たまった差</td><td>まだ少し遅いので、じわじわ踏み足す</td><td>行き過ぎてから戻るので、落ち着くのが遅れる</td></tr><tr><th>D 微分</th><td>差の変わり方</td><td>急に落ち始めたら、早めに踏む</td><td>小さなゆれにも反応し、羽根がこまかく動く</td></tr></tbody></table>
 <h3>水には「逆の動き」がある</h3><p>羽根を急に開くと、羽根の所の水圧がいったん下がります。水圧管の中の重い水が、すぐには速くならないからです。そのため、開いた直後は<b>水車の力が一度減ってから、増えます</b>。GOVを強くしすぎると、この間にさらに開いてしまい、ゆれが大きくなります。閉じるときは逆に、水圧が上がります(<a href="#z-top">閉鎖時間</a>)。</p>
-<h3>速度調定率:わざと差を残す</h3><p>負荷が増えたとき、元の速度へぴったり戻さず、少しだけ低いところで止めます。<b>何台もの発電機で負荷を分け合うため</b>です。式と、分け合うしくみは<a href="#gl-c">「調速機」のページ</a>で説明しています。</p></div>
+<h3>速度調定率:わざと差を残す</h3><p>負荷が増えたとき、元の速度へぴったり戻さず、少しだけ低いところで止めます。<b>何台もの発電機で負荷を分け合うため</b>です。式と、分け合うしくみは<a href="#gl-c">「調速機」のページ</a>で説明しています。</p><h3>91・ALR(電力の調整)</h3><p>系統につないだあとは、65Pを自動で動かして、電力を目標に保つこともあります。羽根を動かすのは、このときもGOVです。<a href="#ep-top">有効電力</a>で説明しています。</p></div>
 <div id="av-4"><h2>系統につながると、つまみの意味が変わる</h2><p>大きな電力系統には、たくさんの発電機がつながっています。1台が力を変えても、全体の周波数はほとんど動きません。その代わりに、<b>電力の出方</b>が変わります。</p>
 <table><thead><tr><th></th><th>1台だけで運転(単独運転)</th><th>系統につないで運転(並列運転)</th></tr></thead><tbody><tr><th>65P(GOV)を上げる</th><td>周波数が上がる</td><td><b>有効電力 P</b> が増える。周波数はほぼ同じ</td></tr><tr><th>90R(AVR)を上げる</th><td>電圧が上がる</td><td><b>無効電力 Q</b> が増える。電圧の変わり方は、系統が強いほど小さい</td></tr><tr><th>P と Q を決めるもの</th><td>つないだ負荷</td><td>65P と 90R</td></tr></tbody></table>
 <h3>大勢でこぐ自転車にたとえると</h3><p>大勢で1台の長い自転車をこいでいると、1人が強く踏んでも速さはほとんど変わりません。強く踏んだ人の<b>負担が増える</b>だけです。発電機も同じで、水を増やすと速く回るのではなく、受け持つ電力が増えます。</p>
@@ -477,6 +477,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div class="band" id="sh-top"><div class="in" id="sh-in"></div></div>
 <div class="band" id="av-top"><div class="in" id="av-in"></div></div>
 <div class="band" id="ap-top"><div class="in" id="ap-in"></div></div>
+<div class="band" id="ep-top"><div class="in" id="ep-in"></div></div>
 </section>
 
 <section class="page" id="p-governor" hidden>
@@ -537,7 +538,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div id="nu-b"><h2>水力発電所の番号を、役目で分けて覚える</h2><table class="nu-t"><thead><tr><th>役目</th><th>番号</th><th>見られるページ</th></tr></thead><tbody>
 <tr><th>始動と停止を指令する</th><td><b>1</b> 主幹制御器、<b>3</b> 操作スイッチ、<b>4</b> 主制御回路、<b>5</b> 停止、<b>43</b> 切替スイッチ</td><td><a href="#sequence">運転</a></td></tr>
 <tr><th>水と油を動かす</th><td><b>21</b> 入口弁、<b>20</b> 補機弁、<b>33</b> 位置・油面、<b>63</b> 圧力、<b>69</b> 流量、<b>88</b> ポンプの電磁接触器</td><td><a href="#valve">入口弁</a>、<a href="#oilunit">圧油装置</a></td></tr>
-<tr><th>速度と出力を決める</th><td><b>65</b> 調速装置、<b>65P</b> 負荷設定器、<b>77</b> 負荷制限、<b>12</b> 過速度、<b>13</b> 同期速度、<b>14</b> 低速度</td><td><a href="#governor">調速機</a>、<a href="#gl-top">ガバナフリーと負荷制限</a></td></tr>
+<tr><th>速度と出力を決める</th><td><b>65</b> 調速装置、<b>65P</b> 負荷設定器、<b>77</b> 負荷制限、<b>91</b> 自動電力調整、<b>12</b> 過速度、<b>13</b> 同期速度、<b>14</b> 低速度</td><td><a href="#governor">調速機</a>、<a href="#gl-top">ガバナフリーと負荷制限</a></td></tr>
 <tr><th>電圧を決める</th><td><b>90</b> 自動電圧調整器、<b>90R</b> 電圧設定器、<b>41</b> 界磁遮断器、<b>31</b> 初期励磁の切替、<b>55</b> 自動力率調整</td><td><a href="#simulator">運転盤</a>、<a href="#exciter">励磁装置</a></td></tr>
 <tr><th>系統につなぐ</th><td><b>25</b> 同期検出、<b>52</b> 交流遮断器、<b>89</b> 断路器</td><td><a href="#y-top">同期投入</a>、<a href="#sy-top">屋外の開閉設備</a></td></tr>
 <tr><th>電気の異常を見つける</th><td><b>87</b> 差動、<b>64</b> 地絡過電圧、<b>51</b> 過電流、<b>59</b> 過電圧、<b>27</b> 不足電圧、<b>40</b> 界磁喪失、<b>46</b> 逆相電流、<b>56</b> 脱調</td><td><a href="#fault">事故・保護</a>、<a href="#mc-top">主回路と保護</a></td></tr>
@@ -800,8 +801,8 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
-{const en=LANG==='en',both=['m3','lib','wt','kit3d','vaneflow','relief','hm3','real','pt3','av3','bt','bg3','det','bq3','pl3','gl3','cl3','sy3','tr3','wild','geo3','iv3','fp3','ng3','is3','voice','bu3','sp3','sv3','pn3','dm3','hs3','dc3','xw3','kp3','apf'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib wt real audio runner velo hill air model theory sim panel lab gl fc gov3d react valve valve3d ds kaplan kit3d fr3d gw3d oil3d dt rv oilhead vaneflow vaneui vf3d gd pt3 pt bg3 bg det bq3 pl3 gl3 cl3 sy3 tr3 wild geo3 iv3 fp3 ng3 is3 bq sv3 sv ag cr pl ts bu3 bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr m3 nb sa ol vb nd cm sy cv dm3 hs3 dc3 xw3 kp3 fl is iv ng sp3 sp cf dy rx lx sx bt bd av3 av apf as tags one pn3 deck drill terms movie home voice exam hm3').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+{const en=LANG==='en',both=['m3','lib','wt','kit3d','vaneflow','relief','hm3','real','pt3','av3','bt','bg3','det','bq3','pl3','gl3','cl3','sy3','tr3','wild','geo3','iv3','fp3','ng3','is3','voice','bu3','sp3','sv3','pn3','dm3','hs3','dc3','xw3','kp3','apf','pwr'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
+const L=((en?'page ':'')+'lib wt real audio runner velo hill air model theory sim panel lab gl fc gov3d react valve valve3d ds kaplan kit3d fr3d gw3d oil3d dt rv oilhead vaneflow vaneui vf3d gd pt3 pt bg3 bg det bq3 pl3 gl3 cl3 sy3 tr3 wild geo3 iv3 fp3 ng3 is3 bq sv3 sv ag cr pl ts bu3 bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr m3 nb sa ol vb nd cm sy cv dm3 hs3 dc3 xw3 kp3 fl is iv ng sp3 sp cf dy rx lx sx bt bd av3 av apf pwr as tags one pn3 deck drill terms movie home voice exam hm3').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 <script>// 日付と時刻。ホームのボタンの下に、スマホでも出す
 {const wd=LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','月','火','水','木','金','土'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const c=()=>{let e=document.getElementById('hm-ck');if(!e){const a=document.querySelector('#p-home .hm-b');if(!a)return;e=document.createElement('p');e.id='hm-ck';a.after(e)}const d=new Date(),t=d.toTimeString().slice(0,8),x=LANG==='en'?`${wd[d.getDay()]}, ${mo[d.getMonth()]} ${d.getDate()}  ${t}`:`${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}） ${t}`;if(e.textContent!==x)e.textContent=x};c();setInterval(c,1000)}</script>

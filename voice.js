@@ -1,0 +1,13 @@
+// ご意見のページ(日英で共通)。FORMにGoogleフォームの回答用URLを入れると、ページと入口が出る
+{const FORM='';
+const L=(a,b)=>LANG==='en'?b:a,ls=document.querySelectorAll('.vo-a');
+if(!FORM)ls.forEach(a=>a.hidden=true);
+$('vo-in').innerHTML=`<p>${L('このサイトを直していくために、使ってみて気づいたことを教えてください。1つだけでも、短い文でもかまいません。','Tell us what you noticed while using this site so it can be improved. One short sentence is enough.')}</p>
+<div class="vo-g">${L([['まちがいの指摘','式、数値、説明、用語のまちがい。正しい内容や根拠の資料が分かれば、いっしょに書いてください。'],['追加してほしい内容','取り上げてほしい機器、現象、計算、試験の論点。'],['分かりにくい所','どの説明や3Dで止まったか。何が分からなかったかを、そのまま書いてください。'],['動作の不具合','画面がくずれる、ボタンが押せない、3Dが出ないなど。使っている機種とブラウザもあると、原因を探しやすくなります。']],[['Mistakes','Errors in formulas, values, explanations or terms. Add the correct information or a source if you know it.'],['Things to add','Equipment, phenomena, calculations or exam topics you would like covered.'],['Hard to follow','Which explanation or 3D view stopped you, and what was unclear.'],['Something broken','Broken layout, buttons that do not respond, 3D that does not appear. Your device and browser help us find the cause.']]).map(([a,b])=>`<div><h2>${a}</h2><p>${b}</p></div>`).join('')}</div>
+<div id="vo-l" hidden><h2>${L('直前に見ていたページ','The page you were just viewing')}</h2><p><b id="vo-n"></b> <button id="vo-c">${L('コピーする','Copy')}</button></p><p class="note">${L('フォームの「どのページのことですか」に貼り付けると、場所が正しく伝わります。','Paste this into “Which page is this about?” in the form.')}</p></div>
+<p class="vo-b"><a class="btn" id="vo-f" target="_blank" rel="noopener">${L('意見を書く(Googleフォームを開く)','Write feedback (opens Google Forms)')}</a></p>
+<p class="note">${L('名前や連絡先は書かなくても送れます。書いた内容は、このサイトを作っている人だけが読みます。返事はできないことがあります。勤務先の設備の情報や、個人が分かる情報は書かないでください。','You can send feedback without a name or contact details. Only the person who makes this site reads it, and you may not get a reply. Please leave out information about your employer’s equipment and anything that identifies a person.')}</p>`;
+if(FORM)$('vo-f').href=FORM;
+onShow.voice=()=>{const l=store.get('syncgen-last',''),p=l&&$('p-'+l),h=p?.querySelector('h1')?.textContent.trim(),g=p?.querySelector('.dk-g:not([hidden]) button[aria-pressed=true]')?.textContent.trim();$('vo-l').hidden=!h;$('vo-n').textContent=h?h+(g?L(' の ',' / ')+g:''):'';$('vo-c').textContent=L('コピーする','Copy')};
+$('vo-c').onclick=async()=>{const n=$('vo-n');try{await navigator.clipboard.writeText(n.textContent);$('vo-c').textContent=L('コピーしました','Copied')}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);$('vo-c').textContent=L('選びました。コピーしてください','Selected. Press copy')}};
+if(cur==='voice')onShow.voice()}

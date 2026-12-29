@@ -29,6 +29,7 @@
 ['nd-top','Fatigue crack','Applies Paris\' law to a surface crack in a flat plate','Exponent 3, growth threshold 3 MPa√m','The real runner shape, residual stress, corrosion in water'],
 ['cm-top','Remaining life','Straight-line fit with a 95% prediction band','The data are schematic, made with random numbers','Cases where the change speeds up'],
 ['sa-top','Ventilation time','Formula assuming the air mixes at once','Oxygen in outside air 21%','Dead air, cases where oxygen keeps being used up inside'],
+['sp-top','Speed sensing','Frequency is proportional to poles or teeth times speed; voltage is proportional to speed','Rated 300 min⁻¹, 20 poles, 60 teeth; relay settings are examples','Wheel runout, noise and signal processing delay'],
 ['tr-top','Conservator oil level','Volume change = oil volume × expansion coefficient × temperature change','20 m³ of oil, 0.00075 per °C, 2.4 m³ conservator','Expansion of the tank and pipes; uneven oil temperature'],
 ['ng-top','Neutral grounding','Resistor and capacitive currents combined 90° apart','11 kV, 25 MVA, 0.35 µF per phase, 50 Hz, transformer ratio 50','Fault resistance; solid-grounding currents use assumed reactances'],
 ['is-top','Screen loss','Loss is proportional to the square of velocity','Head 100 m, flow 40 m³/s, velocity 1.0 m/s','Type of debris and how it sticks']]]];

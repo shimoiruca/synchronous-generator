@@ -214,6 +214,9 @@ Vortex rope|draft tube vortex|dp-top|Helical vortex in the center of the draft t
 Load rejection test|load rejection|lr-top|Cutting load to check speed and pressure rise
 Third harmonic|third harmonic|gf-top|Used to detect ground faults near the neutral
 100% ground fault protection|100% stator ground fault|gf-top|Protecting the whole winding with fundamental and third harmonic
+PMG|permanent magnet generator|sp-top|Small generator with magnets that gives a speed signal or power
+SSG|speed signal generator|sp-top|Counts gear teeth to turn speed into an electrical signal
+Pickup|magnetic pickup|sp-top|Sensor that gives voltage as gear teeth pass
 Neutral grounding|neutral grounding, earthing|ng-top|How the common point of the three phases is connected to earth
 Grounding transformer|grounding transformer|ng-top|Makes a small secondary resistor look large from the primary
 Arc-suppression reactor|petersen coil|ng-top|Cancels capacitive current so the arc goes out

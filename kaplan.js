@@ -27,16 +27,22 @@ function build(){
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,90),ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;
  const hm=new T.HemisphereLight(0xe8fbff,0x5d7476,1.1);scene.add(hm);const a=new T.DirectionalLight(0xfff3e2,2);a.position.set(-5,9,8);scene.add(a);const b=new T.DirectionalLight(0x9fe4ee,1);b.position.set(6,4,-8);scene.add(b);REAL.scene(T,scene,hm,a,b);
  const lin=h=>new T.Color(h).convertSRGBToLinear(),mt=REAL.auto(T);
- const C={shaft:mt(0xb9c5c6,.5,.35),hub:mt(0x5f8f99,.3,.45),cut:mt(0xdb3a20,.05,.7),cut2:mt(0xf2c14e,.05,.6),head:mt(0x4f7f8a,.3,.5),pin:mt(0x8fa3a5,.5,.35),pout:mt(0xcfd8d8,.6,.3),pis:mt(0xf0f3f2,.3,.35),ch:mt(0x2f9e85,.2,.5),link:mt(0xc9a227,.4,.4),blade:mt(0xd6cdbd,.92,.27),bush:mt(0xe3b85a,.5,.4),oilR:mt(0xc8452e,.1,.6,{transparent:true,opacity:.5,depthWrite:false}),oilB:mt(0x3f7fc0,.1,.6,{transparent:true,opacity:.42,depthWrite:false}),gen:mt(0x9fc4c8,.1,.6,{transparent:true,opacity:.16,depthWrite:false}),box:mt(0xe7ebe6,.1,.5),ptr:mt(0xff5a3c,.1,.5)};
+ const rm=(n,x={})=>{const[c,m,r,q]=REAL.P[n];return REAL.mat(new T.MeshStandardMaterial({color:lin(c),metalness:m,roughness:r,side:T.DoubleSide,...x}),q)},zn=rm('zinc');
+ const C={shaft:rm('shaft'),hub:mt(0x5f8f99,.3,.45),cut:rm('cut'),cut2:rm('cuty'),head:rm('paint'),pin:rm('steel'),pout:rm('shaft'),pis:rm('steel'),ch:mt(0x2f9e85,.2,.5),link:mt(0xc9a227,.4,.4),blade:mt(0xd6cdbd,.92,.27),bush:rm('bronze'),oilR:mt(0xc8452e,.1,.6,{transparent:true,opacity:.5,depthWrite:false}),oilB:mt(0x3f7fc0,.1,.6,{transparent:true,opacity:.42,depthWrite:false}),gen:mt(0x9fc4c8,.1,.6,{transparent:true,opacity:.16,depthWrite:false}),box:mt(0xe7ebe6,.1,.5),ptr:mt(0xff5a3c,.1,.5)};
  const mesh=(g,m,p=scene,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o},H=Math.PI/2,bx=(w,h,d,m,p,x,y,z)=>mesh(new T.BoxGeometry(w,h,d),m,p,x,y,z),cy=(r,l,m,p,x,y,z,ax='y',r2=r,s=32)=>{const o=mesh(new T.CylinderGeometry(r2,r,l,s),m,p,x,y,z);if(ax==='x')o.rotation.z=H;if(ax==='z')o.rotation.x=H;return o};
  // 手前(+z)側の130°を切り欠いた回転体。φ=0が+z
  function lat(prof,m,p=scene,full,cap){const v=prof.map(q=>new T.Vector2(...q)),cl=[...v,v[0]],s=48*RAD,l=230*RAD;if(full)return mesh(new T.LatheGeometry(cl,56),m,p);const g=new T.Group();p.add(g);mesh(new T.LatheGeometry(cl,60,s,l),m,g);for(const e of[s,s+l])mesh(new T.ShapeGeometry(new T.Shape(v)),cap||C.cut,g).rotation.y=e-H;return g}
  const re=(r1,r2,y1,y2)=>[[r1,y1],[r2,y1],[r2,y2],[r1,y2]];
  // 主軸、ハブ(サーボのシリンダを兼ねる)
- lat(re(.36,.52,2.55,5.2),C.shaft);lat(re(.36,.8,2.35,2.55),C.shaft);lat([[.34,2.1],[.66,2.1],[.66,.9],[.2,.9],[.2,.84],[.95,.72],[1.02,.36],[1.02,.3],[.86,.25],[.86,-.5],[.5,-1.25],[0,-1.4],[0,-1.55],[.6,-1.4],[1.04,-.4],[1.16,0],[1.1,.5],[.88,.95],[.84,2.35],[.34,2.35]],C.hub);
+ // 主軸は鍛鋼の削り出し。つばの付け根に丸みを付け、ボルトでハブに締める
+ lat([[.36,2.35],[.84,2.35],[.84,2.53],[.82,2.55],[.64,2.55],[.57,2.6],[.53,2.7],[.52,2.84],[.52,3.32],[.56,3.34],[.56,4.76],[.52,4.78],[.52,5.14],[.5,5.2],[.36,5.2]],C.shaft);
+ const bol=(R1,y,n,s,h,m=zn)=>{const L=range(0,n-1,n-1,i=>(i+.5)*360/n).filter(a=>a>51&&a<275),o=new T.InstancedMesh(new T.CylinderGeometry(s,s,h,6),m,L.length),q=new T.Matrix4();L.forEach((a,i)=>o.setMatrixAt(i,q.makeTranslation(R1*Math.sin(a*RAD),y,R1*Math.cos(a*RAD))));o.frustumCulled=false;scene.add(o)};bol(.73,2.585,20,.035,.07);bol(.73,2.63,20,.02,.06,C.shaft);lat([[.34,2.1],[.66,2.1],[.66,.9],[.2,.9],[.2,.84],[.95,.72],[1.02,.36],[1.02,.3],[.86,.25],[.86,-.5],[.5,-1.25],[0,-1.4],[0,-1.55],[.6,-1.4],[1.04,-.4],[1.16,0],[1.1,.5],[.88,.95],[.84,2.35],[.34,2.35]],C.hub);
  lat(re(3.02,3.2,-1.1,1.1),C.head);const gen=lat(re(1.1,2.5,3.5,4.6),C.gen,scene,true);
  // 圧油導入装置(静止)。下の室=戻り側(外管)、上の室=送り側(内管)
  lat([[.3,5.38],[.95,5.38],[.95,7.3],[.2,7.3],[.2,7.15],[.75,7.15],[.75,6.5],[.2,6.5],[.2,6.3],[.75,6.3],[.75,5.6],[.3,5.6]],C.head);
+ // 箱のふた、つばとボルト、配管のフランジ
+ lat([[.75,7.28],[1.03,7.28],[1.03,7.36],[.24,7.36],[.24,7.3],[.75,7.3]],C.head);lat(re(.95,1.05,5.38,5.46),C.head);lat(re(.95,1.0,6.36,6.44),C.head);bol(.99,7.385,18,.022,.05);bol(1.0,5.48,18,.02,.04);
+ for(const y of[6.82,5.95])for(const[x,w]of[[1.02,.05],[1.62,.045],[1.69,.045],[2.37,.05]])cy(.2,w,x>1.5&&x<2?zn:C.head,scene,x,y,0,'x');
  for(const[r,y]of[[.3,5.49],[.2,6.4],[.2,7.22]])lat(re(r-.02,r+.1,y-.07,y+.07),C.bush);
  const oA=lat(re(.17,.74,6.51,7.14),C.oilR,scene,false,C.oilR),oB=lat(re(.3,.74,5.61,6.29),C.oilB,scene,false,C.oilB);
  cy(.12,1.5,C.head,scene,1.65,6.82,0,'x');cy(.12,1.5,C.head,scene,1.65,5.95,0,'x');bx(.7,1.5,.7,C.box,scene,2.75,6.38,0);const spool=cy(.14,.5,C.ptr,scene,2.75,6.4,.4);

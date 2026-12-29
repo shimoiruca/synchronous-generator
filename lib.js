@@ -75,7 +75,7 @@ $('lang').onclick=()=>{const l=LANG==='en'?'ja':'en';try{localStorage.setItem('s
 // 3Dの拡大・縮小: ホイール、2本指、ボタン。動かした後は、画面の大きさが変わっても見ている所を保つ
 // 3Dの描画は、サイト全体で1つのWebGLの枠を使い回す。ブラウザは同時に持てる枠の数に上限があり、
 // 画面ごとに作ると、先に開いた3Dが消えることがある。各画面は2Dのキャンバスを持ち、描いた絵を写し取る
-const GLV=T=>{const G=GLV.g||(GLV.g=new T.WebGLRenderer({antialias:true,alpha:true})),cv=document.createElement('canvas'),cx=cv.getContext('2d');let pr=1,w=2,h=2;
+const GLV=T=>{const G=GLV.g||(GLV.g=Object.assign(new T.WebGLRenderer({antialias:true,alpha:true}),{localClippingEnabled:true})),cv=document.createElement('canvas'),cx=cv.getContext('2d');let pr=1,w=2,h=2;
  const o={domElement:cv,outputEncoding:T.sRGBEncoding,toneMapping:T.ACESFilmicToneMapping,toneMappingExposure:1,setPixelRatio(v){pr=v},setSize(a,b){w=Math.max(1,Math.floor(a));h=Math.max(1,Math.floor(b));const W=Math.floor(w*pr),H=Math.floor(h*pr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}},
   render(sc,cam){if(GLV.w!==w||GLV.h!==h||GLV.p!==pr){G.setPixelRatio(pr);G.setSize(w,h,false);GLV.w=w;GLV.h=h;GLV.p=pr}G.outputEncoding=o.outputEncoding;G.toneMapping=o.toneMapping;G.toneMappingExposure=o.toneMappingExposure;sc.userData.rl?.();G.render(sc,cam);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(G.domElement,0,0)}};return o};
 const zoom3d=(box,cam,ctl,home)=>{ctl.enableZoom=ctl.enablePan=true;ctl.zoomSpeed=1.1;let d0=10;const o={moved:false,base(d){d0=d;ctl.minDistance=d*.08;ctl.maxDistance=d*3},fit(){const d=cam.position.distanceTo(ctl.target);if(d>ctl.maxDistance)ctl.maxDistance=d}};

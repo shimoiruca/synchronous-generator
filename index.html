@@ -662,6 +662,7 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 @media(max-width:700px){#fb>div{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}#fb-s{grid-column:1/-1;grid-row:1;gap:4px 14px}#fb label{font-size:13px}#fb-r{font-size:13px;gap:0 12px}}</style><div><div id="fb-p"><button data-n="80" data-h="400">低 80</button><button data-n="180" data-h="130">中 180</button><button data-n="300" data-h="50">高 300</button></div><div id="fb-s"><label for="fb-n">比速度 <output id="fb-n-v"></output><input type="range" id="fb-n" min="60" max="340" step="5"></label><label for="fb-h">落差 <output id="fb-h-v"></output><input type="range" id="fb-h" min="30" max="500" step="10"></label><label for="fb-q">出力 <output id="fb-q-v"></output><input type="range" id="fb-q" min="5" max="200" step="5"></label></div><button id="fb-x" aria-expanded="true">たたむ</button><div id="fb-r"></div></div></div><div class="band" id="bh-top"><div class="in" id="bh-in"></div></div>
 <div class="band" id="rd-top"><div class="in" id="rd-in"></div></div>
 <div class="band" id="pw-top"><div class="in" id="pw-in"></div></div><div id="ts-a"></div>
+<div class="band" id="xw-top"><div class="in" id="xw-in"></div></div>
 <div class="band" id="iv-top"><div class="in" id="iv-in"></div></div>
 <div class="band" id="dp-top"><div class="in" id="dp-in"></div></div>
 </section>
@@ -773,9 +774,11 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <div class="band" id="mc-top"><div class="in" id="mc-in"></div></div>
 <div class="band" id="tr-top"><div class="in" id="tr-in"></div></div>
 <div class="band" id="sy-top"><div class="in" id="sy-in"></div></div>
+<div class="band" id="dc-top"><div class="in" id="dc-in"></div></div>
 </section>
 <section class="page" id="p-water" hidden><h1>水路と土木設備</h1>
 <div class="band" id="cv-top"><div class="in" id="cv-in"></div></div>
+<div class="band" id="hs-top"><div class="in" id="hs-in"></div></div>
 <div class="band" id="fl-top"><div class="in" id="fl-in"></div></div>
 <div class="band" id="dm-top"><div class="in" id="dm-in"></div></div>
 <div class="band" id="is-top"><div class="in" id="is-in"></div></div>
@@ -796,8 +799,8 @@ figure{margin:0;background:var(--pane);border-radius:8px;padding:16px;align-self
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 // 英語表示では、本文を en/page.js で差し替え、日本語を含むスクリプトは en/ の版を読む
-{const en=LANG==='en',both=['m3','lib','kit3d','vaneflow','relief','hm3','real','pt3','av3','bt','bg3','det','bq3','pl3','gl3','cl3','sy3','tr3','wild','geo3','iv3','fp3','ng3','is3','voice','bu3','sp3','sv3','pn3','dm3'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
-const L=((en?'page ':'')+'lib real audio runner velo hill air model theory sim panel lab gl fc gov3d react valve valve3d ds kaplan kit3d fr3d gw3d oil3d dt rv oilhead vaneflow vaneui vf3d gd pt3 pt bg3 bg det bq3 pl3 gl3 cl3 sy3 tr3 wild geo3 iv3 fp3 ng3 is3 bq sv3 sv ag cr pl ts bu3 bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr m3 nb sa ol vb nd cm sy cv dm3 fl is iv ng sp3 sp cf dy rx lx sx bt bd av3 av as tags one pn3 deck drill terms movie home voice exam hm3').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
+{const en=LANG==='en',both=['m3','lib','kit3d','vaneflow','relief','hm3','real','pt3','av3','bt','bg3','det','bq3','pl3','gl3','cl3','sy3','tr3','wild','geo3','iv3','fp3','ng3','is3','voice','bu3','sp3','sv3','pn3','dm3','hs3','dc3','xw3'],go=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.async=false;s.onload=s.onerror=r;document.head.append(s)});
+const L=((en?'page ':'')+'lib real audio runner velo hill air model theory sim panel lab gl fc gov3d react valve valve3d ds kaplan kit3d fr3d gw3d oil3d dt rv oilhead vaneflow vaneui vf3d gd pt3 pt bg3 bg det bq3 pl3 gl3 cl3 sy3 tr3 wild geo3 iv3 fp3 ng3 is3 bq sv3 sv ag cr pl ts bu3 bu dp et rm explode stator winding cl di kd rotor rwind inertia bh rd exciter brushless xl systems seq devno bs rc fault hammer relief ops gf lr tr m3 nb sa ol vb nd cm sy cv dm3 hs3 dc3 xw3 fl is iv ng sp3 sp cf dy rx lx sx bt bd av3 av as tags one pn3 deck drill terms movie home voice exam hm3').split(' ').map(f=>go((en&&!both.includes(f)?'en/':'')+f+'.js'));Promise.all(L).then(()=>document.documentElement.classList.remove('wait'))}
 </script>
 <script>// 日付と時刻。ホームのボタンの下に、スマホでも出す
 {const wd=LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','月','火','水','木','金','土'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const c=()=>{let e=document.getElementById('hm-ck');if(!e){const a=document.querySelector('#p-home .hm-b');if(!a)return;e=document.createElement('p');e.id='hm-ck';a.after(e)}const d=new Date(),t=d.toTimeString().slice(0,8),x=LANG==='en'?`${wd[d.getDay()]}, ${mo[d.getMonth()]} ${d.getDate()}  ${t}`:`${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}） ${t}`;if(e.textContent!==x)e.textContent=x};c();setInterval(c,1000)}</script>

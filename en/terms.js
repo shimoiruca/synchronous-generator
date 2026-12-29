@@ -281,6 +281,17 @@ Rockfill dam|fill dam, core|dm-top|Piled rock with an earth core
 Earthfill dam|earth dam|dm-top|Dam built of soil
 Uplift|uplift pressure|dm-top|Seepage pushing the dam up
 Spillway|spillway|dm-top|Passes floods safely
+Conduit-type plant|canal type, diversion|hs-top|Makes the head with a long waterway
+Dam-type plant|dam type|hs-top|Makes the head with the dam
+Run-of-river|run of river|hs-top|Uses the river without storage
+Pondage type|regulating pond|hs-top|Shifts water within a day or so
+Reservoir type|reservoir|hs-top|Stores water across seasons
+Station supply|station service, auxiliary power|dc-top|Power that runs the plant
+DC supply|battery, charger|dc-top|Charger and battery for controls
+Float charging|float charge|dc-top|Keeps the battery full in use
+Trip coil|trip coil|dc-top|Magnet that opens a breaker
+Crossflow turbine|Banki, Ossberger|xw-top|Water crosses a drum runner twice
+Small hydro|micro hydro|xw-top|Generation on canals and small streams
 Sand trap|sand trap|cv-top|Slows the flow so that sand settles
 Headrace|headrace|cv-top|Waterway carrying water from the intake
 Flow-duration curve|flow-duration curve|fl-top|Daily flows of a year sorted by size

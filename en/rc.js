@@ -12,4 +12,4 @@ function draw(){[...$('rc-s').children].forEach((b,i)=>b.setAttribute('aria-pres
  $('rc-g').innerHTML=`<defs><marker id="rc-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--c3)"/></marker></defs>`+svg;
  $('rc-w').innerHTML=`<b>${E[0]}</b>: ${E[1]}`}
 $('rc-s').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;ev=+i;t=0;draw()};
-let last=0;const loop=ts=>{if(cur==='sequence'&&$('rc-g').getBoundingClientRect().width&&!still){t+=Math.min(.05,(ts-last)/1000);draw()}last=ts;requestAnimationFrame(loop)};draw();requestAnimationFrame(loop);window.__rc={set(i){ev=i;t=.8;draw()}}}
+let last=0;const loop=ts=>{if(cur==='sequence'&&$('rc-w').getBoundingClientRect().width&&!still){t+=Math.min(.05,(ts-last)/1000);draw()}last=ts;requestAnimationFrame(loop)};draw();requestAnimationFrame(loop);window.__rc={get x(){return{ev,t,E:EV[ev],N}},set(i){ev=i;t=.8;draw()}}}

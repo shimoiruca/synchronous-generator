@@ -19,4 +19,4 @@ function draw(){km=+$('bs-l').value;out('bs-l',km+' km');[...$('bs-s').children]
  const show=st>=4;$('bs-k').hidden=!show;$('bs-r').hidden=!show;
  if(show){const vRise=(vr-1)*100;$('bs-r').innerHTML=[['Charging reactive power (leading)',qc.toFixed(0)+' Mvar'],['Fraction of generator rating',(ab*100).toFixed(0)+'%'],['Receiving-end voltage rise',vRise.toFixed(1)+'%']].map(([p,q])=>`<div>${p}<b>${q}</b></div>`).join('');
   $('bs-w').innerHTML+=ab>uelLim?` <strong style="color:var(--red)">The charging reactive power exceeds the generator's (${Sg} MVA) underexcitation limit guide (30%).</strong> Split into shorter sections or connect a shunt reactor first.`:` The charging reactive power is within what the generator (${Sg} MVA) can absorb.`}}
-$('bs-s').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;st=+i;draw()};$('bs-l').oninput=draw;draw();window.__bs={set(o){if('st'in o)st=o.st;if('km'in o)$('bs-l').value=o.km;draw()}}}
+$('bs-s').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;st=+i;draw()};$('bs-l').oninput=draw;draw();window.__bs={get x(){return{st,km}},set(o){if('st'in o)st=o.st;if('km'in o)$('bs-l').value=o.km;draw()}}}

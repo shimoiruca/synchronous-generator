@@ -21,4 +21,4 @@ function draw(){km=+$('bs-l').value;out('bs-l',km+' km');[...$('bs-s').children]
  const show=st>=4;$('bs-k').hidden=!show;$('bs-r').hidden=!show;
  if(show){const vRise=(vr-1)*100;$('bs-r').innerHTML=[['充電の無効電力(進み)',qc.toFixed(0)+' Mvar'],['発電機の容量に対する割合',(ab*100).toFixed(0)+'%'],['受電端の電圧の上がり',vRise.toFixed(1)+'%']].map(([p,q])=>`<div>${p}<b>${q}</b></div>`).join('');
   $('bs-w').innerHTML+=ab>uelLim?` <strong style="color:var(--red)">充電の無効電力が、発電機(${Sg} MVA)の低励磁制限の目安(30%)を超えます。</strong>短い区間に分けるか、分路リアクトルを先に入れます。`:` 充電の無効電力は、発電機(${Sg} MVA)が吸える範囲に入っています。`}}
-$('bs-s').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;st=+i;draw()};$('bs-l').oninput=draw;draw();window.__bs={set(o){if('st'in o)st=o.st;if('km'in o)$('bs-l').value=o.km;draw()}}}
+$('bs-s').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;st=+i;draw()};$('bs-l').oninput=draw;draw();window.__bs={get x(){return{st,km}},set(o){if('st'in o)st=o.st;if('km'in o)$('bs-l').value=o.km;draw()}}}

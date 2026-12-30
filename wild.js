@@ -1,6 +1,7 @@
 // 山の断面にいる動物(日英で共通、小ネタ)。体は、太さの変わる管をつないで作る。向きは+x、足もとがy=0
 // WILD(k,置く動物,地面の高さh)。a: graze 草を食べる / look 見回す / walk 行き来する / hop はねる / dig 穴を掘る / sleep 眠る / fly 輪をえがいて飛ぶ
-function WILD(k,L,h){const{T,lin,scene}=k,PI=Math.PI,V=(...a)=>new T.Vector3(...a),
+const WSZ=.6,BSZ=.68;// 動物の大きさと、巣穴の太さ(もとの置き方に対する比)
+function WILD(k,L,h){L=L.map(o=>({...o,s:o.s*WSZ,v:(o.v||.16)*.75}));const{T,lin,scene}=k,PI=Math.PI,V=(...a)=>new T.Vector3(...a),
  // 部品: [組, [[x,y,z,太さ]…], 色, 横幅の比, 腹の色, 左右に写す]。組: b 胴、h 頭、t 尾、f 前足、r 後ろ足
  lg=(x,z,p,c,q='f')=>[q,p.map(([a,y,r])=>[x+a,y,z,r]),c,.9,0,1],eye=(x,y,z,r=.013)=>['h',[[x,y,z,r],[x+.004,y,z,r]],0x0c0a09,1,0,1],
  deer=(c,horn)=>({p:{h:[.32,.84],t:[-.42,.86],f:.74,r:.76},l:[['b',[[-.4,.79,0,.1],[-.33,.8,0,.155],[-.12,.79,0,.165],[.1,.78,0,.17],[.28,.81,0,.155],[.36,.84,0,.11]],c,.72,0xcdb592],['b',[[-.41,.76,0,.085],[-.47,.78,0,.07]],0xf3ece0,.9],['t',[[-.43,.86,0,.03],[-.5,.78,0,.03]],0xefe6d6,.8],['h',[[.25,.8,0,.13],[.38,.97,0,.085],[.47,1.14,0,.066]],c,.72,0xcdb592],['h',[[.44,1.18,0,.062],[.53,1.19,0,.068],[.65,1.13,0,.043],[.73,1.09,0,.034]],c,.78,0xe2d2b8],['h',[[.75,1.09,0,.022],[.765,1.09,0,.02]],0x15110f,1.1],['h',[[.44,1.24,.05,.02],[.41,1.29,.11,.034],[.39,1.32,.16,.01]],c,.5,0,1],eye(.56,1.205,.048),
@@ -33,6 +34,7 @@ function WILD(k,L,h){const{T,lin,scene}=k,PI=Math.PI,V=(...a)=>new T.Vector3(...
  step();scene.updateMatrixWorld(true);if(!still&&Z.length){const m=Z[0].q.b;m.frustumCulled=false;m.onBeforeRender=()=>{const n=performance.now(),d=Math.min(.1,(n-last)/1000);if(d<.004)return;last=n;t+=d;step()}}
  return{Z,step:d=>{t+=d;step()}}}
 // 断面にあける巣穴。P=[[x,y,半径]…] の道すじ。hole(切り口の穴の輪郭)と、奥の丸い内壁
-function BURROW(k,P,z,m,dp=1){const{T,scene}=k,cv=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(p[0],p[1],0)),false,'centripetal'),n=P.length*8,S=[],q=P.length-1;for(let i=0;i<=n;i++){const u=i/n,p=cv.getPoint(u),t=cv.getTangent(u),f=u*q,j=Math.min(q-1,Math.floor(f)),g=f-j;S.push([p.x,p.y,t.x,t.y,(P[j][2]*(1-g)+P[j+1][2]*g)*(1+.05*Math.sin(i*.7)+.035*Math.sin(i*1.3))])}
+function BURROW(k,P,z,m,dp=1){P=P.map(([x,y,r])=>[x,y-r*(1-BSZ),r*BSZ]);// 床の高さは変えない
+const{T,scene}=k,cv=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(p[0],p[1],0)),false,'centripetal'),n=P.length*8,S=[],q=P.length-1;for(let i=0;i<=n;i++){const u=i/n,p=cv.getPoint(u),t=cv.getTangent(u),f=u*q,j=Math.min(q-1,Math.floor(f)),g=f-j;S.push([p.x,p.y,t.x,t.y,(P[j][2]*(1-g)+P[j+1][2]*g)*(1+.05*Math.sin(i*.7)+.035*Math.sin(i*1.3))])}
  for(const e of[0,1]){const[x,y,a,b,r]=e?S.at(-1):S[0],s=e?1:-1,l=[.35,.65,.87,.985].map(v=>[x+s*a*r*v,y+s*b*r*v,a,b,r*Math.sqrt(1-v*v)]);e?S.push(...l):S.unshift(...l.reverse())}
  const A=S.map(([x,y,a,b,r])=>[x-b*r,y+a*r]),B=S.map(([x,y,a,b,r])=>[x+b*r,y-a*r]).reverse(),p=[],ix=[],N=12;S.forEach(([x,y,a,b,r],i)=>{for(let j=0;j<=N;j++){const w=j/N*Math.PI,c=Math.cos(w)*r,s=Math.sin(w)*r*dp*(1+.07*Math.sin(i*.8+j*.9));p.push(x-b*c,y+a*c,z-s);if(i<S.length-1&&j<N){const e=i*(N+1)+j;ix.push(e,e+1,e+N+1,e+1,e+N+2,e+N+1)}}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();const o=new T.Mesh(g,m);scene.add(o);return[...A,...B]}

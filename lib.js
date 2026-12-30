@@ -17,11 +17,12 @@ document.querySelectorAll('#theory div,#p-simulator .duo>div,#p-governor .duo>di
 // ページ切り替え(#model など)。表示中のページだけ描画を回す
 const pages=['home','model','stator','rotor','exciter','theory','simulator','governor','exam','sequence','oilunit','fault','runner','gate','valve','kaplan','pump','bearing','care','yard','water','study','numbers','voice'],ALIAS={drill:'e-drill',review:'e-rev'},onShow={};let cur='';
 function route(){
-  const h=location.hash.slice(1),top=pages.includes(h)||h in ALIAS,e=$(ALIAS[h]||h),q=pages.includes(h)?h:(e?.closest('.page')?.id||'p-home').slice(2),p=pages.includes(q)?q:'home',sec=!top&&e?.closest('.page')&&e;
+  const[h,tk]=location.hash.slice(1).split('~'),top=pages.includes(h)||h in ALIAS,e=$(ALIAS[h]||h),q=pages.includes(h)?h:(e?.closest('.page')?.id||'p-home').slice(2),p=pages.includes(q)?q:'home',sec=!top&&e?.closest('.page')&&e;
   if(p!==cur){cur=p;if(p!=='home'&&p!=='voice')store.set('syncgen-last',p);pages.forEach(n=>{$('p-'+n).hidden=n!==p});
     document.querySelectorAll('header.top nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     scrollTo(0,0);onShow[p]?.();dispatchEvent(new Event('resize'))}
   if(sec){window.deckGo?.(sec);if(!document.documentElement.classList.contains('one'))sec.scrollIntoView()}
+  if(tk!=null)window.deckTab?.(p,h,tk);
 }
 addEventListener('hashchange',route);
 

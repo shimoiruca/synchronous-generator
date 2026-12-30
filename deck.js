@@ -32,7 +32,7 @@ const is=q=>e=>e.matches(q),no=q=>e=>!e.matches(q);
  {g:'電流の流れとブラシレス',id:'bl-top',L:'bl-st',m:'bl-md',t:[['電流が通る順',side('bl-st',[...bl.children].filter(is('.ctl,.read')))],['しくみ',k4.slice(0,3)],['操作の遅れ',d4[0]],['点検と保護',d4[1],k4.filter(is('.note'))].reduce((r,x,i)=>{if(i===2)r[1]=[r[1],x];else r.push(x);return r},[])]},{g:'回転速度の検出',id:'sp-top',L:'sp-st',m:'sp-md',t:[['3Dと操作',side('sp-st',$('sp-r'))],['PMG',$('sp-1')],['SSG',$('sp-2')],['比較と使い道',$('sp-3')],['電験の問い',$('sp-4')],['参考資料',$('sp-5')]]},{g:'制御角と波形',id:'wv-top',t:[['回路と波形',[wk[0],wk[1],wd[0].children[0],$('b-read').previousElementSibling,$('b-read')],[wd[0].children[1],wd[1]]]]},{g:'励磁の制限器',id:'xl-top',t:[['可能出力曲線と制限器',[[...$('xl-in').children].filter(e=>!e.id),$('xl-a')]],['制限器の種類',$('xl-b')],['参考資料',$('xl-e')]]}])}
 {const tb=$('theory'),S=[...tb.querySelectorAll(':scope>.th')],t=[];let pi=0;for(const s of S){if(s.id==='t-parallel')pi=t.length;const n=s.dataset.t,c=[...s.children],h=c.filter(is('h2')),o=c.filter(no('h2'));const push=(nm,...x)=>{const i=t.length;t.push([nm,...x]);return i};
   const id=s.id,mk=document.createElement('span');mk.id=id;s.removeAttribute('id');mk.className='dk-a';
-  if(id==='t-reaction'){push(n,[mk,h,o[0]]);const r=[...o[1].children],i=r.findIndex(is('table'));push('発電機と電動機',[o[1]]);push('比べた表',r.slice(i))}
+  if(id==='t-reaction'){push(n,[mk,h,o[0]]);const r=[...o[1].children],i=r.findIndex(is('table'));push('発電機と電動機',[o[1]]);push('ベクトル図と比べた表',[$('rk'),...r.slice(i)])}
   else if(id==='t-curve'){push(n,[mk,h,o[0]],o[1]);push('短絡比の意味',[o[2],o[3]],o[4])}
   else if(id==='t-angle'){push(n,[mk,h,o[0]],o[1]);push('角の使い分け',o[2])}
   else if(id==='t-principle'){push(n,[mk,h,o[0],o[2]],o[1])}

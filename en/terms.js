@@ -289,6 +289,7 @@ Reservoir type|reservoir|hs-top|Stores water across seasons
 Station supply|station service, auxiliary power|dc-top|Power that runs the plant
 DC supply|battery, charger|dc-top|Charger and battery for controls
 Float charging|float charge|dc-top|Keeps the battery full in use
+Discharge ring|runner chamber throat ring|dg-in|Fixed ring around the runner
 Automatic power factor regulator|APFR, PF controller|ap-top|Moves 90R to hold the power factor
 Automatic reactive power regulator|AQR, var controller|ap-top|Moves 90R to hold reactive power
 PSVR|power system voltage regulator|ap-top|Holds the sending-end voltage

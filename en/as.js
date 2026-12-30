@@ -36,6 +36,7 @@
 ['hs-top','Comparing plant types','Water balance over a day or a year','Maximum use 10 m³/s, one model unit is 30 m, pumping efficiency 70%','Losses, head changes, operating limits'],
 ['dc-top','Battery backup time','Capacity over current, reduced at high current','110 V DC, 54 lead-acid cells','Temperature, aging, changing load'],
 ['ap-top','APFR and AQR','Same generator and AVR model as the panel, plus an integral loop that moves 90R','Grid reactance 0.15 p.u., 90R from 90 to 110%','Current limits, real dead band, sensor delay, transformer taps'],
+['dg-in','Discharge ring gap','Geometry of a tip cut on a sphere against the wall','Diameter 5 m, 5 mm gap with flat blades, tip length 2.6 m','Deflection under load, shaft runout, thermal growth'],
 ['ep-top','Device 91 and ALR','Same turbine and GOV model as the panel, plus an integral loop that moves 65P','Head change ±10%, frequency change 0.1 Hz, 65P from 0 to 100%','Efficiency changes, dead band, target shift with frequency, water level'],
 ['xw-top','Crossflow efficiency','Curves that show the difference in shape','Vane widths 1:2, small-plant efficiency 62%','Head, size, draft tube effects'],
 ['is-top','Screen loss','Loss is proportional to the square of velocity','Head 100 m, flow 40 m³/s, velocity 1.0 m/s','Type of debris and how it sticks']]]];

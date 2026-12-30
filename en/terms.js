@@ -112,7 +112,7 @@ Voltage regulation|voltage regulation|t-external|Large for lagging loads
 Armature reaction|armature reaction|t-reaction|Its nature changes with power factor
 Thoma coefficient|thoma coefficient|w-hill|σ and its critical value
 Equivalent circuit|equivalent circuit|t-circuit|Starting point of the phasor diagram
-Solenoid valve (63QS1)|solenoid valve|pu-sv|Switches the unloader
+Solenoid valve (20)|solenoid valve|pu-sv|Switches the unloader
 Synchronous impedance|synchronous impedance|t-curve|%Zs and short-circuit ratio
 Synchroscope|synchroscope|y-top|Needle shows the phase difference
 Synchronous speed|synchronous speed|t-principle|120f/p

@@ -17,7 +17,7 @@ const T=[
  {k:'air',n:'給気管',ids:['w-air'],lv:6,c:()=>[$('w-arc')],g:[['ar-p','水圧脈動'],['ar-q','給気弁の開き']],r:'ar-o2',s:'ar-say'},
  {k:'power',n:'電力',ids:['w-power'],lv:2,c:()=>[$('w-mode'),$('w-lvr').parentElement],g:[['w-pq','有効電力・無効電力',1]],r:'w-r2',s:'w-t2'},
  {k:'press',n:'圧力',ids:['w-press'],lv:5,c:()=>[lb('w-hs').parentElement],g:[['w-pp','流路の圧力',1],['w-pg','開度と圧力',1]],r:'w-r3',s:'w-t3'},
- {k:'hill',n:'目玉カーブ',ids:['w-hill'],lv:5,c:()=>[$('h-pick'),lb('h-h').parentElement],g:[['h-big','目玉カーブ<small>縦:流量 [%] 横:単位回転速度 n₁₁</small>'],['h-sg','σ と臨界値',1]],r:'h-r',s:'h-say'}];
+ {k:'hill',n:'目玉カーブ',ids:['w-hill'],lv:5,c:()=>[$('h-pick'),lb('h-h').parentElement],g:[['h-big','目玉カーブ<small>縦:単位流量 Q₁₁ [%] 横:単位回転速度 n₁₁</small>'],['h-sg','σ と臨界値',1]],r:'h-r',s:'h-say'}];
 let now='';
 for(const t of T){const p=t.p=el(`<div class="o-p" data-k="${t.k}" hidden></div>`,$('one-p'));t.b=el(`<button type="button">${t.n}</button>`,$('one-t'));t.b.onclick=()=>tab(t.k,1);
  const mk=()=>{const m=el(`<button type="button" class="o-m">解説を読む</button>`);m.onclick=()=>open(t);return m},m=mk();

@@ -14,7 +14,7 @@ const T=[
  {k:'air',n:'Air pipe',ids:['w-air'],lv:6,c:()=>[$('w-arc')],g:[['ar-p','Pressure pulsation'],['ar-q','Air valve opening']],r:'ar-o2',s:'ar-say'},
  {k:'power',n:'Power',ids:['w-power'],lv:2,c:()=>[$('w-mode'),$('w-lvr').parentElement],g:[['w-pq','Active and reactive power',1]],r:'w-r2',s:'w-t2'},
  {k:'press',n:'Pressure',ids:['w-press'],lv:5,c:()=>[lb('w-hs').parentElement],g:[['w-pp','Pressure along the flow',1],['w-pg','Opening and pressure',1]],r:'w-r3',s:'w-t3'},
- {k:'hill',n:'Hill chart',ids:['w-hill'],lv:5,c:()=>[$('h-pick'),lb('h-h').parentElement],g:[['h-big','Hill chart<small>Vertical: flow [%], horizontal: unit speed n₁₁</small>'],['h-sg','σ and critical value',1]],r:'h-r',s:'h-say'}];
+ {k:'hill',n:'Hill chart',ids:['w-hill'],lv:5,c:()=>[$('h-pick'),lb('h-h').parentElement],g:[['h-big','Hill chart<small>Vertical: unit discharge Q₁₁ [%], horizontal: unit speed n₁₁</small>'],['h-sg','σ and critical value',1]],r:'h-r',s:'h-say'}];
 let now='';
 for(const t of T){const p=t.p=el(`<div class="o-p" data-k="${t.k}" hidden></div>`,$('one-p'));t.b=el(`<button type="button">${t.n}</button>`,$('one-t'));t.b.onclick=()=>tab(t.k,1);
  const mk=()=>{const m=el(`<button type="button" class="o-m">Read more</button>`);m.onclick=()=>open(t);return m},m=mk();

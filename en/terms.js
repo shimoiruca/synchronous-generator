@@ -12,6 +12,9 @@ Short-pitch winding|short pitch winding|wd-top|Narrower coils reduce harmonics
 Pole connection|pole connection|wd-top|Links the coil groups of the poles
 Developed view|developed view|wd-top|The winding laid out flat
 Sediment erosion|sediment erosion silt|rd-top|Sand in the flow wearing metal
+Microjet|microjet bubble collapse|cz-top|Thin jet toward the wall from a collapsing bubble
+Vapor pressure|vapor pressure|cz-top|Pressure at which water starts to boil
+Incubation period|incubation erosion|cz-top|Time before metal loss begins
 Cavitation erosion|cavitation erosion pitting|rd-top|Pits from collapsing bubbles
 Suction height|suction height hs draft head|rd-top|Runner height above tailwater
 Sprayed coating (HVOF)|hvof coating|rd-top|Hard powder sprayed at high speed
@@ -49,7 +52,8 @@ Device number|device number|numbers|Number that shows what a device does
 Negative-sequence current|negative-sequence current|fault|Device number 46
 Cavitation|cavitation|w-hill|Hill chart and conditions
 Emergency stop valve (65S)|emergency stop valve|go-top|Cuts off the converter and closes
-Coordination cam|coordination cam|kaplan|Relates opening and blade angle
+Coordination cam|coordination cam|kc-top|Sets blade angle from opening and head
+Index test|index test cam|kc-top|Test that tunes the cam on the real machine
 Air valve|air valve|valve|Lets air out while filling
 Air supply tower|air supply tower|oilunit|Sends air in with the oil
 Air cooler|air cooler|stator|Cools machine air with water

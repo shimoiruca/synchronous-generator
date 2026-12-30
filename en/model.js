@@ -354,9 +354,9 @@ $('m-hz').onclick=()=>{hz=110-hz;$('m-hz').textContent=hz+' Hz';lab()};
 const lab=()=>{$('m-slowo').textContent='of real speed: '+$('m-slow').value+'%';$('m-gateo').textContent=$('m-gate').value+'%';$('m-speed').textContent=`24 poles, ${120*hz/24} min⁻¹`};
 $('m-slow').oninput=lab;$('m-gate').oninput=()=>{lab();gate()};lab();
 function sync(){cutG.visible=cut;fullG.visible=!cut;REAL.need()}sync();
-function gate(){const g=$('m-gate').value/100;if(!run&&water.visible)swirl(0,g);for(const o of gv)o.rotation.y=o.userData.a+H+.12+.75*g; // 0%で周方向、開くほど半径方向へ
-  oring.rotation.y=-.16*g;for(const o of gv){const{a,lk}=o.userData,ry=o.rotation.y,c=at(1.82,a),A=new T.Vector3(c[0]+LL*Math.cos(ry+LP),1.25,c[2]-LL*Math.sin(ry+LP)),B=new T.Vector3(...at(RP,a+DP-.16*g,1.25)),d=B.clone().sub(A),l=d.length();
-   lk.position.copy(A).add(B).multiplyScalar(.5);lk.rotation.y=Math.atan2(-d.z,d.x);lk.children[0].scale.x=l;lk.children[1].position.x=-l/2;lk.children[2].position.x=l/2}for(const sv of servo){const{th,rod,eye}=sv.userData,P=at(SV.rl,th-.16*g,SV.y),dx=P[0]-sv.position.x,dz=P[2]-sv.position.z,l=Math.hypot(dx,dz);sv.rotation.y=Math.atan2(-dz,dx);rod.position.x=l-.55;eye.position.x=l}REAL.need()}
+function gate(){const g=$('m-gate').value/100;if(!run&&water.visible)swirl(0,g);for(const o of gv)o.rotation.y=o.userData.a+H+.12+.30*g; // 0%で周方向、開くほど半径方向へ。85%で約22°(ランナ入口の水の角度 α₁ 17°に近い)
+  oring.rotation.y=-.064*g;for(const o of gv){const{a,lk}=o.userData,ry=o.rotation.y,c=at(1.82,a),A=new T.Vector3(c[0]+LL*Math.cos(ry+LP),1.25,c[2]-LL*Math.sin(ry+LP)),B=new T.Vector3(...at(RP,a+DP-.064*g,1.25)),d=B.clone().sub(A),l=d.length();
+   lk.position.copy(A).add(B).multiplyScalar(.5);lk.rotation.y=Math.atan2(-d.z,d.x);lk.children[0].scale.x=l;lk.children[1].position.x=-l/2;lk.children[2].position.x=l/2}for(const sv of servo){const{th,rod,eye}=sv.userData,P=at(SV.rl,th-.064*g,SV.y),dx=P[0]-sv.position.x,dz=P[2]-sv.position.z,l=Math.hypot(dx,dz);sv.rotation.y=Math.atan2(-dz,dx);rod.position.x=l-.55;eye.position.x=l}REAL.need()}
 gate();
 // 影: 選んでいない階は薄く見せるので、影も落とさない
 const sh=[];scene.traverse(o=>{if(o.isMesh&&o.material.userData?.o){o.receiveShadow=true;sh.push(o)}});const shad=i=>{for(const o of sh)o.castShadow=!i||o.material.userData.l===i;REAL.need()};

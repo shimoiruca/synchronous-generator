@@ -116,6 +116,8 @@ Thoma coefficient|thoma coefficient|w-hill|σ and its critical value
 Equivalent circuit|equivalent circuit|t-circuit|Starting point of the phasor diagram
 Solenoid valve (20)|solenoid valve|pu-sv|Switches the unloader
 Synchronous impedance|synchronous impedance|t-curve|%Zs and short-circuit ratio
+Synchronizing|synchronizing|sc-top|Connecting a generator to the grid
+Sync-check relay (25)|sync check|sc-top|Blocks closing when the gap is too large
 Synchroscope|synchroscope|y-top|Needle shows the phase difference
 Synchronous speed|synchronous speed|t-principle|120f/p
 Synchronizing|synchronizing|y-top|Close 52 by hand

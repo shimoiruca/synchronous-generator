@@ -92,7 +92,9 @@ Subtransient reactance|subtransient reactance|t-short|xd″
 Initial excitation|initial excitation field flashing|exciter|Supplies current just after starting
 Leading power factor operation|leading power factor operation|t-other|Under-excited operation
 Water piping|water piping|sequence|Flow of cooling water
-Water hammer|water hammer|z-top|Relation to closing time
+Water hammer|water hammer|hw-top|A pressure wave runs up and down the pipe
+Column separation|column separation|hw-top|Low pressure breaks the water column
+Pressure wave|pressure wave|hw-top|Travels at about 1,000 m/s
 Pressure regulator|pressure regulator relief valve|pr-top|Releases water to limit the pressure rise
 Dashpot|dashpot needle valve|pr-top|Oil damper that passes on only fast motion
 Draft tube|draft tube|model|Lower part of the 3D model

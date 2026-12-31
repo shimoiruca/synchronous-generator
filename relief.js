@@ -49,7 +49,7 @@ function make(){const V=[0,1,2,3],X0=6.6,now=()=>st(t),
  const wc=h(re(0,.98,-.58,.61),wat,undefined,wat);wc.position.z=-.02;
  // 弁体と操作ピストン。下の面に水圧、上の面に操作油
  const dv=grp();h([[0,-.53],[.62,-.53],[.6,-.4],[.2,-.28],[.13,-.2],[.13,.85],[0,.85]],C.disc,dv,cp2);h(re(0,.67,.85,1.05),C.disc,dv,cp2);for(const y of[.91,.98])h(re(.665,.682,y,y+.03),dark,dv,dark);cy(.075,1.35,steel,dv,0,1.72,0);cy(.12,.1,C.ret,dv,0,2.35,0,'z');
- const oil=grp(undefined,0,1.78,0);h(re(.08,.675,-1,0),C.oil,oil,C.oil);
+ const oil=grp(undefined,0,1.78,0);h(re(.08,.66,-1,0),C.oil,oil,C.oil).position.z=-.012;
  // ケーシングへの枝管
  const px=grp();px.rotation.z=HP;h(re(.36,.46,-4.88,-.98),body,px);h(re(.46,.62,-1.3,-1.2),body,px);h(re(0,.36,-4.9,-.9),wat,px,wat).position.z=-.02;
  // 水車: ケーシング、ガイドベーン、ランナ、吸出し管
@@ -61,11 +61,11 @@ function make(){const V=[0,1,2,3],X0=6.6,now=()=>st(t),
  const cr=grp(undefined,2.9,1.85,z1);bx(.1,.9,.08,C.link,cr,0,-.45,0);bx(.9,.1,.08,C.link,cr,.45,0,0);cy(.1,.16,dark,cr,0,0,0,'z');const up=mesh(new TH.BoxGeometry(1,.08,.08),C.link);bx(.14,2.8,.1,dark,undefined,2.9,.48,z1+.14);const rl=mesh(new TH.BoxGeometry(1,.06,.06),C.link);
  // レバー、ダッシュポット、復原レバー
  const lev=mesh(new TH.BoxGeometry(1,.13,.13),C.lever),pins=[1.4,2.6,3.8].map(x=>cy(.085,.22,dark,undefined,x,4.1,0,'z')),ret=mesh(new TH.BoxGeometry(1,.11,.1),C.ret);cy(.09,.24,dark,undefined,.55,2.35,0,'z');bx(.12,.52,.08,dark,undefined,.55,2.15,-.14);
- const dp=grp(undefined,1.4);h(re(0,.36,2.5,2.6),body,dp);h(re(.28,.36,2.6,3.62),body,dp);h(re(.07,.36,3.62,3.7),body,dp);const dO=mt(0xe0a04a,0,.5,{transparent:true,opacity:.6,depthWrite:false});h(re(0,.28,2.6,3.5),dO,dp,dO);cy(.1,.1,C.ret,dp,0,2.45,0,'z');for(const y of[2.72,3.36])cy(.035,.2,steel,dp,.43,y,0,'x');cy(.035,.66,steel,dp,.5,3.04,0);cy(.075,.16,body,dp,.5,3.04,0);cy(.03,.22,C.lever,dp,.64,3.04,0,'x');cy(.09,.05,C.lever,dp,.77,3.04,0,'x');
+ const dp=grp(undefined,1.4);h(re(0,.36,2.5,2.6),body,dp);h(re(.28,.36,2.6,3.62),body,dp);h(re(.07,.36,3.62,3.7),body,dp);const dO=mt(0xe0a04a,0,.5,{transparent:true,opacity:.6,depthWrite:false});h(re(0,.262,2.6,3.5),dO,dp,dO).position.z=-.012;cy(.1,.1,C.ret,dp,0,2.45,0,'z');for(const y of[2.72,3.36])cy(.035,.2,steel,dp,.43,y,0,'x');cy(.035,.66,steel,dp,.5,3.04,0);cy(.075,.16,body,dp,.5,3.04,0);cy(.03,.22,C.lever,dp,.64,3.04,0,'x');cy(.09,.05,C.lever,dp,.77,3.04,0,'x');
  const dr=grp(undefined,1.4);h(re(0,.272,3.3,3.42),C.pist,dr,cp2);cy(.05,.75,C.pist,dr,0,3.74,0);
  // 配圧弁: 上の口が圧油、中央が操作油室、下の口が排油
  const pv=grp(undefined,2.6,2.85,0);for(const[a,b]of[[-.56,-.4],[-.3,-.05],[.05,.3],[.4,.56]])h(re(.16,.27,a,b),body,pv);for(const[a,b]of[[-.4,-.3],[-.05,.05],[.3,.4]])lat(re(.16,.27,a,b),body,pv,cap,100,160);h(re(.05,.27,.56,.64),body,pv);h(re(0,.27,-.64,-.56),body,pv);bx(.12,.7,.1,dark,undefined,2.6,1.9,-.3);bx(1.6,.1,.1,dark,undefined,2.2,1.55,-.5);
- const red=mt(0xff5a3c,.1,.5),blu=mt(0x56aef5,.1,.5),am=mt(0xe0a04a,.1,.5),fl=(a,b,m)=>h(re(.05,.158,a,b),m,pv,m);fl(.06,.5,tr(0xff5a3c,.75));fl(-.5,-.06,tr(0x56aef5,.75));
+ const red=mt(0xff5a3c,.1,.5),blu=mt(0x56aef5,.1,.5),am=mt(0xe0a04a,.1,.5),fl=(a,b,m)=>{h(re(.062,.146,a,b),m,pv,m).position.z=-.01};fl(.06,.5,tr(0xff5a3c,.75));fl(-.5,-.06,tr(0x56aef5,.75));
  const sl=grp(pv);h([[0,-.5],[.155,-.5],[.155,-.42],[.06,-.42],[.06,-.062],[.155,-.062],[.155,.062],[.06,.062],[.06,.42],[.155,.42],[.155,.5],[.05,.5],[.05,.9],[0,.9]],C.spool,sl,cp2);const sr=mesh(new TH.BoxGeometry(1,.07,.07),C.spool);
  const tube=(P,m,r=.05)=>mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(P.map(p=>new TH.Vector3(...p)),false,'catmullrom',.08),40,r,10),m);const la=tube([[2.36,2.85,0],[2.1,2.85,-.05],[2.05,2.75,-.08],[2.05,1.7,-.1],[1.95,1.62,-.1],[.8,1.62,-.05]],am);tube([[2.84,3.2,0],[3.25,3.2,-.1],[3.3,3.1,-.2],[3.3,1.2,-.9],[3.3,-.6,-1.2]],red);tube([[2.84,2.5,0],[3.05,2.5,-.1],[3.1,2.4,-.2],[3.1,1.2,-.9],[3.1,-.6,-1.2]],blu);
  // 床と放水路

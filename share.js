@@ -7,7 +7,7 @@ const tabs=(D,g)=>D.T.filter(t=>t.g===g);
 window.deckTab=(p,h,k,n=0)=>{if(p==='model'){if(k)window.oneTab?.(k,1);return}const D=DK[p];if(!D)return;const g=D.G.find(g=>KEY.get(g)===h)||(h===p?D.G[0]:null);if(!g)return;const a=tabs(D,g),t=k==='v'?a.find(t=>t.p===D.mv):a[+k];if(t){window.deckShow(p,t);return}
  // 動画のタブは、字幕を読み終えてからできるので、少し待つ
  if(k==='v'&&n<20){const u=location.hash,c=D.cur;setTimeout(()=>{if(location.hash===u&&(n===0||D.cur===c))window.deckTab(p,h,k,n+1)},300)}};
-const hash=()=>{if(cur==='home')return'';if(cur==='model')return'model~'+(document.documentElement.dataset.tab||'info');const D=DK[cur];if(!D){const h=location.hash.slice(1);return cur==='exam'&&['drill','review'].includes(h)?h:cur}
+const hash=()=>{if(cur==='home')return'';if(cur==='model')return'model~'+(document.documentElement.dataset.tab||'info');const D=DK[cur];if(!D){const h=location.hash.slice(1);return cur==='exam'&&['drill','review','mock'].includes(h)?h:cur}
  const t=D.cur,i=t.p===D.mv?'v':tabs(D,t.g).indexOf(t);return KEY.get(t.g)+(i?'~'+i:'')};
 const url=()=>{const h=hash();return BASE+(LANG==='en'?'?lang=en':'')+(h?'#'+h:'')};
 const pop=document.createElement('div');pop.className='shp';pop.hidden=true;pop.innerHTML='<b role="status"></b><input type="text" readonly>';document.body.append(pop);const inp=pop.querySelector('input');inp.setAttribute('aria-label','URL');let tm=0;

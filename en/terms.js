@@ -59,7 +59,9 @@ Air supply tower|air supply tower|oilunit|Sends air in with the oil
 Air cooler|air cooler|stator|Cools machine air with water
 Wedge|wedge|stator|Holds coils or poles in slots
 Main leads|main leads|stator|Bring each phase out
-Crosshead|crosshead|kaplan|Passes on straight motion
+Crosshead|crosshead|kr-top|Divides the rod motion among all blades
+Operating rod|operating rod|kr-top|Joins the piston and the crosshead
+Eye end|eye end|kr-top|Holds the link pin at the end of each arm
 Rim (yoke)|rim yoke|rotor|Thick ring that carries the poles
 Specific speed limit|specific speed limit|runner|Upper limit for each head
 Stator|stator|stator|The stationary side, in exploded view

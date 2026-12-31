@@ -30,7 +30,7 @@ function simStep(S,U,dt){
   if(S.cb&&U.mode==='iso')S.d=0;else S.d+=W0*(S.w-ws)*dt;
   if(S.d>Math.PI){if(S.cb)trip(S,'Loss of synchronism detected; breaker 52 opened. After a long fault the decelerating area is too small and the machine falls out of step.');S.d-=2*Math.PI}if(S.d<-Math.PI){if(S.cb)trip(S,'Loss of synchronism detected; breaker 52 opened.');S.d+=2*Math.PI}
   if(S.sync&&Math.abs(S.d)<.06&&Math.abs(S.w-ws)<.004&&Math.abs(S.Vt-1)<.05){S.sync=false;S.cb=true;S.ui=0;S.u=0;S.pset=.065;simSay(S,'The phase matched and the unit was synchronized. Output rises to the set value.')}
-  if(S.w>1.45&&S.on){S.on=false;S.fb=false;trip(S,'Emergency stop on overspeed (145%). A shorter guide vane closing time reduces the speed rise.')}
+  if(S.w>1.45&&S.on){S.on=false;S.fb=false;trip(S,'Quick stop on overspeed (145%). A shorter guide vane closing time reduces the speed rise.')}
   if(S.cb&&U.mode==='iso'&&S.w<.8)trip(S,'Frequency fell below 80% and breaker 52 opened. The load exceeds the turbine output.');
   if(S.fault>0)S.fault-=dt;S.t+=dt;
 }
@@ -142,7 +142,7 @@ function loop(t){const ex=cur==='exciter';if(cur!=='simulator'&&!ex){last=0;lp=f
   if(run){acc+=dt*fast;while(acc>.001){simStep(S,U,.001);acc-=.001;if(S.t-(hist.at(-1)?.[0]??-1)>.04)hist.push([S.t,ST.map(([,l])=>l.map(k=>k[2](S)))])}while(hist.length&&hist[0][0]<S.t-WIN-1)hist.shift()}
   if(ex){if(S.msg)S.msg='';was.cb=S.cb;was.fb=S.fb;if($('wave').clientWidth&&fr++%2===0)thy(dt*2);return}
   if(run){SND.set({flow:Math.min(1.1,S.q),hum:S.Vt*.9*(.6+.4*Math.abs(S.P)),speed:S.w,rope:S.g>.3&&S.g<.7&&S.q>.2?.5:0,oil:Math.abs(S.cmd-S.g)>.02?1:0})}else SND.set({});
-  if(was.cb!==S.cb){SND.hit('breaker');was.cb=S.cb}if(was.fb!==S.fb){SND.hit('relay');was.fb=S.fb}if(S.fault>0&&!was.ft)SND.hit('fault');was.ft=S.fault>0;if(S.msg&&/Loss of synchronism|Emergency stop|fell below/.test(S.msg))SND.hit('alarm');
+  if(was.cb!==S.cb){SND.hit('breaker');was.cb=S.cb}if(was.fb!==S.fb){SND.hit('relay');was.fb=S.fb}if(S.fault>0&&!was.ft)SND.hit('fault');was.ft=S.fault>0;if(S.msg&&/Loss of synchronism|Quick stop|fell below/.test(S.msg))SND.hit('alarm');
   draw(dt*fast);window.__pn?.();window.__bd?.();if(fr++%3===0)strips();if(fr%2===0)thy(dt*2)}
 const run0=()=>{if(!lp){lp=true;requestAnimationFrame(loop)}};onShow.simulator=run0;addEventListener('resize',()=>{if(cur==='exciter')run0()});
 }else module.exports={step:simStep,steady,newState,U,M};

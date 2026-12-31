@@ -9,7 +9,7 @@ const DEVNO=`1|Master controller / switch|Gives one command to start or stop the
 9|Field reversing switch / contactor|Reverses the field current|0
 10|Sequence switch / program controller|Sets the order of starting or stopping|0
 11|Test switch / relay|Tests equipment operation|0
-12|Overspeed switch / relay|Operates when speed rises too far after load rejection. An emergency stop condition|1
+12|Overspeed switch / relay|Operates when speed rises too far after load rejection. A quick stop condition|1
 13|Synchronous-speed switch / relay|Operates near synchronous speed. A condition for starting excitation|1
 14|Underspeed switch / relay|Operates at low speed. A condition for applying the brakes|1
 15|Speed adjusting device|Adjusts the speed of a rotating machine. Prime mover governing is 65|0

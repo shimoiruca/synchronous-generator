@@ -202,6 +202,9 @@ Insulation resistance|IR megger|di-top|Winding-to-ground resistance measured wit
 Polarization index|PI|di-top|Ratio of 10-minute to 1-minute insulation resistance
 Dissipation factor|tan delta tip-up|di-top|tanδ, the fraction of loss in the insulation
 Partial discharge|PD|di-top|Small discharges in gaps in the insulation
+Deriaz turbine|diagonal movable blades|dz-top|Movable-blade turbine with tilted blade axes
+Diagonal flow turbine|mixed flow|dz-top|Turbine whose water crosses the blades diagonally
+Slide block|spindle slot|dz-top|Passes rotation to the tilted blade stem
 Bulb turbine|horizontal low head|bu-top|Horizontal turbine with the generator in a bulb in the passage
 Pit turbine|gearbox low head|bu-top|Horizontal low-head turbine with a speed-raising gearbox
 Turbine selection|choosing turbine type head flow|ts-a|Choosing the type from head, flow and specific speed

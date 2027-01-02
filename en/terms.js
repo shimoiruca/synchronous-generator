@@ -6,6 +6,10 @@ Unloader|unloader|oilunit|Switches between loading and unloaded
 Phase|phase|y-top|Matched when synchronizing
 Lap winding|lap winding|wd-top|Steps back to the next slot
 Wave winding|wave winding|wd-top|Keeps moving on to the next poles
+Roebel transposition|Roebel transposition|rb-top|Strands trade places inside the slot
+Strand|strand|rb-top|Thin copper wire inside a bar
+Stator bar|stator bar|rb-top|One half of a coil
+Fractional-slot winding|fractional-slot winding|rb-top|Slots per pole per phase is not whole
 Concentric winding|concentric winding|wd-top|Nested coils of different widths
 Chain winding|chain winding|wd-top|Equal coils in every other slot
 Short-pitch winding|short pitch winding|wd-top|Narrower coils reduce harmonics
